@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Configuring the rc_randomdot projector &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Configuring the rc_randomdot projector &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Image tuning" href="overview.html"/>
         <link rel="next" title="rc_visard tutorials" href="../rc_visard_general/overview.html"/>
@@ -197,16 +192,17 @@
            <div itemprop="articleBody">
             
   <div class="section" id="configuring-the-projector">
-<span id="general-projector"></span><h1>Configuring the <em>rc_randomdot</em> projector<a class="headerlink" href="#configuring-the-projector" title="Permalink to this headline">¶</a></h1>
+<span id="general-projector"></span><h1>Configuring the <em>rc_randomdot</em> projector<a class="headerlink" href="#configuring-the-projector" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to set up the
 <a class="reference external" href="https://roboception.com/accessories-for-robot-vision-solutions/rc-randomdot-pattern-projector/">rc_randomdot projector</a> with the <em>rc_visard</em> or <em>rc_viscore</em> to increase the
 density of depth images, as shown in <a class="reference internal" href="#fig-general-projector-compare"><span class="std std-numref">Fig. 7</span></a>.
 This is particularly recommended for objects and workspaces with little or no visual texture.</p>
-<div class="figure align-center" id="id2">
-<span id="fig-general-projector-compare"></span><a class="reference internal image-reference" href="../_images/projector_compare.png"><img alt="../_images/projector_compare.png" src="../_images/projector_compare.png" style="width: 100%;" /></a>
+<div class="figure align-center" id="id1">
+<span id="fig-general-projector-compare"></span><a class="reference internal image-reference" href="../_images/projector_compare.png"><img alt="../_images/projector_compare.png" src="../_images/projector_compare.png" style="width: 100%;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 7 </span><span class="caption-text">A scene including objects without visual texture (i.e. the intensity of the image
 is uniform over large parts of the scene) and the computed depth image without the <em>rc_randomdot</em> projector (center)
-and with the <em>rc_randomdot</em> projector (right).</span></p>
+and with the <em>rc_randomdot</em> projector (right).</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -214,7 +210,7 @@ and with the <em>rc_randomdot</em> projector (right).</span></p>
 has been completed.</p>
 </div>
 <div class="section" id="before-we-start">
-<span id="general-projector-before"></span><h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-before"></span><h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>Before going through this tutorial, the following prerequisites should be met.</p>
 <ul class="simple">
 <li>The <em>rc_visard</em>, <em>rc_cube</em> or <em>rc_reason_stack</em> are running the latest firmware (version 26.10)
@@ -238,7 +234,7 @@ In this tutorial, Out 1 mode refers to the <em>rc_randomdot</em> projector mode.
 </div>
 </div>
 <div class="section" id="mounting-the-projector">
-<span id="general-projector-mounting"></span><h2>Mounting the projector<a class="headerlink" href="#mounting-the-projector" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-mounting"></span><h2>Mounting the projector<a class="headerlink" href="#mounting-the-projector" title="Link to this heading">¶</a></h2>
 <p>This section only applies to the <em>rc_visard</em>. The <em>rc_viscore</em> has an integrated projector.</p>
 <p>Mounting the projector is described in detail in the projector’s manual. Please
 see <a class="reference external" href="https://doc.rc-randomdot.com/en/installation.html" title="(in rc_randomdot v01)"><span>Installation</span></a>.</p>
@@ -249,7 +245,7 @@ see <a class="reference external" href="https://doc.rc-randomdot.com/en/installa
 </div>
 </div>
 <div class="section" id="focusing-the-projector">
-<span id="general-projector-focus"></span><h2>Focusing the projector<a class="headerlink" href="#focusing-the-projector" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-focus"></span><h2>Focusing the projector<a class="headerlink" href="#focusing-the-projector" title="Link to this heading">¶</a></h2>
 <p>To configure the focus, the <em>rc_randomdot</em> projector should first be turned on permanently.
 This can be done on the <span class="menuselection">Configuration ‣ IOControl</span> page of the Web GUI
 by setting the Out 1 mode to <em>High</em>.</p>
@@ -257,13 +253,14 @@ by setting the Out 1 mode to <em>High</em>.</p>
 Unscrew the lens protection tube carefully, until the rings of the lens are visible.
 The focus can then be adjusted by rotating one of the rings of the lens until
 the random dot pattern is sharp (<a class="reference internal" href="#fig-general-projector-focus"><span class="std std-numref">Fig. 8</span></a>).</p>
-<div class="figure align-center" id="id3">
-<span id="fig-general-projector-focus"></span><a class="reference internal image-reference" href="../_images/projector_focus.png"><img alt="../_images/projector_focus.png" src="../_images/projector_focus.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 8 </span><span class="caption-text">Blurred (left) and sharp (right) random dot pattern.</span></p>
+<div class="figure align-center" id="id2">
+<span id="fig-general-projector-focus"></span><a class="reference internal image-reference" href="../_images/projector_focus.png"><img alt="../_images/projector_focus.png" src="../_images/projector_focus.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 8 </span><span class="caption-text">Blurred (left) and sharp (right) random dot pattern.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="configuring-the-projector-brightness">
-<span id="general-projector-aperture"></span><h2>Configuring the projector brightness<a class="headerlink" href="#configuring-the-projector-brightness" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-aperture"></span><h2>Configuring the projector brightness<a class="headerlink" href="#configuring-the-projector-brightness" title="Link to this heading">¶</a></h2>
 <p>To tune the projector brightness, set the Out 1 mode to
 <em>ExposureAlternateActive</em> on the <span class="menuselection">Configuration ‣ IOControl</span> page of the Web GUI.
 Next, on the <strong>Camera</strong> page, set the exposure to <em>Auto</em> and
@@ -284,9 +281,9 @@ be changed by adjusting the <em>Out1 Ratio</em> parameter. This parameter is ava
 by expanding the <em>IOControl Settings</em> block. A lower <em>Out1 Ratio</em> decreases the projector brightness.</p>
 </div>
 <div class="section" id="selecting-projector-working-mode">
-<span id="general-projector-out1-mode"></span><h2>Selecting projector working mode<a class="headerlink" href="#selecting-projector-working-mode" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-out1-mode"></span><h2>Selecting projector working mode<a class="headerlink" href="#selecting-projector-working-mode" title="Link to this heading">¶</a></h2>
 <div class="section" id="single-shot-mode">
-<h3>Single shot mode<a class="headerlink" href="#single-shot-mode" title="Permalink to this headline">¶</a></h3>
+<h3>Single shot mode<a class="headerlink" href="#single-shot-mode" title="Link to this heading">¶</a></h3>
 <p>If the projector is used in combination with <em>rc_reason</em> modules (e.g. ItemPick, BoxPick or SilhouetteMatch),
 it can be operated in single shot mode.
 This means that it will only be activated on demand, when the module requests a new depth image.</p>
@@ -294,7 +291,7 @@ This means that it will only be activated on demand, when the module requests a 
 page of the Web GUI.</p>
 </div>
 <div class="section" id="continuous-mode">
-<h3>Continuous mode<a class="headerlink" href="#continuous-mode" title="Permalink to this headline">¶</a></h3>
+<h3>Continuous mode<a class="headerlink" href="#continuous-mode" title="Link to this heading">¶</a></h3>
 <p>If the projector must be used in continuous mode (i.e. stereo matching is performed continuously without a trigger),
 the appropriate Out 1 mode must be set on the Web GUI’s <span class="menuselection">Configuration ‣ IOControl</span> page.</p>
 <p>By default, the Out 1 mode of the camera is set to <em>Low</em>, i.e. the projector is off.</p>
@@ -305,7 +302,7 @@ as texture or for other image processing modules.</p>
 </div>
 </div>
 <div class="section" id="configuring-the-exposure">
-<span id="general-projector-exposure"></span><h2>Configuring the exposure<a class="headerlink" href="#configuring-the-exposure" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-exposure"></span><h2>Configuring the exposure<a class="headerlink" href="#configuring-the-exposure" title="Link to this heading">¶</a></h2>
 <p>As a final step, go back to the Web GUI’s <strong>Camera</strong> page and set the exposure time,
 either manually, as explained in the <a class="reference internal" href="camera_tuning.html#general-exposure-gain"><span class="std std-ref">Improving image quality</span></a> section of the <a class="reference internal" href="camera_tuning.html#general-tuning-image-parameters"><span class="std std-ref">Tuning of camera images</span></a> tutorial,
 or automatically using auto exposure.
@@ -317,7 +314,7 @@ turned on until the exposure and gain settings become stable.</p>
 </div>
 </div>
 <div class="section" id="more-optimization-tricks">
-<span id="general-projector-tricks"></span><h2>More optimization tricks<a class="headerlink" href="#more-optimization-tricks" title="Permalink to this headline">¶</a></h2>
+<span id="general-projector-tricks"></span><h2>More optimization tricks<a class="headerlink" href="#more-optimization-tricks" title="Link to this heading">¶</a></h2>
 <p>In some cases, the density of the depth image can be further optimized by changing the focus of
 the <em>rc_randomdot</em> projector to introduce some blur in the projected pattern.
 This can be done while looking at the <em>Confidence</em> image on the Web GUI’s <strong>Depth Image</strong>
@@ -329,9 +326,10 @@ the <em>Double-Shot</em> mode available on the <strong>Depth Image</strong> page
 <p>Alternatively, for the <em>rc_visard</em>, the mounting of the <em>rc_randomdot</em> projector can be changed to obtain a different
 angle between the camera and the projector. Reducing the aperture of the projector
 can also help remove highlights.</p>
-<div class="figure align-center" id="id4">
-<span id="fig-general-projector-highlights"></span><a class="reference internal image-reference" href="../_images/projector_highlights.png"><img alt="../_images/projector_highlights.png" src="../_images/projector_highlights.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 9 </span><span class="caption-text">Highlight in the camera image due to the <em>rc_randomdot</em> projector.</span></p>
+<div class="figure align-center" id="id3">
+<span id="fig-general-projector-highlights"></span><a class="reference internal image-reference" href="../_images/projector_highlights.png"><img alt="../_images/projector_highlights.png" src="../_images/projector_highlights.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 9 </span><span class="caption-text">Highlight in the camera image due to the <em>rc_randomdot</em> projector.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 </div>
 </div>
@@ -373,27 +371,40 @@ can also help remove highlights.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/image_tuning/projector.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

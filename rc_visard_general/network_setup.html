@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Network configuration &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Network configuration &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,24 +27,14 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/tabs.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
   
 
   
@@ -57,12 +48,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="rc_visard tutorials" href="overview.html"/>
         <link rel="next" title="Recording data for evaluation" href="data_recording.html"/>
@@ -208,18 +197,19 @@
            <div itemprop="articleBody">
             
   <div class="section" id="network-configuration">
-<span id="general-network"></span><h1>Network configuration<a class="headerlink" href="#network-configuration" title="Permalink to this headline">¶</a></h1>
+<span id="general-network"></span><h1>Network configuration<a class="headerlink" href="#network-configuration" title="Link to this heading">¶</a></h1>
 <p>The <em>rc_visard</em> offers several options to connect and configure it
 to your network setup as shown below. In this tutorial we show how to properly configure
 the <em>rc_visard</em>’s IP settings as well as optimizing the host PC’s network settings
 for the high data throughput.</p>
 <div class="figure align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/networking.png"><img alt="../_images/networking.png" src="../_images/networking.png" style="width: 750px;" /></a>
+<a class="reference internal image-reference" href="../_images/networking.png"><img alt="../_images/networking.png" src="../_images/networking.png" style="width: 750px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 10 </span><span class="caption-text">The <em>rc_visard</em> can be connected either directly to the host PC (left) or via
 a larger network (right). In terms of IP settings it supports configuration
 via <a class="reference external" href="https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol">DHCP</a>,
 via <a class="reference external" href="https://en.wikipedia.org/wiki/Link-local_address">Link-Local</a>,
-or with a <a class="reference external" href="https://en.wikipedia.org/wiki/IP_address#Static_IP">static IP address</a>.</span></p>
+or with a <a class="reference external" href="https://en.wikipedia.org/wiki/IP_address#Static_IP">static IP address</a>.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -229,7 +219,7 @@ network optimization involves maximally two devices and not a larger
 network with possibly many switches, a DHCP server, and the like.</p>
 </div>
 <div class="section" id="before-we-start">
-<h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>Before going through this tutorial, the following prerequisites should be met.</p>
 <p class="rubric">Have the <em>rc_visard</em>’s serial number at hand</p>
 <p>It is an 8-digit number to be found on the device and will
@@ -240,7 +230,8 @@ be referred to as <code class="docutils literal notranslate"><span class="pre">r
 If you want to connect the <em>rc_visard</em> to the host via <a class="reference external" href="https://en.wikipedia.org/wiki/Link-local_address">Link-Local</a>
 please make sure the host is configured accordingly.</li>
 <li>Is the <em>rc_visard</em> directly connected to the host or via a larger network?</li>
-<li>If connected to a larger network, contact your system administrator and check:<ul>
+<li><p class="first">If connected to a larger network, contact your system administrator and check:</p>
+<ul class="simple">
 <li>Is a <a class="reference external" href="https://en.wikipedia.org/wiki/Dynamic_Host_Configuration_Protocol">DHCP</a> server available in the network? In some networks, the DHCP
 server is configured so that it only accepts known devices. In this case,
 the sensor’s MAC address (to be found on the device’s label) needs to be
@@ -258,18 +249,19 @@ switching bandwidth to not drop packets.</li>
 </ol>
 </div>
 <div class="section" id="connect-and-discover-the-rc-visard">
-<h2>Connect and discover the <em>rc_visard</em><a class="headerlink" href="#connect-and-discover-the-rc-visard" title="Permalink to this headline">¶</a></h2>
+<h2>Connect and discover the <em>rc_visard</em><a class="headerlink" href="#connect-and-discover-the-rc-visard" title="Link to this heading">¶</a></h2>
 <p>Once the <em>rc_visard</em> is connected to the host PC – either directly or
 via a larger network – run Roboception’s discovery tool. A window will
 open showing all <em>rc_visard</em>s that were discovered in the network
 similar to the figure below.</p>
 <div class="figure align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/rcdiscover-gui.png"><img alt="../_images/rcdiscover-gui.png" src="../_images/rcdiscover-gui.png" style="width: 750px;" /></a>
+<a class="reference internal image-reference" href="../_images/rcdiscover-gui.png"><img alt="../_images/rcdiscover-gui.png" src="../_images/rcdiscover-gui.png" style="width: 750px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 11 </span><span class="caption-text">Roboception’s discovery tool found two devices in the network.
 The device named <code class="docutils literal notranslate"><span class="pre">rc_visard</span></code> is reachable from the host PC
 (because in this example the host was in the same subnet 10.0.2.x).
 The second device <code class="docutils literal notranslate"><span class="pre">demo</span></code> is not reachable as its IP address
-is in a totally different network.</span></p>
+is in a totally different network.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -296,15 +288,16 @@ settings according to your network setup, you need to make it reachable
 from the host by assigning a temporary IP address as shown in the following.</p>
 </div>
 <div class="section" id="assign-a-temporary-ip-address">
-<span id="sect-network-temporary-ip"></span><h2>Assign a temporary IP address<a class="headerlink" href="#assign-a-temporary-ip-address" title="Permalink to this headline">¶</a></h2>
+<span id="sect-network-temporary-ip"></span><h2>Assign a temporary IP address<a class="headerlink" href="#assign-a-temporary-ip-address" title="Link to this heading">¶</a></h2>
 <p>The discovery tool can be used to <strong>temporarily</strong> configure the <em>rc_visard</em>’s
 IP address and sub-network. This is particularly useful for making a
 misconfigured device temporarily reachable in the local network again.</p>
 <ol class="arabic simple">
 <li>In the <code class="docutils literal notranslate"><span class="pre">rcdiscover-gui</span></code> click and select the row representing the
 non-reachable sensor.</li>
-<li>Click the <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">temporary</span> <span class="pre">IP</span> <span class="pre">address</span></code>-button. The respective dialog
-window pops up.<ol class="loweralpha">
+<li><p class="first">Click the <code class="docutils literal notranslate"><span class="pre">Set</span> <span class="pre">temporary</span> <span class="pre">IP</span> <span class="pre">address</span></code>-button. The respective dialog
+window pops up.</p>
+<ol class="loweralpha simple">
 <li>Make sure the correct sensor is selected.</li>
 <li>Change the IP and sub-net settings. As the goal is to temporarily
 put the sensor and the host into the same network, these temporary
@@ -326,7 +319,7 @@ network settings.</p>
 </div>
 </div>
 <div class="section" id="configure-the-rc-visard-s-network-settings">
-<span id="sect-network-persistent-configuration"></span><h2>Configure the <em>rc_visard</em>’s network settings<a class="headerlink" href="#configure-the-rc-visard-s-network-settings" title="Permalink to this headline">¶</a></h2>
+<span id="sect-network-persistent-configuration"></span><h2>Configure the <em>rc_visard</em>’s network settings<a class="headerlink" href="#configure-the-rc-visard-s-network-settings" title="Link to this heading">¶</a></h2>
 <p>In general, two options exist to <strong>permanently</strong> configure the <em>rc_visard</em>’s network settings:</p>
 <blockquote>
 <div><ul class="simple">
@@ -343,7 +336,7 @@ be reachable</strong>. If it is not, please follow the instructions
 by means of the discovery tool.</p>
 </div>
 <div class="section" id="option-1-the-rc-visard-s-webgui">
-<h3>Option 1: The <em>rc_visard</em>’s Web GUI<a class="headerlink" href="#option-1-the-rc-visard-s-webgui" title="Permalink to this headline">¶</a></h3>
+<h3>Option 1: The <em>rc_visard</em>’s Web GUI<a class="headerlink" href="#option-1-the-rc-visard-s-webgui" title="Link to this heading">¶</a></h3>
 <p>The easiest way to access and permanently change the <em>rc_visard</em>’s network settings
 using a graphical user interface is its Web GUI.</p>
 <p>The first step is to verify on the <span class="menuselection">System ‣ Firmware &amp; License</span> page
@@ -362,7 +355,7 @@ and can be used also by developers.</p>
 </div>
 </div>
 <div class="section" id="option-2-configuration-via-genicam-gige-visionreg">
-<h3>Option 2: Configuration via GenICam/GigE Vision®<a class="headerlink" href="#option-2-configuration-via-genicam-gige-visionreg" title="Permalink to this headline">¶</a></h3>
+<h3>Option 2: Configuration via GenICam/GigE Vision®<a class="headerlink" href="#option-2-configuration-via-genicam-gige-visionreg" title="Link to this heading">¶</a></h3>
 <p>The <em>rc_visard</em> complies to the <a class="reference external" href="https://doc.rc-visard.com/latest/en/glossary.html#term-gige-vision" title="(in rc_visard v26.10)"><span class="xref std std-term">GigE Vision</span></a>® 2.0 standard, i.e.
 any configuration tool compatible with GigE Vision® can be used
 to configure the device and particularly its network settings.
@@ -379,20 +372,20 @@ which can be downloaded free of charge for Windows and Linux from <a class="refe
 <p>The following command configures an exemplary, static IP address of
 192.168.188.10 and a sub-net mask of 255.255.0.0, where <code class="docutils literal notranslate"><span class="pre">rc_visard_id</span></code> is to
 be replaced by the sensor’s serial number or user-defined name.</p>
-<div class="code bash highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gc_config</span> <span class="o">&lt;</span><span class="n">rc_visard_id</span><span class="o">&gt;</span> <span class="o">-</span><span class="n">d</span> <span class="mi">0</span> <span class="o">-</span><span class="n">p</span> <span class="mi">1</span> <span class="o">-</span><span class="n">i</span> <span class="mf">192.168</span><span class="o">.</span><span class="mf">188.10</span> <span class="o">-</span><span class="n">s</span> <span class="mf">255.255</span><span class="o">.</span><span class="mf">0.0</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gc_config<span class="w"> </span>&lt;rc_visard_id&gt;<span class="w"> </span>-d<span class="w"> </span><span class="m">0</span><span class="w"> </span>-p<span class="w"> </span><span class="m">1</span><span class="w"> </span>-i<span class="w"> </span><span class="m">192</span>.168.188.10<span class="w"> </span>-s<span class="w"> </span><span class="m">255</span>.255.0.0
 </pre></div>
 </div>
 <p class="rubric">Example 2 - DHCP (fall back to Link-Local)</p>
 <p>If a DHCP server is available, <code class="docutils literal notranslate"><span class="pre">gc_config</span></code> lets you enable the
 <em>rc_visard</em>’s auto-configuration option via:</p>
-<div class="code bash highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gc_config</span> <span class="o">&lt;</span><span class="n">rc_visard_id</span><span class="o">&gt;</span> <span class="o">-</span><span class="n">d</span> <span class="mi">1</span> <span class="o">-</span><span class="n">p</span> <span class="mi">0</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gc_config<span class="w"> </span>&lt;rc_visard_id&gt;<span class="w"> </span>-d<span class="w"> </span><span class="m">1</span><span class="w"> </span>-p<span class="w"> </span><span class="m">0</span>
 </pre></div>
 </div>
 <p>If no DHCP server is found by the device, it falls back to Link-Local.</p>
 <p class="rubric">Example 3 - Link-Local only</p>
 <p>If you explicitly want to connect via Link-Local, <code class="docutils literal notranslate"><span class="pre">gc_config</span></code> lets
 you disable both the static IP option and the DHCP option via:</p>
-<div class="code bash highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">gc_config</span> <span class="o">&lt;</span><span class="n">rc_visard_id</span><span class="o">&gt;</span> <span class="o">-</span><span class="n">d</span> <span class="mi">0</span> <span class="o">-</span><span class="n">p</span> <span class="mi">0</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>gc_config<span class="w"> </span>&lt;rc_visard_id&gt;<span class="w"> </span>-d<span class="w"> </span><span class="m">0</span><span class="w"> </span>-p<span class="w"> </span><span class="m">0</span>
 </pre></div>
 </div>
 <p class="rubric">Reconnect the <em>rc_visard</em> and confirm proper network settings</p>
@@ -403,10 +396,13 @@ Here several options exist:</p>
 <li><p class="first">Initiate a reconnect via the discovery tool:</p>
 <blockquote>
 <div><ol class="arabic simple">
-<li>In the <code class="docutils literal notranslate"><span class="pre">rcdiscover-gui</span></code> click and select the respective sensor.</li>
-<li>Click <code class="docutils literal notranslate"><span class="pre">Reconnect</span> <span class="pre">rc_visard</span></code>. The reconnecting dialog window pops up.</li>
-<li>Make sure the correct sensor is selected, click the <code class="docutils literal notranslate"><span class="pre">Reconnect</span></code>-button
-and follow the dialog.</li>
+<li><p class="first">In the <code class="docutils literal notranslate"><span class="pre">rcdiscover-gui</span></code> click and select the respective sensor.</p>
+</li>
+<li><p class="first">Click <code class="docutils literal notranslate"><span class="pre">Reconnect</span> <span class="pre">rc_visard</span></code>. The reconnecting dialog window pops up.</p>
+</li>
+<li><p class="first">Make sure the correct sensor is selected, click the <code class="docutils literal notranslate"><span class="pre">Reconnect</span></code>-button
+and follow the dialog.</p>
+</li>
 </ol>
 </div></blockquote>
 </li>
@@ -439,7 +435,7 @@ by means of the <code class="docutils literal notranslate"><span class="pre">rcd
 </div>
 </div>
 <div class="section" id="optimizations-for-high-network-loads">
-<span id="sect-network-traffic-optimizations"></span><h2>Optimizations for high network loads<a class="headerlink" href="#optimizations-for-high-network-loads" title="Permalink to this headline">¶</a></h2>
+<span id="sect-network-traffic-optimizations"></span><h2>Optimizations for high network loads<a class="headerlink" href="#optimizations-for-high-network-loads" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">It is strongly recommended to not skip this section
@@ -451,22 +447,22 @@ warning issued by the GenICam driver.</p>
 high load in the network. In order to illustrate this, the following
 table shows the required bandwidth in percent, related to Gigabit Ethernet
 (i.e. 1 GBit/s).</p>
-<table border="1" class="docutils" id="id3">
-<caption><span class="caption-number">Table 1 </span><span class="caption-text">Exemplary workloads on 1 GBit/s Ethernet</span><a class="headerlink" href="#id3" title="Permalink to this table">¶</a></caption>
+<table class="docutils align-default" id="id3">
+<caption><span class="caption-number">Table 1 </span><span class="caption-text">Exemplary workloads on 1 GBit/s Ethernet</span><a class="headerlink" href="#id3" title="Link to this table">¶</a></caption>
 <colgroup>
-<col width="25%" />
-<col width="25%" />
-<col width="25%" />
-<col width="25%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
+<col style="width: 25.0%" />
 </colgroup>
-<thead valign="bottom">
+<thead>
 <tr class="row-odd"><th class="head">Image type</th>
 <th class="head">Image size</th>
 <th class="head">FPS</th>
 <th class="head">% of GigE Bandwidth</th>
 </tr>
 </thead>
-<tbody valign="top">
+<tbody>
 <tr class="row-even"><td>Left or right</td>
 <td>1280×960 pixel</td>
 <td>25 Hz</td>
@@ -502,7 +498,7 @@ connection.</p>
 <p>We therefore strongly recommend the following network optimizations
 if applicable.</p>
 <div class="section" id="enabling-jumbo-frames">
-<h3>Enabling “jumbo frames”<a class="headerlink" href="#enabling-jumbo-frames" title="Permalink to this headline">¶</a></h3>
+<h3>Enabling “jumbo frames”<a class="headerlink" href="#enabling-jumbo-frames" title="Link to this heading">¶</a></h3>
 <p>So called <a class="reference external" href="https://en.wikipedia.org/wiki/Jumbo_frame">jumbo frames</a> are UDP packets with more than the default 1500 bytes
 of payload. In network devices often this setting is referred to as
 <a class="reference external" href="https://en.wikipedia.org/wiki/Maximum_transmission_unit">maximum transmission unit (MTU)</a>.</p>
@@ -516,20 +512,9 @@ frames and needs be configured properly. Please contact your network
 administrator to enable jumbo frames on them.</p>
 <p>In the following we show examples how to set the host’s MTU to 9000 in Linux and Windows 10.</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-VWJ1bnR1 docutils container">
-<div class="docutils container">
-Ubuntu</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cyAxMA== docutils container">
-<div class="docutils container">
-Windows 10</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-VWJ1bnR1 active docutils container">
-<p class="rubric">Temporarily</p>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-VWJ1bnR1" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-VWJ1bnR1" name="VWJ1bnR1" role="tab" tabindex="0">Ubuntu</button><button aria-controls="panel-0-V2luZG93cyAxMA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cyAxMA==" name="V2luZG93cyAxMA==" role="tab" tabindex="-1">Windows 10</button></div><div aria-labelledby="tab-0-VWJ1bnR1" class="sphinx-tabs-panel group-tab" id="panel-0-VWJ1bnR1" name="VWJ1bnR1" role="tabpanel" tabindex="0"><p class="rubric">Temporarily</p>
 <p>Enter the following command in the terminal.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ifconfig &lt;interface&gt; mtu <span class="m">9000</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>&lt;interface&gt;<span class="w"> </span>mtu<span class="w"> </span><span class="m">9000</span>
 </pre></div>
 </div>
 <p class="rubric">Persistently</p>
@@ -538,9 +523,7 @@ Windows 10</div>
 <li>Select interface and edit settings</li>
 <li>On “Ethernet” tab, change MTU to 9000</li>
 </ol>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cyAxMA== docutils container">
-<p>In Windows the settings for jumbo frames can be found
+</div><div aria-labelledby="tab-0-V2luZG93cyAxMA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cyAxMA==" name="V2luZG93cyAxMA==" role="tabpanel" tabindex="0"><p>In Windows the settings for jumbo frames can be found
 in the advanced settings of the network driver:</p>
 <blockquote>
 <div><ol class="arabic simple">
@@ -552,14 +535,13 @@ in the advanced settings of the network driver:</p>
 <li>Select “9014 Bytes”</li>
 </ol>
 </div></blockquote>
-</div>
-</div>
+</div></div>
 </div>
 <div class="section" id="increase-the-receive-buffer-size-linux-only">
-<h3>Increase the Receive Buffer Size (Linux only)<a class="headerlink" href="#increase-the-receive-buffer-size-linux-only" title="Permalink to this headline">¶</a></h3>
+<h3>Increase the Receive Buffer Size (Linux only)<a class="headerlink" href="#increase-the-receive-buffer-size-linux-only" title="Link to this heading">¶</a></h3>
 <p>Another helpful option is to increase the network stack’s receive buffer size.
 Temporarily, this option can be set and tested via</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo sysctl -w net.core.rmem_max<span class="o">=</span><span class="m">33554432</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>sysctl<span class="w"> </span>-w<span class="w"> </span>net.core.rmem_max<span class="o">=</span><span class="m">33554432</span>
 </pre></div>
 </div>
 <p>To make the changes persistent place a file <code class="docutils literal notranslate"><span class="pre">10-gev-perf.conf</span></code>
@@ -571,7 +553,7 @@ with the line</p>
 </div>
 </div>
 <div class="section" id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline">¶</a></h2>
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
 <p class="toggle-header" id="faq-network-device-not-discovered"><strong>The rc_visard is not discovered</strong></p>
 <div class="toggle-content docutils container">
 <blockquote>
@@ -675,29 +657,41 @@ for high loads</span></a>.</div></blockquote>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.js"></script>
-      <script type="text/javascript" src="../_static/sphinx_tabs/tabs.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_visard_general/network_setup.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

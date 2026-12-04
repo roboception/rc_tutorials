@@ -1,8 +1,11 @@
 rc_visard tutorials
+===================
 
-This is the landing page for the
+This is the landing page for the |rc-visard|' tutorials.
 
-rc_visard
+.. toctree::
+   :maxdepth: 2
 
-' tutorials.
-
+   network_setup
+   data_recording
+   opencv_example.rst

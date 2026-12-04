@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Getting started &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Getting started &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Universal Robots tutorials" href="overview.html"/>
         <link rel="next" title="Hand-eye calibration" href="handeyecalibration.html"/>
@@ -196,7 +191,7 @@
            <div itemprop="articleBody">
             
   <div class="section" id="getting-started">
-<span id="ur-getting-started"></span><h1>Getting started<a class="headerlink" href="#getting-started" title="Permalink to this headline">¶</a></h1>
+<span id="ur-getting-started"></span><h1>Getting started<a class="headerlink" href="#getting-started" title="Link to this heading">¶</a></h1>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">Roboception’s URCap is working with software 3.12.0 or newer for CB series, and 5.6.0 or newer for E-series.
@@ -227,7 +222,7 @@ and start your first program. The bundle is sold in two versions: with or withou
 <li><a class="reference external" href="https://roboception.com/software-tools/iocontrol/">rc_reason IOControl Module</a></li>
 </ul>
 <div class="section" id="software-installation">
-<h2>Software installation<a class="headerlink" href="#software-installation" title="Permalink to this headline">¶</a></h2>
+<h2>Software installation<a class="headerlink" href="#software-installation" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li>Download the URCap from Roboception’s <a class="reference external" href="https://roboception.com/resources/knowledge-base/">download page</a></li>
 <li>Copy the URCap file to a USB flash drive</li>
@@ -239,13 +234,14 @@ and start your first program. The bundle is sold in two versions: with or withou
 </ol>
 <p>After rebooting the robot, the rc_visard_urcap application should be marked by a green tick in the URCaps Setup window
 (see <a class="reference internal" href="#fig-successful-installed-urcap"><span class="std std-numref">Fig. 62</span></a>).</p>
-<div class="figure align-center" id="id8">
-<span id="fig-successful-installed-urcap"></span><a class="reference internal image-reference" href="../_images/urcap_setup.png"><img alt="../_images/urcap_setup.png" src="../_images/urcap_setup.png" style="width: 300px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 62 </span><span class="caption-text">Successfully installed <em>rc_visard</em> URCap.</span></p>
+<div class="figure align-center" id="id3">
+<span id="fig-successful-installed-urcap"></span><a class="reference internal image-reference" href="../_images/urcap_setup.png"><img alt="../_images/urcap_setup.png" src="../_images/urcap_setup.png" style="width: 300px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 62 </span><span class="caption-text">Successfully installed <em>rc_visard</em> URCap.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="connect-the-sensor">
-<span id="urcap-urcap-setup-image"></span><h2>Connect the sensor<a class="headerlink" href="#connect-the-sensor" title="Permalink to this headline">¶</a></h2>
+<span id="urcap-urcap-setup-image"></span><h2>Connect the sensor<a class="headerlink" href="#connect-the-sensor" title="Link to this heading">¶</a></h2>
 <p>You can connect the <em>rc_visard</em> directly to the ethernet port of the Universal Robot controller, or through a network switch.
 During setup, it is recommended to establish a connection via switch, since some parts of the <em>rc_visard</em> interface are not
 fully duplicated in URCap and are only available through the Web GUI. It might be necessary to use an external PC to configure
@@ -261,9 +257,10 @@ the <em>rc_visard</em> or its software modules.</p>
 <p class="last">A Link-Local address might change after reboot, therefore, we recommended assigning a static IP address or using a DHCP
 server for network configuration.</p>
 </div>
-<div class="figure align-center" id="id9">
-<a class="reference internal image-reference" href="../_images/installation_node.png"><img alt="../_images/installation_node.png" src="../_images/installation_node.png" style="width: 300px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 63 </span><span class="caption-text">Sample setup. The robot has established a connection to the <em>rc_visard</em> and displays status information and the rectified left image.</span></p>
+<div class="figure align-center" id="id4">
+<a class="reference internal image-reference" href="../_images/installation_node.png"><img alt="../_images/installation_node.png" src="../_images/installation_node.png" style="width: 300px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 63 </span><span class="caption-text">Sample setup. The robot has established a connection to the <em>rc_visard</em> and displays status information and the rectified left image.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 <span class="target" id="urcap-installation-node-image"></span></div>
 </div>
@@ -305,27 +302,40 @@ server for network configuration.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_urcap/gettingstarted.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

@@ -17,6 +17,9 @@
 body, h1, h2, h3, h4, h5, h6, a, ul, li, p, span {
   font-family: "Kuka Bulo", "Calibri", Helvetica, sans-serif; }
 
+.highlight span.w {
+  font-family: inherit; }
+
 .wy-nav-content {
   background-color: #ffffff; }
 

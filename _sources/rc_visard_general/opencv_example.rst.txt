@@ -1,325 +1,353 @@
-Getting started with the rc_visard and OpenCV
+.. |library| replace:: ``rc_visard_opencv_example``
+.. |exe| replace:: ``rc_visard_show_streams``
+.. |rcgenapi| replace:: ``rc_genicam_api``
+.. |opencv| replace:: OpenCV
+.. |genicam| replace:: GenICam
 
-This tutorial shows how to get started with the
+Getting started with the |rc_visard| and OpenCV
+===============================================
 
-rc_visard
-
- and OpenCV. We will show how to receive image streams from the
-
-rc_visard
-
- with OpenCV via Roboception's GenICam Convenience Layer
-"rc_genicam_api".
+This tutorial shows how to get started with the |rc_visard| and |opencv|.
+We will show how to receive image streams from the |rc_visard| with |opencv|
+via |company_partner|'s |genicam| Convenience Layer |rcgenapi|.
 
 Before we start
+---------------
 
-Before going through this tutorial, the following prerequisites should
-be met.
+Before going through this tutorial, the following prerequisites should be met.
 
--[ The
+.. rubric:: The |rc_visard| is up and running:
 
-rc_visard
+#. The |rc_visard| is running and connected properly to a network or directly to a computer.
+   One can verify that with our `discovery tool <https://github.com/roboception/rcdiscover/releases/>`_.
+#. One should know the serial number or user defined name of the |rc_visard|.
+   The serial number is of the format 029xxxxx.
+   It will be referred to as ``rc_visard_id`` in the remainder of this tutorial.
+#. The |rc_visard| has the latest firmware (version |rcvisard_version|).
+   The firmware version can be verified on the :menuselection:`System --> Firmware & License` page of the |webgui|.
 
- is up and running: ]-
+.. rubric:: Download and install the following required client software:
 
-The rc_visard is running and connected properly to a network or
-directly to a computer. One can verify that with our discovery tool.
+.. tabs::
 
-One should know the serial number or user defined name of the
-rc_visard. The serial number is of the format 029xxxxx. It will be
-referred to as rc_visard_id in the remainder of this tutorial.
+    .. group-tab:: Linux
 
-The rc_visard has the latest firmware (version 26.10). The firmware
-version can be verified on the System ‣ Firmware & License page of the
-Web GUI.
+        #. Install `rc_genicam_api <https://github.com/roboception/rc_genicam_api/releases>`_.
+           The minimum required version is 2.0.
+        #. Install `OpenCV <https://opencv.org/>`_. The minimum required version is 2.0.
 
--[ Download and install the following required client software: ]-
+           For Ubuntu, installation can be done from the terminal with:
 
-Linux
+           .. code-block:: bash
 
-Install rc_genicam_api. The minimum required version is 2.0.
+              apt install libopencv-dev
 
-Install OpenCV. The minimum required version is 2.0.  For Ubuntu,
-installation can be done from the terminal with:  apt install
-libopencv-dev
+        #. Install `cmake <https://cmake.org/>`_. The minimum required version is 2.8.12.
 
-Install cmake. The minimum required version is 2.8.12.  For Ubuntu,
-installation can be done from the terminal with:  apt install cmake
+           For Ubuntu, installation can be done from the terminal with:
 
-Windows
+           .. code-block:: bash
 
-Download rc_genicam_api
+              apt install cmake
 
-Install OpenCV. The minimum required version is 2.0.  Pre-built
-binaries can be downloaded here.
+    .. group-tab:: Windows
 
-Install cmake. The minimum required version is 2.8.12.
+        #. Download `rc_genicam_api <https://github.com/roboception/rc_genicam_api/releases>`_
+        #. Install `OpenCV <https://opencv.org/>`_. The minimum required version is 2.0.
 
-Install Microsoft Visual Studio-IDE
+           Pre-built binaries can be downloaded `here <https://sourceforge.net/projects/opencvlibrary/files/opencv-win/>`_.
+
+        #. Install `cmake <https://cmake.org/>`_. The minimum required version is 2.8.12.
+        #. Install `Microsoft Visual Studio-IDE <https://visualstudio.microsoft.com/de/vs/>`_
 
 Compiling the example program
+-----------------------------
 
-We provide an example program which shows how to receive image streams
-from the
+We provide an example program which shows how to receive image streams from
+the |rc_visard| using |rcgenapi| and how to convert them to an
+|opencv| representation.
+The example can be downloaded from |company_partner|'s
+`GitHub repository <https://github.com/roboception/rc_visard_opencv_example>`_.
 
-rc_visard
+To successfully compile the program, above prerequisites should be met.
 
- using "rc_genicam_api" and how to convert them to an OpenCV
-representation. The example can be downloaded from Roboception's
+.. tabs::
 
-GitHub repository
+    .. group-tab:: Linux
 
-.
+        After downloading or cloning the repository, change into the
+        repository's directory.
+        In a terminal, run the following commands:
 
-To successfully compile the program, above prerequisites should be
-met.
+        .. code-block:: bash
 
-Linux
+           mkdir build    # make a build directory
+           cd build       # change to that directory
+           cmake ..       # run cmake to configure the build
+           make           # build the example
 
-After downloading or cloning the repository, change into the
-repository's directory. In a terminal, run the following commands:
+    .. group-tab:: Windows
 
-   mkdir build    # make a build directory
-   cd build       # change to that directory
-   cmake ..       # run cmake to configure the build
-   make           # build the example
+        #. Create a folder ``build`` in the repository.
+        #. Run ``CMake (cmake-gui)``
+        #. In cmake, set the source code location to the repository folder
+        #. Set the binaries location to the just created ``build`` folder
+        #. Click *Configure*
+        #. A pop-up will open, asking for the *generator*
+        #. Choose the installed version of Visual Studio
+        #. Click finish
+        #. Wait until configuration is finished
+        #. Most likely, an error about not finding |opencv| will occur
 
-Windows
+           #. Set ``OpenCV_DIR`` to the subfolder ``build\x64\vc15\lib``
+              of the |opencv| installation path
+           #. Again, click *Configure*
 
-Create a folder build in the repository.
+        #. Most likely, an error about not finding |rcgenapi| will occur
 
-Run CMake (cmake-gui)
+           #. Set ``RC_GENICAM_API_DIR`` to the subfolder ``lib\rc_genicam_api`` of the |rcgenapi| installation path
+           #. Again, click *Configure*
 
-In cmake, set the source code location to the repository folder
+        #. Set ``CMAKE_INSTALL_PREFIX`` to the folder where the example is installed (e.g. ``install`` in the repository)
+        #. Click *Generate*
+        #. Click *Open Project*. Microsoft Visual Studio-IDE will open
+        #. In Visual Studio, right-click on *ALL_BUILD* and choose *Build*
+        #. Right-click on *INSTALL* and choose *Build*
 
-Set the binaries location to the just created build folder
+The build will yield a shared library (|library|) and
+an executable (|exe|), which uses the shared library.
 
-Click Configure
-
-A pop-up will open, asking for the generator
-
-Choose the installed version of Visual Studio
-
-Click finish
-
-Wait until configuration is finished
-
-Most likely, an error about not finding OpenCV will occur  Set
-OpenCV_DIR to the subfolder build\x64\vc15\lib of the OpenCV
-installation path  Again, click Configure
-
-Most likely, an error about not finding rc_genicam_api will occur  Set
-RC_GENICAM_API_DIR to the subfolder lib\rc_genicam_api of the
-rc_genicam_api installation path  Again, click Configure
-
-Set CMAKE_INSTALL_PREFIX to the folder where the example is installed
-(e.g. install in the repository)
-
-Click Generate
-
-Click Open Project. Microsoft Visual Studio-IDE will open
-
-In Visual Studio, right-click on ALL_BUILD and choose Build
-
-Right-click on INSTALL and choose Build
-
-The build will yield a shared library ("rc_visard_opencv_example") and
-an executable ("rc_visard_show_streams"), which uses the shared
-library.
+.. _opencv-running-example-program:
 
 Running the example program
+---------------------------
 
-The example executable "rc_visard_show_streams" shows live image
-streams in an OpenCV window. One can specify which streams to enable
-by setting command line options.
+The example executable |exe| shows live image streams in an |opencv| window.
+One can specify which streams to enable by setting command line options.
 
-Linux
+.. tabs::
 
-In case above build instructions were used, one should first change to
-the "tools" directory in "build" before running the program:
+  .. group-tab:: Linux
 
-   cd tools
+        In case above build instructions were used, one should first change to
+        the ``tools`` directory in ``build`` before running the program:
 
-To run the program, the general syntax is:
+        .. code-block:: bash
 
-   ./rc_visard_show_streams [options] <rc_visard_id>
+          cd tools
 
-Windows
+        To run the program, the general syntax is:
 
-In the following we assume that above build instructions were followed
-and that the example program was installed into "install" in the
-repository folder.
+        .. code-block:: bash
 
-Open the install folder
+          ./rc_visard_show_streams [options] <rc_visard_id>
 
-In the address bar of the Windows Explorer window, type cmd to open a
-command line window
+  .. group-tab:: Windows
 
-To run the program, use the following command
-rc_visard_show_streams.exe [options] <rc_visard_id>
+        In the following we assume that above build instructions were followed
+        and that the example program was installed into ``install`` in the
+        repository folder.
 
-Note: The "PATH" environment variable should be set to the
-  appropriate folders containing the OpenCV and "rc_genicam_api" DLLs.
-  Otherwise, an error will occur when running
-  "rc_visard_show_streams".
+        #. Open the ``install`` folder
+        #. In the address bar of the Windows Explorer window, type ``cmd``
+           to open a command line window
+        #. To run the program, use the following command
 
-"<rc_visard_id>" is to be replaced by the
+           .. code-block:: bash
 
-rc_visard
+             rc_visard_show_streams.exe [options] <rc_visard_id>
 
- serial number, GenTL ID or user defined ID.
+        .. note:: The ``PATH`` environment variable should be set to the
+                  appropriate folders containing the |opencv| and |rcgenapi|
+                  DLLs. Otherwise, an error will occur when running |exe|.
 
-"[options]" can be
+``<rc_visard_id>`` is to be replaced by the |rc_visard| serial number, GenTL ID
+or user defined ID.
 
---left: connect to the left image stream
+``[options]`` can be
 
---right: connect to the right image stream
-
---disparity: connect to the disparity image stream
-
---confidence: connect to the confidence image stream
-
---error: connect to the error image stream
-
---synchronize: synchronize the received images by their timestamp
+- ``--left``: connect to the left image stream
+- ``--right``: connect to the right image stream
+- ``--disparity``: connect to the disparity image stream
+- ``--confidence``: connect to the confidence image stream
+- ``--error``: connect to the error image stream
+- ``--synchronize``: synchronize the received images by their timestamp
 
 For example, to show the left and right image, run:
 
-Linux
+.. tabs::
 
-   ./rc_visard_show_streams --left --right <rc_visard_id>
+  .. group-tab:: Linux
 
-Windows
+        .. code-block:: bash
 
-   rc_visard_show_streams.exe --left --right <rc_visard_id>
+          ./rc_visard_show_streams --left --right <rc_visard_id>
 
-While the program is running, press "n" (next), "p" (previous) to
-cycle through the enabled image streams. Press "q" to exit the
-program.
+  .. group-tab:: Windows
+
+        .. code-block:: bash
+
+          rc_visard_show_streams.exe --left --right <rc_visard_id>
+
+While the program is running, press ``n`` (next), ``p`` (previous)
+to cycle through the enabled image streams. Press ``q`` to exit the program.
 
 Explanation of the example's source code
+-----------------------------------------
 
-The example is documented using
+The example is documented using `Doxygen <http://www.doxygen.org/>`__.
+To generate the source code documentation, perform the following steps:
 
-Doxygen
+.. tabs::
 
-. To generate the source code documentation, perform the following
-steps:
+  .. group-tab:: Linux
 
-Linux
+        In the ``build`` directory, run:
 
-In the "build" directory, run:
+        .. code-block:: bash
 
-   make doc
+          make doc
 
-Afterwards, open "index.html" in "doc/html".
+        Afterwards, open ``index.html`` in ``doc/html``.
 
-Windows
+  .. group-tab:: Windows
 
-Install Doxygen
-
-In the cmake-gui, click on Configure and then Generate
-
-Click on Open Project
-
-In Microsoft Visual Studio-IDE, right-click on doc and choose BUILD
-
-Go to the build\doc\html subfolder of the repository
-
-Open index.html
+        #. Install `Doxygen <http://www.stack.nl/~dimitri/doxygen/download.html#srcbin>`__
+        #. In the ``cmake-gui``, click on *Configure* and then *Generate*
+        #. Click on *Open Project*
+        #. In Microsoft Visual Studio-IDE, right-click on *doc* and choose *BUILD*
+        #. Go to the ``build\doc\html`` subfolder of the repository
+        #. Open ``index.html``
 
 Project structure
+'''''''''''''''''
 
+.. graphviz::
+   :caption: Dependency diagram
+   :align: center
 
-The example consists of a shared library "rc_visard_opencv_example"
-and an executable "rc_visard_show_streams". The library is designed to
-make it easy to reuse it for other projects that require OpenCV
-images. Below, the library will be described in more detail.
+   digraph dependencies {
+      rankdir=BT;
+      splines=ortho;
+      node [shape=record,
+            style=filled,
+            fillcolor=gray95,
+            fontname=Consolas,
+            fontsize=10];
+      rcgenapi [label="rc_genicam_api"];
+      opencv [label="OpenCV"];
+      lib [label="rc_visard_opencv_example"];
+      exe [label="rc_visard_show_streams"];
+      exe -> lib;
+      exe -> opencv;
+      lib -> opencv;
+      lib -> rcgenapi;
+   }
 
-Both the library and the executable depend on OpenCV. "rc_genicam_api"
-is hidden by the shared library "rc_visard_opencv_example".
+The example consists of a shared library |library| and an
+executable |exe|.
+The library is designed to make it easy to reuse it for other projects that
+require |opencv| images.
+Below, the library will be described in more detail.
+
+Both the library and the executable depend on |opencv|.
+|rcgenapi| is hidden by the shared library |library|.
 
 Library structure
+'''''''''''''''''
 
+.. graphviz::
+   :caption: Simplified class diagram
+   :align: center
 
-The core class of "rc_visard_opencv_example" is "GcReceiver". It wraps
-"rc_genicam_api", takes care of bootstrapping and shutting down the
-connection to the
+   digraph class {
+      node [shape=record,
+            style=filled,
+            fillcolor=gray95,
+            fontname=Consolas,
+            fontsize=10];
 
-rc_visard
+      gcreceiver [label="{GcReceiver|GcReceiver(string device_id)\lopen()\linitializeStreams(list\<ImageReceiverFactory\>)\lreceive(...): ImageSet\l...}"];
+      imagereceiver [label="{ImageReceiver|process(...): bool\l...}"];
+      imagereceiverfactory [label="{ImageReceiverFactory|enableAndMake(...): ImageReceiver\l...}"];
+      image [label="Image"];
+      imageset [label="ImageSet"];
 
-, and delegates decoding of image streams to the appropriate
-"ImageReceiver".
+      imagereceiver -> gcreceiver [arrowhead=diamond];
 
-"ImageReceiver" is an abstract base class of the concrete classes
-"IntensityReceiver", "DisparityReceiver", "ConfidenceReceiver" and
-"ErrorReceiver", each of which is responsible for receiving one kind
-of image stream. Each concrete "ImageReceiver" implements a) enabling
-of the image stream from the
+      image -> imageset [arrowhead=odiamond];
+   }
 
-rc_visard
+The core class of |library| is ``GcReceiver``.
+It wraps |rcgenapi|, takes care of bootstrapping and shutting down the
+connection to the |rc_visard|, and delegates decoding of image streams to
+the appropriate ``ImageReceiver``.
 
- and b) converting the GenICam representation of the image to an
-OpenCV representation.
+``ImageReceiver`` is an abstract base class of the concrete classes
+``IntensityReceiver``, ``DisparityReceiver``, ``ConfidenceReceiver`` and
+``ErrorReceiver``, each of which is responsible for receiving one kind of
+image stream.
+Each concrete ``ImageReceiver`` implements a) enabling of the image stream
+from the |rcvisard| and b) converting the |genicam| representation of the image
+to an |opencv| representation.
 
-The user of the library decides which image streams to enable by
-passing a list of "ImageReceiverFactory"s to "GcReceiver". For each
-concrete "ImageReceiver" there is child class of
-"ImageReceiverFactory", e.g. "IntensityReceiverFactory".
+The user of the library decides which image streams to enable by passing
+a list of ``ImageReceiverFactory``\ s to ``GcReceiver``.
+For each concrete ``ImageReceiver`` there is child class of
+``ImageReceiverFactory``, e.g. ``IntensityReceiverFactory``.
 
 To set up streaming of images, the following steps are required:
 
-Create a new GcReceiver. Its constructor requires the rc_visard_id.
+#. Create a new ``GcReceiver``. Its constructor requires the ``rc_visard_id``.
+#. Call ``GcReceiver::open()`` to open the connection to the |rc_visard|.
+#. Call ``GcReceiver::initializeStreams()`` and pass the list of
+   ``ImageReceiverFactory``\ s.
 
-Call GcReceiver::open() to open the connection to the rc_visard.
+After set-up was successful, we can start receiving images.
+For that, ``GcReceiver::receive()`` needs to be called.
+It grabs the latest image from the |genicam| buffer and passes it to
+each ``ImageReceiver`` via its ``process()`` method, until one of them takes
+responsibility for it.
+The image buffer is then stored in a queue in the ``ImageReceiver``.
+Afterwards, the image can be extracted from the queue and converted to an
+|opencv| representation by calling ``ImageReceiver::grab()`` and passing
+the timestamp of the image.
+This all happens inside ``GcReceiver::receive()``, so the user does not
+need to care about it.
+``receive()`` will return an ``ImageSet`` with all received images contained.
 
-Call GcReceiver::initializeStreams() and pass the list of
-ImageReceiverFactorys.
+``ImageSet`` is an aggregation of ``Image``\ s, one for each image type, including
+left, right, confidence, disparity and error image.
+Depending on whether synchronization is enabled
+(see :ref:`command line options<opencv-running-example-program>`), the returned
+ImageSet either contains a complete set of synchronized images or only the
+one image that was just received.
 
-After set-up was successful, we can start receiving images. For that,
-"GcReceiver::receive()" needs to be called. It grabs the latest image
-from the GenICam buffer and passes it to each "ImageReceiver" via its
-"process()" method, until one of them takes responsibility for it. The
-image buffer is then stored in a queue in the "ImageReceiver".
-Afterwards, the image can be extracted from the queue and converted to
-an OpenCV representation by calling "ImageReceiver::grab()" and
-passing the timestamp of the image. This all happens inside
-"GcReceiver::receive()", so the user does not need to care about it.
-"receive()" will return an "ImageSet" with all received images
-contained.
-
-"ImageSet" is an aggregation of "Image"s, one for each image type,
-including left, right, confidence, disparity and error image.
-Depending on whether synchronization is enabled (see
-
-command line options
-
-), the returned ImageSet either contains a complete set of
-synchronized images or only the one image that was just received.
 
 Enabling image streams
+''''''''''''''''''''''
 
-To get some insights into the internal working of
-"rc_visard_opencv_example", this and the following section will
-explain how image streams are enabled and how the GenICam
-representation of images is converted to OpenCV.
+To get some insights into the internal working of |library|, this
+and the following section will explain how image streams are enabled and
+how the |genicam| representation of images is converted to |opencv|.
 
-Before enabling image streams, the connection to the
+Before enabling image streams, the connection to the |rc_visard| needs to
+be set up.
 
-rc_visard
+.. code-block:: cpp
 
- needs to be set up.
+    // Implemented in gc_receiver.cc
 
-   // Implemented in gc_receiver.cc
+    std::string rc_visard_id = "rc_visard";
+    // search for the device
+    std::shared_ptr<rcg::Device> device = rcg::getDevice(rc_visard_id.c_str());
+    // open the connection
+    device->open(rcg::Device::CONTROL);
 
-   std::string rc_visard_id = "rc_visard";
-   // search for the device
-   std::shared_ptr<rcg::Device> device = rcg::getDevice(rc_visard_id.c_str());
-   // open the connection
-   device->open(rcg::Device::CONTROL);
+The following code exemplarily shows how to enable streaming of the intensity
+image, which contains the left camera image.
 
-The following code exemplarily shows how to enable streaming of the
-intensity image, which contains the left camera image.
+.. code-block:: cpp
 
    // Implemented in gc_receiver.cc and image_receiver.cc
 
@@ -335,26 +363,30 @@ intensity image, which contains the left camera image.
    streams[0]->open();
    streams[0]->startStreaming();
 
-Converting GenICam images to OpenCV
 
-Depending on the image type, there is a different conversion required
-to get from the GenICam representation to the OpenCV representation of
-an image. Here, we will show the simple example of converting the
-GenICam monochrome intensity stream to an OpenCV "cv::Mat". For the
-other conversions, please refer to "image_receiver.cc" in the
+Converting |genicam| images to |opencv|
+'''''''''''''''''''''''''''''''''''''''
+
+Depending on the image type, there is a different conversion required to get
+from the |genicam| representation to the |opencv| representation of an image.
+Here, we will show the simple example of converting the |genicam| monochrome
+intensity stream to an |opencv| ``cv::Mat``.
+For the other conversions, please refer to ``image_receiver.cc`` in the
 repository.
 
-The queue in "ImageReceiver" provides images of type "rcg::Image".
-Internally, the image data is stored in a contiguous block of memory
-in an eight bit representation, so each byte represents one monochrome
-pixel. Since "cv::Mat" uses the same eight bit representation, we
-don't need any byte-to-byte conversion.
+The queue in ``ImageReceiver`` provides images of type ``rcg::Image``.
+Internally, the image data is stored in a contiguous block of memory in an
+eight bit representation, so each byte represents one monochrome pixel.
+Since ``cv::Mat`` uses the same eight bit representation, we don't need any
+byte-to-byte conversion.
 
-Yet, a simple copy of the memory block of "rcg::Image" into a
-"cv::Mat" is not ideal because "rcg::Image" may contain padding bytes
-appended to each image row. Therefore, we copy each row separately,
-while skipping the padding bytes, in order to generate a continuous
-cv::Mat.
+Yet, a simple copy of the memory block of ``rcg::Image`` into a ``cv::Mat``
+is not ideal because ``rcg::Image`` may contain padding bytes appended to
+each image row.
+Therefore, we copy each row separately, while skipping the padding bytes,
+in order to generate a continuous cv::Mat.
+
+.. code-block:: cpp
 
    // Implemented in image_receiver.cc
 

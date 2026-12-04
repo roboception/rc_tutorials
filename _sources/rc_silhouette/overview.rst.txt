@@ -1,8 +1,11 @@
 SilhouetteMatch tutorials
+=========================
 
-This is the landing page for the
+This is the landing page for the :doc:`rcvisard:silhouettematch` tutorials.
 
-SilhouetteMatch
+.. toctree::
+   :maxdepth: 2
 
- tutorials.
-
+   template_generation
+   getting_started
+   troubleshooting

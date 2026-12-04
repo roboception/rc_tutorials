@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>End-to-end system accuracy test &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>End-to-end system accuracy test &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="KUKA robot tutorials" href="overview.html"/>
         <link rel="prev" title="KUKA robot tutorials" href="overview.html"/> 
@@ -196,9 +191,9 @@
            <div itemprop="articleBody">
             
   <div class="section" id="end-to-end-system-accuracy-test">
-<span id="kuka-system-accuracy-test"></span><h1>End-to-end system accuracy test<a class="headerlink" href="#end-to-end-system-accuracy-test" title="Permalink to this headline">¶</a></h1>
+<span id="kuka-system-accuracy-test"></span><h1>End-to-end system accuracy test<a class="headerlink" href="#end-to-end-system-accuracy-test" title="Link to this heading">¶</a></h1>
 <div class="section" id="introduction">
-<h2>Introduction<a class="headerlink" href="#introduction" title="Permalink to this headline">¶</a></h2>
+<h2>Introduction<a class="headerlink" href="#introduction" title="Link to this heading">¶</a></h2>
 <p>Vision-guided robot systems can show positioning inaccuracies that often stem from a degraded hand-eye calibration,
 typically caused by small physical changes like camera movements. These inaccuracies manifest as inconsistent
 positioning - objects may be gripped with an offset that varies depending on their workspace position. While
@@ -209,7 +204,7 @@ with KUKA robots and determine if recalibration is necessary. The test uses Apri
 pointing tool to verify the accuracy of the entire chain from vision detection to physical robot positioning.</p>
 </div>
 <div class="section" id="required-materials-and-prerequisites">
-<h2>Required materials and prerequisites<a class="headerlink" href="#required-materials-and-prerequisites" title="Permalink to this headline">¶</a></h2>
+<h2>Required materials and prerequisites<a class="headerlink" href="#required-materials-and-prerequisites" title="Link to this heading">¶</a></h2>
 <p>Before starting the verification:</p>
 <ul class="simple">
 <li>Ensure your robot cell is operational</li>
@@ -226,30 +221,31 @@ pointing tool to verify the accuracy of the entire chain from vision detection t
 </ul>
 </div>
 <div class="section" id="requirements-and-setup">
-<h2>Requirements and setup<a class="headerlink" href="#requirements-and-setup" title="Permalink to this headline">¶</a></h2>
+<h2>Requirements and setup<a class="headerlink" href="#requirements-and-setup" title="Link to this heading">¶</a></h2>
 <div class="section" id="verification-sheet">
-<h3>Verification sheet<a class="headerlink" href="#verification-sheet" title="Permalink to this headline">¶</a></h3>
-<p>Download the <a class="reference download internal" download="" href="../_downloads/7cdf11c978aa69c19e8c2770c853b514/End-to-end_Accuracy_Check.pdf"><code class="xref download docutils literal notranslate"><span class="pre">End-to-end</span> <span class="pre">System</span> <span class="pre">Accuracy</span> <span class="pre">Check</span> <span class="pre">sheet</span></code></a>.
+<h3>Verification sheet<a class="headerlink" href="#verification-sheet" title="Link to this heading">¶</a></h3>
+<p>Download the <a class="reference download internal" download="" href="../_downloads/d6a652a7183bd44d1f1e4624fa3954c9/End-to-end_Accuracy_Check.pdf"><code class="xref download docutils literal notranslate"><span class="pre">End-to-end</span> <span class="pre">System</span> <span class="pre">Accuracy</span> <span class="pre">Check</span> <span class="pre">sheet</span></code></a>.
 It displays two AprilTags positioned in opposite corners with a center crosshair marker between them.</p>
 <p>Print the sheet in high quality, black and white. Mount the print on a planar but soft surface, such as foam board
 or cardboard. This allows the pointing tip to safely penetrate the paper if positioning offsets occur during verification.</p>
-<div class="figure align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/End-to-end_Accuracy_Check_wh.svg"><img alt="Hand-eye calibration test sheet" src="../_images/End-to-end_Accuracy_Check_wh.svg" width="300px" /></a>
-<p class="caption"><span class="caption-number">Fig. 77 </span><span class="caption-text">Verification sheet showing AprilTags and center marker</span></p>
+<div class="figure align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/End-to-end_Accuracy_Check_wh.svg"><img alt="Hand-eye calibration test sheet" src="../_images/End-to-end_Accuracy_Check_wh.svg" style="width: 300px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 76 </span><span class="caption-text">Verification sheet showing AprilTags and center marker</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 </div>
 </div>
 <div class="section" id="tool-requirements-and-configuration">
-<h2>Tool requirements and configuration<a class="headerlink" href="#tool-requirements-and-configuration" title="Permalink to this headline">¶</a></h2>
+<h2>Tool requirements and configuration<a class="headerlink" href="#tool-requirements-and-configuration" title="Link to this heading">¶</a></h2>
 <div class="section" id="required-tool-components">
-<h3>Required tool components<a class="headerlink" href="#required-tool-components" title="Permalink to this headline">¶</a></h3>
+<h3>Required tool components<a class="headerlink" href="#required-tool-components" title="Link to this heading">¶</a></h3>
 <p>A precision pointing tool is required for this verification process. This can be either a dedicated pointing tool
 (such as a dart tip) mounted directly to the robot flange, or a pointing tip attached to a flat surface that can
 be picked up using a suction gripper. The key requirement is that the tool provides a precise, sharp point for
 accurate measurements.</p>
 </div>
 <div class="section" id="tcp-configuration">
-<h3>TCP configuration<a class="headerlink" href="#tcp-configuration" title="Permalink to this headline">¶</a></h3>
+<h3>TCP configuration<a class="headerlink" href="#tcp-configuration" title="Link to this heading">¶</a></h3>
 <p>Configure the tool settings according to your KUKA robot system manual:</p>
 <ol class="arabic simple">
 <li>Define a new tool</li>
@@ -271,7 +267,7 @@ accurate measurements.</p>
 </div>
 </div>
 <div class="section" id="measure-application-accuracy">
-<h2>Measure application accuracy<a class="headerlink" href="#measure-application-accuracy" title="Permalink to this headline">¶</a></h2>
+<h2>Measure application accuracy<a class="headerlink" href="#measure-application-accuracy" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li>Download the verification program from <a class="reference external" href="https://github.com/roboception/eki_examples/tree/master/examples/SystemAccuracyTest">Roboception’s EKI_examples GitHub page</a></li>
 <li>Print the robot test grid and stick it to a plane surface (e.g. cardboard)</li>
@@ -288,13 +284,15 @@ accurate measurements.</p>
 <p class="first admonition-title">Warning</p>
 <p class="last">No collision checks are active. Please make sure the robot has a collision-free path to the target position.</p>
 </div>
-<p align="center"><iframe width="560" height="315" src="https://roboception.com/wp-content/uploads/How-to-measure-application-accuracy.mp4" title="Video player" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></p><div class="figure align-center" id="id4">
-<span id="robot-measure-application-accuracy-overview"></span><a class="reference internal image-reference" href="../_images/measure_application_accuracy_overview.jpg"><img alt="../_images/measure_application_accuracy_overview.jpg" src="../_images/measure_application_accuracy_overview.jpg" style="width: 450px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 79 </span><span class="caption-text">Overview of the test setup</span></p>
+<p align="center"><video width="560" height="315" controls preload="metadata" src="https://roboception.com/wp-content/uploads/How-to-measure-application-accuracy.mp4"></video></p><div class="figure align-center" id="id2">
+<span id="robot-measure-application-accuracy-overview"></span><a class="reference internal image-reference" href="../_images/measure_application_accuracy_overview.jpg"><img alt="../_images/measure_application_accuracy_overview.jpg" src="../_images/measure_application_accuracy_overview.jpg" style="width: 450px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 77 </span><span class="caption-text">Overview of the test setup</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
-<div class="figure align-center" id="id5">
-<span id="robot-measure-application-accuracy-pointing"></span><a class="reference internal image-reference" href="../_images/measure_application_accuracy_pointing.jpg"><img alt="../_images/measure_application_accuracy_pointing.jpg" src="../_images/measure_application_accuracy_pointing.jpg" style="width: 450px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 80 </span><span class="caption-text">Robot pointing on target</span></p>
+<div class="figure align-center" id="id3">
+<span id="robot-measure-application-accuracy-pointing"></span><a class="reference internal image-reference" href="../_images/measure_application_accuracy_pointing.jpg"><img alt="../_images/measure_application_accuracy_pointing.jpg" src="../_images/measure_application_accuracy_pointing.jpg" style="width: 450px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 78 </span><span class="caption-text">Robot pointing on target</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 <p>It can also help to perform several measurements in the relevant working areas (e.g. pick area, place area etc.)
 of your robot cell. This might help in troubleshooting to see if the deviation is the same or if it changes
@@ -308,7 +306,7 @@ the deviation using a caliper gauge.</p>
 </div>
 </div>
 <div class="section" id="interpreting-results-and-next-steps">
-<h2>Interpreting results and next steps<a class="headerlink" href="#interpreting-results-and-next-steps" title="Permalink to this headline">¶</a></h2>
+<h2>Interpreting results and next steps<a class="headerlink" href="#interpreting-results-and-next-steps" title="Link to this heading">¶</a></h2>
 <p>A well-calibrated system will show consistent alignment between the tool tip and center marker across all test positions.</p>
 <p>If the tool tip consistently deviates from the center marker, consider these potential causes:</p>
 <p><strong>Inaccurate TCP configuration</strong></p>
@@ -372,27 +370,40 @@ a detailed error description.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/kuka/kuka_system_accuracy_test.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

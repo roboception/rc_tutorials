@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Expert functions &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Expert functions &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Universal Robots tutorials" href="overview.html"/>
         <link rel="next" title="FAQs and troubleshooting" href="troubleshooting.html"/>
@@ -129,10 +124,12 @@
 <li class="toctree-l4"><a class="reference internal" href="#rc-reset-parameters">rc_reset_parameters</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="#functions-available-for-all-detections">Functions available for all detections</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#rc-get-module-grasp">rc_get_MODULE_grasp</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#rc-get-module-offset">rc_get_MODULE_offset</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#rc-get-module-lc-pose">rc_get_MODULE_lc_pose</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#functions-available-for-all-detections">Functions available for all detections</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#rc-get-module-grasp">rc_get_MODULE_grasp</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rc-get-module-offset">rc_get_MODULE_offset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#rc-get-module-lc-pose">rc_get_MODULE_lc_pose</a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="#dedicated-boxpick-functions">Dedicated BoxPick functions</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#rc-get-bp-item-size">rc_get_bp_item_size</a></li>
 </ul>
@@ -215,15 +212,15 @@
            <div itemprop="articleBody">
             
   <div class="section" id="expert-functions">
-<span id="ur-expert-functions"></span><h1>Expert functions<a class="headerlink" href="#expert-functions" title="Permalink to this headline">¶</a></h1>
+<span id="ur-expert-functions"></span><h1>Expert functions<a class="headerlink" href="#expert-functions" title="Link to this heading">¶</a></h1>
 <p>Functions can be added to the program with Universal Robots Advanced Program Structure ‘Script code’.</p>
 <div class="section" id="general-functions">
-<h2>General functions<a class="headerlink" href="#general-functions" title="Permalink to this headline">¶</a></h2>
+<h2>General functions<a class="headerlink" href="#general-functions" title="Link to this heading">¶</a></h2>
 <div class="section" id="rc-set-parameter">
-<span id="ur-expert-functions-set-param"></span><h3>rc_set_parameter<a class="headerlink" href="#rc-set-parameter" title="Permalink to this headline">¶</a></h3>
+<span id="ur-expert-functions-set-param"></span><h3>rc_set_parameter<a class="headerlink" href="#rc-set-parameter" title="Link to this heading">¶</a></h3>
 <p>This function can be used to set all <em>rc_visard</em> parameters. Parameters set with this function are saved and will be available after a reboot.</p>
 <div class="section" id="input">
-<h4>Input<a class="headerlink" href="#input" title="Permalink to this headline">¶</a></h4>
+<h4>Input<a class="headerlink" href="#input" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
 <li>pipeline - pipeline of the sensor</li>
@@ -233,15 +230,15 @@
 </ul>
 </div>
 <div class="section" id="output">
-<h4>Output<a class="headerlink" href="#output" title="Permalink to this headline">¶</a></h4>
+<h4>Output<a class="headerlink" href="#output" title="Link to this heading">¶</a></h4>
 <p>True if the parameter was set successfully, false otherwise.</p>
 </div>
 </div>
 <div class="section" id="rc-reset-parameters">
-<h3>rc_reset_parameters<a class="headerlink" href="#rc-reset-parameters" title="Permalink to this headline">¶</a></h3>
+<h3>rc_reset_parameters<a class="headerlink" href="#rc-reset-parameters" title="Link to this heading">¶</a></h3>
 <p>This service resets all parameters of the module to its default values, as described in the manual.</p>
 <div class="section" id="id1">
-<h4>Input<a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h4>
+<h4>Input<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
 <li>pipeline - pipeline of the sensor</li>
@@ -249,90 +246,102 @@
 </ul>
 </div>
 <div class="section" id="id2">
-<h4>Output<a class="headerlink" href="#id2" title="Permalink to this headline">¶</a></h4>
+<h4>Output<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h4>
 <p>True if the parameter reset was successful, false otherwise.</p>
 </div>
 </div>
 </div>
 <div class="section" id="functions-available-for-all-detections">
-<h2>Functions available for all detections<a class="headerlink" href="#functions-available-for-all-detections" title="Permalink to this headline">¶</a></h2>
+<h2>Functions available for all detections<a class="headerlink" href="#functions-available-for-all-detections" title="Link to this heading">¶</a></h2>
 <p>All detections permit using the following functions:</p>
-</div>
 <div class="section" id="rc-get-module-grasp">
-<h2>rc_get_MODULE_grasp<a class="headerlink" href="#rc-get-module-grasp" title="Permalink to this headline">¶</a></h2>
+<h3>rc_get_MODULE_grasp<a class="headerlink" href="#rc-get-module-grasp" title="Link to this heading">¶</a></h3>
 <p>This function returns the grasp pose assigned to the grasp. <cite>MODULE</cite>
 needs to be one of <cite>ip</cite> (rc_itempick), <cite>bp</cite> (rc_boxpick),
 <cite>sil</cite> (rc_silhouettematch), or <cite>cad</cite> (rc_cadmatch).</p>
-<ul class="simple">
-<li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
-<li>pipeline - pipeline of the sensor</li>
-</ul>
-<p>The grasp pose. If no grasp is available, it will return p[0,0,0,0,0,0].</p>
-</div>
-<div class="section" id="rc-get-module-offset">
-<h2>rc_get_MODULE_offset<a class="headerlink" href="#rc-get-module-offset" title="Permalink to this headline">¶</a></h2>
-<p>This function returns the grasp pose offset assigned to the grasp. <cite>MODULE</cite>
-needs to be one of <cite>ip</cite> (rc_itempick), <cite>bp</cite> (rc_boxpick),
-<cite>sil</cite> (rc_silhouettematch), or <cite>cad</cite> (rc_cadmatch).</p>
-<p>The [x,y,z] translation of the grasp offset. If no offset is available, it will return p[0,0,0].</p>
-</div>
-<div class="section" id="rc-get-module-lc-pose">
-<h2>rc_get_MODULE_lc_pose<a class="headerlink" href="#rc-get-module-lc-pose" title="Permalink to this headline">¶</a></h2>
-<p>This function returns the load carrier pose. <cite>MODULE</cite>
-needs to be one of <cite>ip</cite> (rc_itempick), <cite>bp</cite> (rc_boxpick),
-<cite>sil</cite> (rc_silhouettematch), or <cite>cad</cite> (rc_cadmatch).</p>
-<p>The load carrier pose. If no load carrier is detected, it will return p[0,0,0,0,0,0].</p>
-</div>
-<div class="section" id="dedicated-boxpick-functions">
-<h2>Dedicated BoxPick functions<a class="headerlink" href="#dedicated-boxpick-functions" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="rc-get-bp-item-size">
-<h3>rc_get_bp_item_size<a class="headerlink" href="#rc-get-bp-item-size" title="Permalink to this headline">¶</a></h3>
-<p>This function returns the size in millimeters of the next item.</p>
 <div class="section" id="id3">
-<h4>Input<a class="headerlink" href="#id3" title="Permalink to this headline">¶</a></h4>
+<h4>Input<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
 <li>pipeline - pipeline of the sensor</li>
 </ul>
 </div>
 <div class="section" id="id4">
-<h4>Output<a class="headerlink" href="#id4" title="Permalink to this headline">¶</a></h4>
-<p>This function returns the size of the next available item. If no item is available, it will return [0,0].</p>
+<h4>Output<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<p>The grasp pose. If no grasp is available, it will return p[0,0,0,0,0,0].</p>
 </div>
 </div>
-</div>
-<div class="section" id="dedicated-silhouettematch-functions">
-<h2>Dedicated SilhouetteMatch functions<a class="headerlink" href="#dedicated-silhouettematch-functions" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="rc-get-sil-pose">
-<h3>rc_get_sil_pose<a class="headerlink" href="#rc-get-sil-pose" title="Permalink to this headline">¶</a></h3>
-<p>This function returns the pose of a detected object.</p>
+<div class="section" id="rc-get-module-offset">
+<h3>rc_get_MODULE_offset<a class="headerlink" href="#rc-get-module-offset" title="Link to this heading">¶</a></h3>
+<p>This function returns the grasp pose offset assigned to the grasp. <cite>MODULE</cite>
+needs to be one of <cite>ip</cite> (rc_itempick), <cite>bp</cite> (rc_boxpick),
+<cite>sil</cite> (rc_silhouettematch), or <cite>cad</cite> (rc_cadmatch).</p>
 <div class="section" id="id5">
-<h4>Input<a class="headerlink" href="#id5" title="Permalink to this headline">¶</a></h4>
-<ul class="simple">
-<li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
-<li>pipeline - pipeline of the sensor</li>
-</ul>
+<h4>Output<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<p>The [x,y,z] translation of the grasp offset. If no offset is available, it will return p[0,0,0].</p>
 </div>
+</div>
+<div class="section" id="rc-get-module-lc-pose">
+<h3>rc_get_MODULE_lc_pose<a class="headerlink" href="#rc-get-module-lc-pose" title="Link to this heading">¶</a></h3>
+<p>This function returns the load carrier pose. <cite>MODULE</cite>
+needs to be one of <cite>ip</cite> (rc_itempick), <cite>bp</cite> (rc_boxpick),
+<cite>sil</cite> (rc_silhouettematch), or <cite>cad</cite> (rc_cadmatch).</p>
 <div class="section" id="id6">
-<h4>Output<a class="headerlink" href="#id6" title="Permalink to this headline">¶</a></h4>
-<p>This function returns the pose of a detected object. If no object is detected, it will return p[0,0,0,0,0,0].</p>
+<h4>Output<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h4>
+<p>The load carrier pose. If no load carrier is detected, it will return p[0,0,0,0,0,0].</p>
 </div>
 </div>
 </div>
-<div class="section" id="dedicated-cadmatch-functions">
-<h2>Dedicated CADMatch functions<a class="headerlink" href="#dedicated-cadmatch-functions" title="Permalink to this headline">¶</a></h2>
-<div class="section" id="rc-get-cad-pose">
-<h3>rc_get_cad_pose<a class="headerlink" href="#rc-get-cad-pose" title="Permalink to this headline">¶</a></h3>
-<p>This function returns the pose of a detected object.</p>
+<div class="section" id="dedicated-boxpick-functions">
+<h2>Dedicated BoxPick functions<a class="headerlink" href="#dedicated-boxpick-functions" title="Link to this heading">¶</a></h2>
+<div class="section" id="rc-get-bp-item-size">
+<h3>rc_get_bp_item_size<a class="headerlink" href="#rc-get-bp-item-size" title="Link to this heading">¶</a></h3>
+<p>This function returns the size in millimeters of the next item.</p>
 <div class="section" id="id7">
-<h4>Input<a class="headerlink" href="#id7" title="Permalink to this headline">¶</a></h4>
+<h4>Input<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
 <ul class="simple">
 <li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
 <li>pipeline - pipeline of the sensor</li>
 </ul>
 </div>
 <div class="section" id="id8">
-<h4>Output<a class="headerlink" href="#id8" title="Permalink to this headline">¶</a></h4>
+<h4>Output<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h4>
+<p>This function returns the size of the next available item. If no item is available, it will return [0,0].</p>
+</div>
+</div>
+</div>
+<div class="section" id="dedicated-silhouettematch-functions">
+<h2>Dedicated SilhouetteMatch functions<a class="headerlink" href="#dedicated-silhouettematch-functions" title="Link to this heading">¶</a></h2>
+<div class="section" id="rc-get-sil-pose">
+<h3>rc_get_sil_pose<a class="headerlink" href="#rc-get-sil-pose" title="Link to this heading">¶</a></h3>
+<p>This function returns the pose of a detected object.</p>
+<div class="section" id="id9">
+<h4>Input<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
+<li>pipeline - pipeline of the sensor</li>
+</ul>
+</div>
+<div class="section" id="id10">
+<h4>Output<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h4>
+<p>This function returns the pose of a detected object. If no object is detected, it will return p[0,0,0,0,0,0].</p>
+</div>
+</div>
+</div>
+<div class="section" id="dedicated-cadmatch-functions">
+<h2>Dedicated CADMatch functions<a class="headerlink" href="#dedicated-cadmatch-functions" title="Link to this heading">¶</a></h2>
+<div class="section" id="rc-get-cad-pose">
+<h3>rc_get_cad_pose<a class="headerlink" href="#rc-get-cad-pose" title="Link to this heading">¶</a></h3>
+<p>This function returns the pose of a detected object.</p>
+<div class="section" id="id11">
+<h4>Input<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li>ip_address - IP address of the sensor that should be used (sensor with this IP has to be configured in installation node)</li>
+<li>pipeline - pipeline of the sensor</li>
+</ul>
+</div>
+<div class="section" id="id12">
+<h4>Output<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
 <p>This function returns the pose of a detected object. If no object is detected, it will return p[0,0,0,0,0,0].</p>
 </div>
 </div>
@@ -376,27 +385,40 @@ needs to be one of <cite>ip</cite> (rc_itempick), <cite>bp</cite> (rc_boxpick),
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_urcap/expertfunctions.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

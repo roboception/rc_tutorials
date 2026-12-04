@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Recording data for evaluation &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Recording data for evaluation &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,24 +27,14 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/tabs.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
   
 
   
@@ -57,12 +48,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="rc_visard tutorials" href="overview.html"/>
         <link rel="next" title="Getting started with the rc_visard and OpenCV" href="opencv_example.html"/>
@@ -201,14 +190,14 @@
            <div itemprop="articleBody">
             
   <div class="section" id="recording-data-for-evaluation">
-<span id="data-recording"></span><h1>Recording data for evaluation<a class="headerlink" href="#recording-data-for-evaluation" title="Permalink to this headline">¶</a></h1>
+<span id="data-recording"></span><h1>Recording data for evaluation<a class="headerlink" href="#recording-data-for-evaluation" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to record sample data sets with the <em>rc_visard</em> as single snapshots or
 image sequences.</p>
 <p>In order to go through this tutorial, the <em>rc_visard</em> must be running the latest firmware
 (version 26.10).
 This can be verified on the <span class="menuselection">System ‣ Firmware &amp; License</span> page of the Web GUI.</p>
 <div class="section" id="downloading-single-snapshots">
-<h2>Downloading single snapshots<a class="headerlink" href="#downloading-single-snapshots" title="Permalink to this headline">¶</a></h2>
+<h2>Downloading single snapshots<a class="headerlink" href="#downloading-single-snapshots" title="Link to this heading">¶</a></h2>
 <p>The recommended way to capture a snapshot of the current scene is via the rc_visard’s Web GUI.</p>
 <p>For evaluation of use-cases and support, Roboception requires snapshots taken from the <strong>Depth Image</strong> page
 of the Web GUI.</p>
@@ -218,8 +207,9 @@ This will create an archive containing the left and right camera images, the dis
 as well as the current point cloud as a ply file, and the rc_visard’s current parameters.</p>
 <blockquote>
 <div><div class="figure align-center" id="id2">
-<span id="fig-webgui-depth-image-snapshot"></span><a class="reference internal image-reference" href="../_images/webgui_depth_image_snapshot.png"><img alt="../_images/webgui_depth_image_snapshot.png" src="../_images/webgui_depth_image_snapshot.png" style="width: 80%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 12 </span><span class="caption-text">Web GUI <strong>Depth Image</strong> page with snapshot button</span></p>
+<span id="fig-webgui-depth-image-snapshot"></span><a class="reference internal image-reference" href="../_images/webgui_depth_image_snapshot.png"><img alt="../_images/webgui_depth_image_snapshot.png" src="../_images/webgui_depth_image_snapshot.png" style="width: 80%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 12 </span><span class="caption-text">Web GUI <strong>Depth Image</strong> page with snapshot button</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 </div></blockquote>
 <p>The steps below describe the optimal sensor setup before capturing snapshots:</p>
@@ -238,10 +228,8 @@ as well as the current point cloud as a ply file, and the rc_visard’s current 
 <p>Steps 2 to 5 only apply to users of the <em>rc_randomdot</em> projector</p>
 <blockquote>
 <div><ol class="arabic" start="2">
-<li><p class="first">In the <strong>Camera</strong> page of the Web GUI, set the <em>Auto Exposure Mode</em> to <em>AdaptiveOut1</em></p>
-</li>
-<li><p class="first">Follow the <a class="reference internal" href="../image_tuning/projector.html#general-projector"><span class="std std-ref">Configuring the rc_randomdot projector</span></a> tutorial to configure the projector</p>
-</li>
+<li>In the <strong>Camera</strong> page of the Web GUI, set the <em>Auto Exposure Mode</em> to <em>AdaptiveOut1</em></li>
+<li>Follow the <a class="reference internal" href="../image_tuning/projector.html#general-projector"><span class="std std-ref">Configuring the rc_randomdot projector</span></a> tutorial to configure the projector</li>
 <li><p class="first">In the <strong>Depth Image</strong> page of the Web GUI</p>
 <blockquote>
 <div><ul class="simple">
@@ -281,14 +269,14 @@ captured as described above.</p>
 </div>
 </div>
 <div class="section" id="recording-image-sequences">
-<h2>Recording image sequences<a class="headerlink" href="#recording-image-sequences" title="Permalink to this headline">¶</a></h2>
+<h2>Recording image sequences<a class="headerlink" href="#recording-image-sequences" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">The following instructions are only applicable if you want to download image sequences
 (image streams) from the <em>rc_visard</em>. For recording single snapshots, follow the approach above.</p>
 </div>
 <div class="section" id="before-we-start">
-<h3>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h3>
+<h3>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h3>
 <p>Before going through this tutorial, the following prerequisites should be met.</p>
 <p class="rubric">The <em>rc_visard</em> is up and running:</p>
 <ol class="arabic simple">
@@ -300,82 +288,43 @@ It will be referred to as <code class="docutils literal notranslate"><span class
 </ol>
 <p class="rubric">Download and install the following required client software:</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<ol class="arabic simple">
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-0-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-0-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-0-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><ol class="arabic simple">
 <li>Download <a class="reference external" href="https://github.com/roboception/rc_genicam_api/releases">rc_genicam_api</a></li>
 <li>Download <a class="reference external" href="https://github.com/roboception/rc_dynamics_api/releases">rc_dynamics_api</a></li>
 </ol>
 <p>For Ubuntu, we provide ready-to-use Debian packages.</p>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-For Windows, all required software is bundled with the recording scripts,
-so no download is necessary.</div>
-</div>
+</div><div aria-labelledby="tab-0-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0">For Windows, all required software is bundled with the recording scripts,
+so no download is necessary.</div></div>
 <p class="rubric">Optional software for viewing the recorded images can be installed:</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<p>Download <a class="reference external" href="https://github.com/roboception/cvkit/releases">cvkit</a>.</p>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-1-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-1-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-1-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><p>Download <a class="reference external" href="https://github.com/roboception/cvkit/releases">cvkit</a>.</p>
 <p>For Linux, it is easiest to download the source code and build it by entering
 the main directory and typing:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir build
-<span class="nb">cd</span> build
-cmake ..
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>mkdir<span class="w"> </span>build
+<span class="nb">cd</span><span class="w"> </span>build
+cmake<span class="w"> </span>..
 make
-sudo make install
+sudo<span class="w"> </span>make<span class="w"> </span>install
 </pre></div>
 </div>
 <p>Images can be viewed using the viewer <code class="docutils literal notranslate"><span class="pre">sv</span></code>. Disparity images, i.e.
 with the suffix <em>.pfm</em> can be viewed in 3D by pressing ‘p’ or calling
 <code class="docutils literal notranslate"><span class="pre">plyv</span></code> with the disparity image as argument. Both tools show a help
 page with all key codes by pressing ‘h’.</p>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-<p>Download <a class="reference external" href="https://github.com/roboception/cvkit/releases">cvkit</a>.</p>
+</div><div aria-labelledby="tab-1-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><p>Download <a class="reference external" href="https://github.com/roboception/cvkit/releases">cvkit</a>.</p>
 <p>For Windows, pre-compiled software is available in a ZIP archive. The
 archive contains a self-installing executable.</p>
 <p>After installation, images can be viewed by double clicking on them in
 the explorer. Disparity images, i.e. with the suffix <em>.pfm</em> can be
 viewed in 3D by pressing ‘p’. Both tools show a help page with all key
 codes by pressing ‘h’.</p>
-</div>
-</div>
+</div></div>
 <p class="rubric" id="data-recording-network-optimization">The network configuration is optimized:</p>
 <p>Enable “Jumbo frames” by setting the MTU to 9000.</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-VWJ1bnR1 docutils container">
-<div class="docutils container">
-Ubuntu</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cyAxMA== docutils container">
-<div class="docutils container">
-Windows 10</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-VWJ1bnR1 active docutils container">
-<p class="rubric">Temporarily</p>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-VWJ1bnR1" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-VWJ1bnR1" name="VWJ1bnR1" role="tab" tabindex="0">Ubuntu</button><button aria-controls="panel-2-V2luZG93cyAxMA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-V2luZG93cyAxMA==" name="V2luZG93cyAxMA==" role="tab" tabindex="-1">Windows 10</button></div><div aria-labelledby="tab-2-VWJ1bnR1" class="sphinx-tabs-panel group-tab" id="panel-2-VWJ1bnR1" name="VWJ1bnR1" role="tabpanel" tabindex="0"><p class="rubric">Temporarily</p>
 <p>Enter the following command in the terminal.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ifconfig &lt;interface&gt; mtu <span class="m">9000</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ifconfig<span class="w"> </span>&lt;interface&gt;<span class="w"> </span>mtu<span class="w"> </span><span class="m">9000</span>
 </pre></div>
 </div>
 <p class="rubric">Persistently</p>
@@ -384,9 +333,7 @@ Windows 10</div>
 <li>Select interface and edit settings</li>
 <li>On “Ethernet” tab, change MTU to 9000</li>
 </ol>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cyAxMA== docutils container">
-<ol class="arabic simple">
+</div><div aria-labelledby="tab-2-V2luZG93cyAxMA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-V2luZG93cyAxMA==" name="V2luZG93cyAxMA==" role="tabpanel" tabindex="0"><ol class="arabic simple">
 <li>Open “Network Connections”</li>
 <li>Right-click on the network interface</li>
 <li>Choose “Properties”</li>
@@ -394,11 +341,10 @@ Windows 10</div>
 <li>On the “Advanced” tab, choose “Jumbo Packet”</li>
 <li>Select “9014 Bytes”</li>
 </ol>
-</div>
-</div>
+</div></div>
 </div>
 <div class="section" id="recording-data">
-<h3>Recording data<a class="headerlink" href="#recording-data" title="Permalink to this headline">¶</a></h3>
+<h3>Recording data<a class="headerlink" href="#recording-data" title="Link to this heading">¶</a></h3>
 <p>We provide scripts for Linux and Windows to record data in our
 <code class="docutils literal notranslate"><span class="pre">rc_visard_offboard_record</span></code> <a class="reference external" href="https://github.com/roboception/rc_visard_offboard_record">GitHub repository</a>.</p>
 <p>The script offers two modes:
@@ -430,7 +376,7 @@ and <code class="docutils literal notranslate"><span class="pre">gc_stream.exe</
 <code class="docutils literal notranslate"><span class="pre">rc_dynamics_api-*</span></code>.</p>
 </div>
 <div class="section" id="interactive-mode">
-<h4>Interactive mode<a class="headerlink" href="#interactive-mode" title="Permalink to this headline">¶</a></h4>
+<h4>Interactive mode<a class="headerlink" href="#interactive-mode" title="Link to this heading">¶</a></h4>
 <p>Start the script via double-click.
 The script asks for the <code class="docutils literal notranslate"><span class="pre">rc_visard_id</span></code>, i.e. the serial number
 (which is of the format 029xxxxx) or user defined name.
@@ -441,126 +387,66 @@ If that is required, the standard mode should be chosen, as it offers more
 flexibility.</p>
 </div>
 <div class="section" id="standard-mode">
-<h4>Standard mode<a class="headerlink" href="#standard-mode" title="Permalink to this headline">¶</a></h4>
+<h4>Standard mode<a class="headerlink" href="#standard-mode" title="Link to this heading">¶</a></h4>
 <p>In standard mode, the script is called from a terminal/command line window.</p>
 <p>The basic usage is as follows:</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<ol class="arabic">
-<li><p class="first">Open a terminal.</p>
-</li>
-<li><p class="first">Change to the script folder.</p>
-</li>
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-3-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-3-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-3-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-3-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-3-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-3-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><ol class="arabic">
+<li>Open a terminal.</li>
+<li>Change to the script folder.</li>
 <li><p class="first">Launch the <code class="docutils literal notranslate"><span class="pre">rc_visard_record.sh</span></code>:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh <span class="o">[</span>options<span class="o">]</span> &lt;rc_visard_id&gt;
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 </ol>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-<ol class="arabic">
-<li><p class="first">Open a terminal.</p>
-</li>
-<li><p class="first">Change to the script folder.</p>
-</li>
+</div><div aria-labelledby="tab-3-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-3-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><ol class="arabic">
+<li>Open a terminal.</li>
+<li>Change to the script folder.</li>
 <li><p class="first">Launch the <code class="docutils literal notranslate"><span class="pre">rc_visard_record.bat</span></code>:</p>
 <blockquote>
-<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat <span class="o">[</span>options<span class="o">]</span> &lt;rc_visard_id&gt;
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat<span class="w"> </span><span class="o">[</span>options<span class="o">]</span><span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
 </div></blockquote>
 </li>
 </ol>
-</div>
-</div>
+</div></div>
 <p>The script offers optional arguments, which can be listed with the <cite>-h</cite> flag:</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh -h
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-4-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-4-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-4-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-4-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-4-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-4-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh<span class="w"> </span>-h
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat -h
+</div><div aria-labelledby="tab-4-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-4-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat<span class="w"> </span>-h
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 <p>By default, the script will run until it is stopped with <code class="docutils literal notranslate"><span class="pre">Enter</span></code> and record
 images from the left camera, disparity images, confidence images and error images.</p>
 <p>This behavior can be changed by passing different arguments to the script.
 For example, to record only the left camera images and stop
 after 10 images, the following command can be used:</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh --number<span class="o">=</span><span class="m">10</span> --left<span class="o">=</span><span class="nb">true</span> --right<span class="o">=</span><span class="nb">false</span> --disparity<span class="o">=</span><span class="nb">false</span> --confidence<span class="o">=</span><span class="nb">false</span> --error<span class="o">=</span><span class="nb">false</span> &lt;rc_visard_id&gt;
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-5-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-5-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-5-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-5-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-5-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-5-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh<span class="w"> </span>--number<span class="o">=</span><span class="m">10</span><span class="w"> </span>--left<span class="o">=</span><span class="nb">true</span><span class="w"> </span>--right<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--disparity<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--confidence<span class="o">=</span><span class="nb">false</span><span class="w"> </span>--error<span class="o">=</span><span class="nb">false</span><span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat -n <span class="m">10</span> -left <span class="nb">true</span> -right <span class="nb">false</span> -disparity <span class="nb">false</span> -confidence <span class="nb">false</span> -error <span class="nb">false</span> &lt;rc_visard_id&gt;
+</div><div aria-labelledby="tab-5-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-5-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat<span class="w"> </span>-n<span class="w"> </span><span class="m">10</span><span class="w"> </span>-left<span class="w"> </span><span class="nb">true</span><span class="w"> </span>-right<span class="w"> </span><span class="nb">false</span><span class="w"> </span>-disparity<span class="w"> </span><span class="nb">false</span><span class="w"> </span>-confidence<span class="w"> </span><span class="nb">false</span><span class="w"> </span>-error<span class="w"> </span><span class="nb">false</span><span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 <p>The <code class="docutils literal notranslate"><span class="pre">cam-params</span></code> argument allows to also record the current camera parameters
 including the camera calibration.
 It will write the parameters to the given file, below called <cite>params.txt</cite>.</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh --cam-params<span class="o">=</span>params.txt &lt;rc_visard_id&gt;
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-6-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-6-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-6-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-6-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-6-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-6-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh<span class="w"> </span>--cam-params<span class="o">=</span>params.txt<span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat -cam-params params.txt &lt;rc_visard_id&gt;
+</div><div aria-labelledby="tab-6-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-6-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat<span class="w"> </span>-cam-params<span class="w"> </span>params.txt<span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 <p>The script also supports recording of the SLAM trajectory,
 which can be enabled with the <code class="docutils literal notranslate"><span class="pre">slam</span></code> argument.
 The script will automatically start and stop SLAM, and eventually write
@@ -569,31 +455,17 @@ The trajectory is written when image grabbing is finished, which is either
 when the user presses <code class="docutils literal notranslate"><span class="pre">Enter</span></code> or enough data sets are recorded
 according to the <code class="docutils literal notranslate"><span class="pre">number</span></code> argument.</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-TGludXg= docutils container">
-<div class="docutils container">
-Linux</div>
-</div>
-<div class="item sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="docutils container">
-Windows</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-TGludXg= active docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh --slam<span class="o">=</span>trajectory.json &lt;rc_visard_id&gt;
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-7-TGludXg=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-7-TGludXg=" name="TGludXg=" role="tab" tabindex="0">Linux</button><button aria-controls="panel-7-V2luZG93cw==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-7-V2luZG93cw==" name="V2luZG93cw==" role="tab" tabindex="-1">Windows</button></div><div aria-labelledby="tab-7-TGludXg=" class="sphinx-tabs-panel group-tab" id="panel-7-TGludXg=" name="TGludXg=" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>./rc_visard_record.sh<span class="w"> </span>--slam<span class="o">=</span>trajectory.json<span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-V2luZG93cw== docutils container">
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat -slam trajectory.json &lt;rc_visard_id&gt;
+</div><div aria-labelledby="tab-7-V2luZG93cw==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-7-V2luZG93cw==" name="V2luZG93cw==" role="tabpanel" tabindex="0"><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>rc_visard_record.bat<span class="w"> </span>-slam<span class="w"> </span>trajectory.json<span class="w"> </span>&lt;rc_visard_id&gt;
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 </div>
 </div>
 <div class="section" id="troubleshooting">
-<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline">¶</a></h3>
+<h3>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h3>
 <p class="toggle-header" id="faq-data-recording-gc-not-found"><strong>The script writes “gc_stream is not found” or “gc_info is not found”</strong></p>
 <div class="toggle-content docutils container">
 <blockquote>
@@ -673,29 +545,41 @@ Try to connect the <em>rc_visard</em> to the host directly.</div></blockquote>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.js"></script>
-      <script type="text/javascript" src="../_static/sphinx_tabs/tabs.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_visard_general/data_recording.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Grasp Teaching &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Grasp Teaching &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="CADMatch tutorials" href="overview.html"/>
         <link rel="next" title="CollisionCheck tutorials" href="../rc_collision_check/overview.html"/>
@@ -186,9 +181,9 @@
            <div itemprop="articleBody">
             
   <div class="section" id="grasp-teaching">
-<span id="teach-grasps"></span><h1>Grasp Teaching<a class="headerlink" href="#grasp-teaching" title="Permalink to this headline">¶</a></h1>
+<span id="teach-grasps"></span><h1>Grasp Teaching<a class="headerlink" href="#grasp-teaching" title="Link to this heading">¶</a></h1>
 <div class="section" id="general-approach">
-<h2>General Approach<a class="headerlink" href="#general-approach" title="Permalink to this headline">¶</a></h2>
+<h2>General Approach<a class="headerlink" href="#general-approach" title="Link to this heading">¶</a></h2>
 <p>CADMatch grasps are normally defined in the WebGUI, in the same way as in
 <a class="reference external" href="https://doc.rc-cube.com/latest/en/silhouettematch.html" title="(in rc_cube v26.10)"><span>SilhouetteMatch and SilhouetteMatchAI</span></a>. This is an interactive process: you click on the object
 surface to place a grasp, then move and rotate it into position. For more details, see
@@ -201,11 +196,11 @@ grasps using the robot instead.</p>
 <span id="fig-example-grasp"></span><img alt="../_images/difficult-grasp-def.png" src="../_images/difficult-grasp-def.png" />
 <p class="caption"><span class="caption-number">Fig. 47 </span><span class="caption-text">An example where placing the grasp through the GUI alone can be tricky: the gripper is very long,
 and therefore very sensitive to rotational errors. It contacts the object at two distant points,
-which makes an accurate definition even more important.</span></p>
+which makes an accurate definition even more important.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="grasp-teaching-using-the-robot">
-<h2>Grasp Teaching Using the Robot<a class="headerlink" href="#grasp-teaching-using-the-robot" title="Permalink to this headline">¶</a></h2>
+<h2>Grasp Teaching Using the Robot<a class="headerlink" href="#grasp-teaching-using-the-robot" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">Before you can teach grasp points, make sure you have completed the
@@ -225,7 +220,7 @@ to restrict CADMatch to a single object.</p>
 The grasp teaching service rejects unstable detections.</p>
 <div class="figure" id="id2">
 <img alt="../_images/successful-detection.png" src="../_images/successful-detection.png" />
-<p class="caption"><span class="caption-number">Fig. 48 </span><span class="caption-text">Using the TryOut section of the WebGUI, make sure that the object can be detected robustly in the scene</span></p>
+<p class="caption"><span class="caption-number">Fig. 48 </span><span class="caption-text">Using the TryOut section of the WebGUI, make sure that the object can be detected robustly in the scene</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 </li>
 <li><p class="first">Move the robot so that the gripper is positioned as it would be to pick the object
@@ -233,7 +228,7 @@ The grasp teaching service rejects unstable detections.</p>
 (or only) grasp you are teaching, you can also reposition the object to fit the gripper better.</p>
 <div class="figure" id="id3">
 <img alt="../_images/gripper-at-location2.png" src="../_images/gripper-at-location2.png" />
-<p class="caption"><span class="caption-number">Fig. 49 </span><span class="caption-text">Approach the desired grasping pose with the robot, and take note of the TCP pose (see the overlayed frame)</span></p>
+<p class="caption"><span class="caption-number">Fig. 49 </span><span class="caption-text">Approach the desired grasping pose with the robot, and take note of the TCP pose (see the overlayed frame)</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 </li>
 <li><p class="first">Record this TCP pose, or save it in a variable when running from a robot program. You can
@@ -244,20 +239,18 @@ optionally pair each pose with a grasp_id.</p>
 <a class="reference external" href="https://github.com/roboception/eki_examples/blob/master/examples/CADMatch/TeachGrasps/README_EN.md">github eki_examples</a>.</p>
 </div>
 </li>
-<li><p class="first">Repeat this for every grasp point you want to teach. <strong>Once the first pose has been saved, the
-part must not be moved again.</strong></p>
-</li>
-<li><p class="first">When you have finished recording TCP poses, move the robot out of the way and call the
+<li>Repeat this for every grasp point you want to teach. <strong>Once the first pose has been saved, the
+part must not be moved again.</strong></li>
+<li>When you have finished recording TCP poses, move the robot out of the way and call the
 <a class="reference external" href="https://doc.rc-cube.com/latest/en/cadmatch.html#expl-cadmatch-srv-detect-object-and-teach-grasps" title="(in rc_cube v26.10)"><span>detect_object_and_teach_grasps</span></a> CADMatch service. It takes the list of TCP poses (and,
-optionally, their grasp_ids) and converts them into grasp poses.</p>
-</li>
+optionally, their grasp_ids) and converts them into grasp poses.</li>
 <li><p class="first">When the service finishes successfully, you can rename and edit the grasp points in the WebGUI.
 There you can also adjust advanced settings such as replication and priority (see
 <a class="reference external" href="https://doc.rc-cube.com/latest/en/cadmatch.html#sect-cadmatch-grasps" title="(in rc_cube v26.10)"><span>Setting of grasp points</span></a> for more details). Each grasp carries the grasp_id of its
 corresponding TCP pose; grasps without a custom grasp_id receive a default, numbered ID.</p>
 <div class="figure" id="id4">
 <img alt="../_images/webgui-taught-grasp.png" src="../_images/webgui-taught-grasp.png" />
-<p class="caption"><span class="caption-number">Fig. 50 </span><span class="caption-text">Once taught, the grasp point can be edited using the WebGUI</span></p>
+<p class="caption"><span class="caption-number">Fig. 50 </span><span class="caption-text">Once taught, the grasp point can be edited using the WebGUI</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 </li>
 </ol>
@@ -301,27 +294,40 @@ corresponding TCP pose; grasps without a custom grasp_id receive a default, numb
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_cadmatch/grasp_teaching.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

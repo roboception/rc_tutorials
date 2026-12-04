@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>SilhouetteMatch &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>SilhouetteMatch &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Universal Robots tutorials" href="overview.html"/>
         <link rel="next" title="Sample program" href="sampleprogram.html"/>
@@ -202,14 +197,14 @@
            <div itemprop="articleBody">
             
   <div class="section" id="silhouettematch">
-<h1>SilhouetteMatch<a class="headerlink" href="#silhouettematch" title="Permalink to this headline">¶</a></h1>
+<h1>SilhouetteMatch<a class="headerlink" href="#silhouettematch" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to use the SilhouetteMatch module with Roboception’s URCap.</p>
 <div class="section" id="before-we-start">
-<h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>This tutorial assumes that you are familiar with the <a class="reference internal" href="rc_visard.html#generic-rc-visard"><span class="std std-ref">Generic rc_visard node</span></a> and that a valid hand-eye calibration has been stored on the <em>rc_visard</em> as described in <a class="reference internal" href="handeyecalibration.html#ur-hand-eye"><span class="std std-ref">Hand-eye calibration</span></a>.</p>
 </div>
 <div class="section" id="overview">
-<h2>Overview<a class="headerlink" href="#overview" title="Permalink to this headline">¶</a></h2>
+<h2>Overview<a class="headerlink" href="#overview" title="Link to this heading">¶</a></h2>
 <p>The SilhouetteMatch functionality is available in the generic <em>rc_visard</em> node. Please see <a class="reference internal" href="rc_visard.html#generic-rc-visard"><span class="std std-ref">Generic rc_visard node</span></a> in order to learn how to work
 with generic <em>rc_visard</em> nodes.</p>
 <p>The following functions are available for SilhouetteMatch:</p>
@@ -223,16 +218,18 @@ with generic <em>rc_visard</em> nodes.</p>
 </ul>
 </div>
 <div class="section" id="detect">
-<h2>Detect<a class="headerlink" href="#detect" title="Permalink to this headline">¶</a></h2>
+<h2>Detect<a class="headerlink" href="#detect" title="Link to this heading">¶</a></h2>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/sil_detect.png"><img alt="../_images/sil_detect.png" src="../_images/sil_detect.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/sil_detect.png"><img alt="../_images/sil_detect.png" src="../_images/sil_detect.png" style="width: 800px;" />
+</a>
 </div>
 <p>It is mandatory to choose the template that has to be detected. If necessary, enter a region of interest, load carrier, gripper and offset.</p>
 </div>
 <div class="section" id="getobjectpose">
-<h2>GetObjectPose<a class="headerlink" href="#getobjectpose" title="Permalink to this headline">¶</a></h2>
+<h2>GetObjectPose<a class="headerlink" href="#getobjectpose" title="Link to this heading">¶</a></h2>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/sil_get_object_pose.png"><img alt="../_images/sil_get_object_pose.png" src="../_images/sil_get_object_pose.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/sil_get_object_pose.png"><img alt="../_images/sil_get_object_pose.png" src="../_images/sil_get_object_pose.png" style="width: 800px;" />
+</a>
 </div>
 <p>This function requires that the Detect function has been triggered before.
 It returns the pose of the next available object that was detected and stores the pose in PolyScope’s variable format.</p>
@@ -253,9 +250,10 @@ There are four different options to choose from:</p>
 </ul>
 </div>
 <div class="section" id="getnextgrasp">
-<h2>GetNextGrasp<a class="headerlink" href="#getnextgrasp" title="Permalink to this headline">¶</a></h2>
+<h2>GetNextGrasp<a class="headerlink" href="#getnextgrasp" title="Link to this heading">¶</a></h2>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/sil_get_next_grasp.png"><img alt="../_images/sil_get_next_grasp.png" src="../_images/sil_get_next_grasp.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/sil_get_next_grasp.png"><img alt="../_images/sil_get_next_grasp.png" src="../_images/sil_get_next_grasp.png" style="width: 800px;" />
+</a>
 </div>
 <p>This functions requires that Detect has been triggered before. It assigns the next available grasp pose and stores the pose in
 PolyScope’s variable format (p[x, y, z, rx, ry, rz]). It is also possible to store the grasp ID associated with this grasp.</p>
@@ -276,9 +274,10 @@ There are four different options to choose from:</p>
 </ul>
 </div>
 <div class="section" id="getlcpose">
-<h2>GetLcPose<a class="headerlink" href="#getlcpose" title="Permalink to this headline">¶</a></h2>
+<h2>GetLcPose<a class="headerlink" href="#getlcpose" title="Link to this heading">¶</a></h2>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/sil_get_lc_pose.png"><img alt="../_images/sil_get_lc_pose.png" src="../_images/sil_get_lc_pose.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/sil_get_lc_pose.png"><img alt="../_images/sil_get_lc_pose.png" src="../_images/sil_get_lc_pose.png" style="width: 800px;" />
+</a>
 </div>
 <p>This function requires that Detect has been triggered with a load carrier ID. It returns the pose of the detected load carrier.
 If no load carrier is detected, a zero pose (p[0,0,0,0,0,0]) will be returned.</p>
@@ -289,16 +288,18 @@ If no load carrier is detected, a zero pose (p[0,0,0,0,0,0]) will be returned.</
 </div>
 </div>
 <div class="section" id="calibrateplane">
-<h2>CalibratePlane<a class="headerlink" href="#calibrateplane" title="Permalink to this headline">¶</a></h2>
+<h2>CalibratePlane<a class="headerlink" href="#calibrateplane" title="Link to this heading">¶</a></h2>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/sil_calibrate_plane.png"><img alt="../_images/sil_calibrate_plane.png" src="../_images/sil_calibrate_plane.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/sil_calibrate_plane.png"><img alt="../_images/sil_calibrate_plane.png" src="../_images/sil_calibrate_plane.png" style="width: 800px;" />
+</a>
 </div>
 <p>This function starts the base plane calibration procedure.</p>
 </div>
 <div class="section" id="setpreferredorientation">
-<h2>SetPreferredOrientation<a class="headerlink" href="#setpreferredorientation" title="Permalink to this headline">¶</a></h2>
+<h2>SetPreferredOrientation<a class="headerlink" href="#setpreferredorientation" title="Link to this heading">¶</a></h2>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/sil_set_preferred_orientation.png"><img alt="../_images/sil_set_preferred_orientation.png" src="../_images/sil_set_preferred_orientation.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/sil_set_preferred_orientation.png"><img alt="../_images/sil_set_preferred_orientation.png" src="../_images/sil_set_preferred_orientation.png" style="width: 800px;" />
+</a>
 </div>
 <p>This function sets the Preferred Orientation based on the stored robot pose. If it is not required to change this value during program execution,
 this node should be put in the Before Start section.</p>
@@ -342,27 +343,40 @@ this node should be put in the Before Start section.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_urcap/silhouette.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

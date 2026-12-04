@@ -1,8 +1,11 @@
 ItemPick tutorials
+==================
 
-This is the landing page for the
+This is the landing page for the :doc:`rcvisard:itempick`' tutorials.
 
-ItemPick
+.. toctree::
+   :maxdepth: 2
 
-' tutorials.
-
+   getting_started
+   bin_picking_no_robot
+   troubleshooting

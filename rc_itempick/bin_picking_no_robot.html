@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Configuring ItemPick for bin picking &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Configuring ItemPick for bin picking &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,24 +27,14 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/segment.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/menu.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/sphinx_tabs/tabs.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/tabs.css?v=a5c4661c" />
   
 
   
@@ -57,12 +48,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="ItemPick tutorials" href="overview.html"/>
         <link rel="next" title="FAQs and troubleshooting" href="troubleshooting.html"/>
@@ -201,7 +190,7 @@
            <div itemprop="articleBody">
             
   <div class="section" id="configuring-itempick-for-bin-picking">
-<span id="itempick-bin-picking-no-robot"></span><h1>Configuring ItemPick for bin picking<a class="headerlink" href="#configuring-itempick-for-bin-picking" title="Permalink to this headline">¶</a></h1>
+<span id="itempick-bin-picking-no-robot"></span><h1>Configuring ItemPick for bin picking<a class="headerlink" href="#configuring-itempick-for-bin-picking" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to configure the ItemPick module to work in a bin-picking
 application. More specifically, the bin (or so-called Load Carrier)
 is configured and detected in the scene, in order to compute grasps only for items
@@ -213,7 +202,7 @@ This can be done in <a class="reference external" href="https://doc.rc-visard.co
 <a class="reference external" href="https://curl.haxx.se/">curl</a>, and programmatically using a client library
 (e.g. from a robot controller). Here we focus on the first two options.</p>
 <div class="section" id="before-we-start">
-<span id="itempick-bin-picking-no-robot-before"></span><h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<span id="itempick-bin-picking-no-robot-before"></span><h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>In order to go through this tutorial, the following prerequisites should be met:</p>
 <p class="rubric">The <em>rc_visard</em> is properly configured:</p>
 <ol class="arabic simple">
@@ -225,14 +214,15 @@ This can be verified on the <span class="menuselection">System ‣ Firmware &amp
 <p class="rubric">A load carrier is available and placed in the field of view of the camera</p>
 </div>
 <div class="section" id="setting-up-the-scene">
-<span id="itempick-bin-picking-no-robot-setup"></span><h2>Setting up the scene<a class="headerlink" href="#setting-up-the-scene" title="Permalink to this headline">¶</a></h2>
+<span id="itempick-bin-picking-no-robot-setup"></span><h2>Setting up the scene<a class="headerlink" href="#setting-up-the-scene" title="Link to this heading">¶</a></h2>
 <p>The load carrier should be placed in the field of view of the sensor.
 Optimally, the sensor should have a clear view onto all objects in the bin
 without any occlusion by its walls – as shown in the sample setup below.</p>
 <div class="figure align-center" id="id1">
-<span id="fig-itempick-bin-picking-setup"></span><a class="reference internal image-reference" href="../_images/bin_picking_setup.jpg"><img alt="../_images/bin_picking_setup.jpg" src="../_images/bin_picking_setup.jpg" style="width: 500px;" /></a>
+<span id="fig-itempick-bin-picking-setup"></span><a class="reference internal image-reference" href="../_images/bin_picking_setup.jpg"><img alt="../_images/bin_picking_setup.jpg" src="../_images/bin_picking_setup.jpg" style="width: 500px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 22 </span><span class="caption-text">Sample setup. The <em>rc_visard</em> 160 is mounted on static support above the load carrier,
-approximately 1.15 m away from the bin.</span></p>
+approximately 1.15 m away from the bin.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <p>The placement should also ensure that the rim of of the load carrier is visible in the depth image.
 Small occlusions of the rim are acceptable, as long as all edges are at least partially visible.
@@ -240,13 +230,13 @@ If this is not the case, one can follow the recommendations for
 <a class="reference internal" href="../image_tuning/camera_tuning.html#general-tuning-image-parameters"><span class="std std-ref">tuning camera and image parameters</span></a>.</p>
 </div>
 <div class="section" id="configuring-the-load-carrier">
-<span id="itempick-bin-picking-no-robot-configure"></span><h2>Configuring the load carrier<a class="headerlink" href="#configuring-the-load-carrier" title="Permalink to this headline">¶</a></h2>
+<span id="itempick-bin-picking-no-robot-configure"></span><h2>Configuring the load carrier<a class="headerlink" href="#configuring-the-load-carrier" title="Link to this heading">¶</a></h2>
 <p>The configuration of the load carrier is described in detail in <a class="reference internal" href="../rc_reason_general/load_carrier_setup.html#general-lc-config"><span class="std std-ref">Configuring a load carrier</span></a>.</p>
 <p>Before proceeding to the next steps, it is important to verify that the load carrier can be detected
 in the scene, as described in <a class="reference internal" href="../rc_reason_general/load_carrier_setup.html#loadcarrier-detect-lc"><span class="std std-ref">Detecting the load carrier</span></a>.</p>
 </div>
 <div class="section" id="computing-grasps-inside-a-load-carrier">
-<h2>Computing grasps inside a load carrier<a class="headerlink" href="#computing-grasps-inside-a-load-carrier" title="Permalink to this headline">¶</a></h2>
+<h2>Computing grasps inside a load carrier<a class="headerlink" href="#computing-grasps-inside-a-load-carrier" title="Link to this heading">¶</a></h2>
 <p>Once the load carrier is configured and detectable in the scene, ItemPick can be used to
 compute grasps only for objects that are inside the bin.</p>
 <p>To this purpose, the additional argument <code class="docutils literal notranslate"><span class="pre">load_carrier_id</span></code> should be added to the request to
@@ -256,52 +246,25 @@ the <em>Try Out</em> section of the Web GUI’s <span class="menuselection">Modu
 <div class="toggle-content docutils container">
 <blockquote>
 <div><div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-UkVTVC1BUEk= docutils container">
-<div class="docutils container">
-REST-API</div>
-</div>
-<div class="item sphinx-data-tab-U3dhZ2dlciBVSQ== docutils container">
-<div class="docutils container">
-Swagger UI</div>
-</div>
-<div class="item sphinx-data-tab-Y3VybCAoTGludXgp docutils container">
-<div class="docutils container">
-curl (Linux)</div>
-</div>
-<div class="item sphinx-data-tab-Y3VybCAoV2luZG93cyk= docutils container">
-<div class="docutils container">
-curl (Windows)</div>
-</div>
-<div class="item sphinx-data-tab-UG93ZXJTaGVsbA== docutils container">
-<div class="docutils container">
-PowerShell</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-UkVTVC1BUEk= active docutils container">
-<p>To trigger the <code class="docutils literal notranslate"><span class="pre">compute_grasp</span></code> service via the REST-API, one needs to send
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-0-UkVTVC1BUEk=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-0-UkVTVC1BUEk=" name="UkVTVC1BUEk=" role="tab" tabindex="0">REST-API</button><button aria-controls="panel-0-U3dhZ2dlciBVSQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-U3dhZ2dlciBVSQ==" name="U3dhZ2dlciBVSQ==" role="tab" tabindex="-1">Swagger UI</button><button aria-controls="panel-0-Y3VybCAoTGludXgp" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Y3VybCAoTGludXgp" name="Y3VybCAoTGludXgp" role="tab" tabindex="-1">curl (Linux)</button><button aria-controls="panel-0-Y3VybCAoV2luZG93cyk=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-Y3VybCAoV2luZG93cyk=" name="Y3VybCAoV2luZG93cyk=" role="tab" tabindex="-1">curl (Windows)</button><button aria-controls="panel-0-UG93ZXJTaGVsbA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-0-UG93ZXJTaGVsbA==" name="UG93ZXJTaGVsbA==" role="tab" tabindex="-1">PowerShell</button></div><div aria-labelledby="tab-0-UkVTVC1BUEk=" class="sphinx-tabs-panel group-tab" id="panel-0-UkVTVC1BUEk=" name="UkVTVC1BUEk=" role="tabpanel" tabindex="0"><p>To trigger the <code class="docutils literal notranslate"><span class="pre">compute_grasp</span></code> service via the REST-API, one needs to send
 a PUT request to the URL
 <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasp</span></code>,
 where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> should be replaced by the actual IP of the <em>rc_visard</em>.</p>
 <p>The PUT body should include the following data, in JSON:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-load-carrier1&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_length&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_width&quot;</span><span class="p">:</span> <span class="mf">0.02</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-load-carrier1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_width"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-U3dhZ2dlciBVSQ== docutils container">
-<ol class="arabic">
-<li><p class="first">The Swagger UI can be reached at <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api</span></code>,
-where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> is the actual IP of the <em>rc_visard</em>.</p>
-</li>
-<li><p class="first">Under <em>pipeline nodes</em>, select <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/pipelines/{pipeline}/nodes/{node}/services/{service}</span></code></p>
-</li>
+</div><div aria-labelledby="tab-0-U3dhZ2dlciBVSQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-U3dhZ2dlciBVSQ==" name="U3dhZ2dlciBVSQ==" role="tabpanel" tabindex="0"><ol class="arabic">
+<li>The Swagger UI can be reached at <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> is the actual IP of the <em>rc_visard</em>.</li>
+<li>Under <em>pipeline nodes</em>, select <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/pipelines/{pipeline}/nodes/{node}/services/{service}</span></code></li>
 <li><p class="first">The following values are required to fill the request to the REST-API:</p>
 <blockquote>
 <div><ul>
@@ -310,14 +273,13 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
 <li><p class="first"><strong>service</strong> <code class="docutils literal notranslate"><span class="pre">compute_grasps</span></code></p>
 </li>
 <li><dl class="first docutils">
-<dt><strong>service args</strong></dt>
-<dd><div class="first last highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-load-carrier1&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_length&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_width&quot;</span><span class="p">:</span> <span class="mf">0.02</span>
-  <span class="p">}</span>
+<dt><strong>service args</strong></dt><dd><div class="first last highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-load-carrier1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_width"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -328,53 +290,46 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
 </div></blockquote>
 </li>
 </ol>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-Y3VybCAoTGludXgp docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-0-Y3VybCAoTGludXgp" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-Y3VybCAoTGludXgp" name="Y3VybCAoTGludXgp" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP=10.0.2.90</span></code>).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl -X PUT <span class="s2">&quot;http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -H  <span class="s2">&quot;accept: application/json&quot;</span> -H  <span class="s2">&quot;Content-Type: application/json&quot;</span> -d <span class="se">\</span>
-<span class="s2">&quot;{ \</span>
-<span class="s2">    \&quot;args\&quot;: { \</span>
-<span class="s2">        \&quot;pose_frame\&quot;: \&quot;camera\&quot;, \</span>
-<span class="s2">        \&quot;load_carrier_id\&quot;: \&quot;my-load-carrier1\&quot;, \</span>
-<span class="s2">        \&quot;suction_surface_length\&quot;: 0.02, \</span>
-<span class="s2">        \&quot;suction_surface_width\&quot;: 0.02 \</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"accept: application/json"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="s2">"{ \</span>
+<span class="s2">    \"args\": { \</span>
+<span class="s2">        \"pose_frame\": \"camera\", \</span>
+<span class="s2">        \"load_carrier_id\": \"my-load-carrier1\", \</span>
+<span class="s2">        \"suction_surface_length\": 0.02, \</span>
+<span class="s2">        \"suction_surface_width\": 0.02 \</span>
 <span class="s2">    } \</span>
-<span class="s2">}&quot;</span>
+<span class="s2">}"</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-Y3VybCAoV2luZG93cyk= docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-0-Y3VybCAoV2luZG93cyk=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-Y3VybCAoV2luZG93cyk=" name="Y3VybCAoV2luZG93cyk=" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">RC_VISARD_IP=10.0.2.90</span></code>) and the <em>curl</em> command is in the path.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl.exe -X PUT <span class="s2">&quot;http://%RC_VISARD_IP%/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -H  <span class="s2">&quot;accept: application/json&quot;</span> -H  <span class="s2">&quot;Content-Type: application/json&quot;</span> -d ^
-<span class="s2">&quot;{ ^</span>
-<span class="s2">    \&quot;args\&quot;: { ^</span>
-<span class="s2">        \&quot;pose_frame\&quot;: \&quot;camera\&quot;, ^</span>
-<span class="s2">        \&quot;load_carrier_id\&quot;: \&quot;my-load-carrier1\&quot;, ^</span>
-<span class="s2">        \&quot;suction_surface_length\&quot;: 0.02, ^</span>
-<span class="s2">        \&quot;suction_surface_width\&quot;: 0.02 ^</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl.exe<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://%RC_VISARD_IP%/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"accept: application/json"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span>^
+<span class="s2">"{ ^</span>
+<span class="s2">    \"args\": { ^</span>
+<span class="s2">        \"pose_frame\": \"camera\", ^</span>
+<span class="s2">        \"load_carrier_id\": \"my-load-carrier1\", ^</span>
+<span class="s2">        \"suction_surface_length\": 0.02, ^</span>
+<span class="s2">        \"suction_surface_width\": 0.02 ^</span>
 <span class="s2">    } ^</span>
-<span class="s2">}&quot;</span>
+<span class="s2">}"</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-UG93ZXJTaGVsbA== docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-0-UG93ZXJTaGVsbA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-0-UG93ZXJTaGVsbA==" name="UG93ZXJTaGVsbA==" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">$RC_VISARD_IP=&quot;10.0.2.90&quot;</span></code>).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Invoke-RestMethod <span class="s2">&quot;http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -ContentType <span class="s1">&#39;application/json&#39;</span> -Method Put -Body <span class="s1">&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Invoke-RestMethod<span class="w"> </span><span class="s2">"http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-ContentType<span class="w"> </span><span class="s1">'application/json'</span><span class="w"> </span>-Method<span class="w"> </span>Put<span class="w"> </span>-Body<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{</span>
-<span class="s1">  &quot;args&quot;: {</span>
-<span class="s1">    &quot;pose_frame&quot;: &quot;camera&quot;,</span>
-<span class="s1">    &quot;load_carrier_id&quot;: &quot;my-load-carrier1&quot;,</span>
-<span class="s1">    &quot;suction_surface_length&quot;: 0.02,</span>
-<span class="s1">    &quot;suction_surface_width&quot;: 0.02</span>
+<span class="s1">  "args": {</span>
+<span class="s1">    "pose_frame": "camera",</span>
+<span class="s1">    "load_carrier_id": "my-load-carrier1",</span>
+<span class="s1">    "suction_surface_length": 0.02,</span>
+<span class="s1">    "suction_surface_width": 0.02</span>
 <span class="s1">  }</span>
-<span class="s1">}&#39;</span> <span class="p">|</span> ConvertTo-Json -Depth <span class="m">6</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>ConvertTo-Json<span class="w"> </span>-Depth<span class="w"> </span><span class="m">6</span>
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 </div></blockquote>
 </div>
 <p>Detection results – no matter whether triggered via Web GUI or REST-API – are visualized
@@ -387,7 +342,7 @@ data or if the items stick out of the bin by more than 10 cm.</p>
 </div>
 </div>
 <div class="section" id="computing-collision-free-grasps">
-<h2>Computing collision free grasps<a class="headerlink" href="#computing-collision-free-grasps" title="Permalink to this headline">¶</a></h2>
+<h2>Computing collision free grasps<a class="headerlink" href="#computing-collision-free-grasps" title="Link to this heading">¶</a></h2>
 <p>The <a class="reference internal" href="../rc_collision_check/getting_started.html#collision-check-getting-started"><span class="std std-ref">Getting started with CollisionCheck</span></a> tutorial shows how to integrate ItemPick
 with the CollisionCheck module.
 When the collision checking is enabled, all detected grasp points are checked
@@ -404,55 +359,28 @@ in order to match the orientation of the computed grasps.</p>
 <div class="toggle-content docutils container">
 <blockquote>
 <div><div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-UkVTVC1BUEk= docutils container">
-<div class="docutils container">
-REST-API</div>
-</div>
-<div class="item sphinx-data-tab-U3dhZ2dlciBVSQ== docutils container">
-<div class="docutils container">
-Swagger UI</div>
-</div>
-<div class="item sphinx-data-tab-Y3VybCAoTGludXgp docutils container">
-<div class="docutils container">
-curl (Linux)</div>
-</div>
-<div class="item sphinx-data-tab-Y3VybCAoV2luZG93cyk= docutils container">
-<div class="docutils container">
-curl (Windows)</div>
-</div>
-<div class="item sphinx-data-tab-UG93ZXJTaGVsbA== docutils container">
-<div class="docutils container">
-PowerShell</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-UkVTVC1BUEk= active docutils container">
-<p>To trigger the <code class="docutils literal notranslate"><span class="pre">compute_grasp</span></code> service via the REST-API, one needs to send
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-1-UkVTVC1BUEk=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-1-UkVTVC1BUEk=" name="UkVTVC1BUEk=" role="tab" tabindex="0">REST-API</button><button aria-controls="panel-1-U3dhZ2dlciBVSQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-U3dhZ2dlciBVSQ==" name="U3dhZ2dlciBVSQ==" role="tab" tabindex="-1">Swagger UI</button><button aria-controls="panel-1-Y3VybCAoTGludXgp" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Y3VybCAoTGludXgp" name="Y3VybCAoTGludXgp" role="tab" tabindex="-1">curl (Linux)</button><button aria-controls="panel-1-Y3VybCAoV2luZG93cyk=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-Y3VybCAoV2luZG93cyk=" name="Y3VybCAoV2luZG93cyk=" role="tab" tabindex="-1">curl (Windows)</button><button aria-controls="panel-1-UG93ZXJTaGVsbA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-1-UG93ZXJTaGVsbA==" name="UG93ZXJTaGVsbA==" role="tab" tabindex="-1">PowerShell</button></div><div aria-labelledby="tab-1-UkVTVC1BUEk=" class="sphinx-tabs-panel group-tab" id="panel-1-UkVTVC1BUEk=" name="UkVTVC1BUEk=" role="tabpanel" tabindex="0"><p>To trigger the <code class="docutils literal notranslate"><span class="pre">compute_grasp</span></code> service via the REST-API, one needs to send
 a PUT request to the URL
 <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasp</span></code>,
 where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> should be replaced by the actual IP of the <em>rc_visard</em>.</p>
 <p>The PUT body should include the following data, in JSON:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-load-carrier1&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_length&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_width&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;collision_detection&quot;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="nt">&quot;gripper_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-gripper&quot;</span>
-    <span class="p">}</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-load-carrier1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_width"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"collision_detection"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"gripper_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-gripper"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-U3dhZ2dlciBVSQ== docutils container">
-<ol class="arabic">
-<li><p class="first">The Swagger UI can be reached at <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api</span></code>,
-where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> is the actual IP of the <em>rc_visard</em>.</p>
-</li>
-<li><p class="first">Under <em>pipeline nodes</em>, select <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/pipelines/{pipeline}/nodes/{node}/services/{service}</span></code></p>
-</li>
+</div><div aria-labelledby="tab-1-U3dhZ2dlciBVSQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-U3dhZ2dlciBVSQ==" name="U3dhZ2dlciBVSQ==" role="tabpanel" tabindex="0"><ol class="arabic">
+<li>The Swagger UI can be reached at <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> is the actual IP of the <em>rc_visard</em>.</li>
+<li>Under <em>pipeline nodes</em>, select <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/pipelines/{pipeline}/nodes/{node}/services/{service}</span></code></li>
 <li><p class="first">The following values are required to fill the request to the REST-API:</p>
 <blockquote>
 <div><ul>
@@ -461,17 +389,16 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
 <li><p class="first"><strong>service</strong> <code class="docutils literal notranslate"><span class="pre">compute_grasps</span></code></p>
 </li>
 <li><dl class="first docutils">
-<dt><strong>service args</strong></dt>
-<dd><div class="first last highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-load-carrier1&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_length&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_width&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;collision_detection&quot;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="nt">&quot;gripper_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-gripper&quot;</span>
-    <span class="p">}</span>
-  <span class="p">}</span>
+<dt><strong>service args</strong></dt><dd><div class="first last highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-load-carrier1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_width"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"collision_detection"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"gripper_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-gripper"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -482,67 +409,60 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
 </div></blockquote>
 </li>
 </ol>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-Y3VybCAoTGludXgp docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-1-Y3VybCAoTGludXgp" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-Y3VybCAoTGludXgp" name="Y3VybCAoTGludXgp" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP=10.0.2.90</span></code>).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl -X PUT <span class="s2">&quot;http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -H  <span class="s2">&quot;accept: application/json&quot;</span> -H  <span class="s2">&quot;Content-Type: application/json&quot;</span> -d <span class="se">\</span>
-<span class="s2">&quot;{ \</span>
-<span class="s2">    \&quot;args\&quot;: { \</span>
-<span class="s2">        \&quot;pose_frame\&quot;: \&quot;camera\&quot;, \</span>
-<span class="s2">        \&quot;load_carrier_id\&quot;: \&quot;my-load-carrier1\&quot;, \</span>
-<span class="s2">        \&quot;suction_surface_length\&quot;: 0.02, \</span>
-<span class="s2">        \&quot;suction_surface_width\&quot;: 0.02, \</span>
-<span class="s2">        \&quot;collision_detection\&quot;: {  \</span>
-<span class="s2">          \&quot;gripper_id\&quot;: \&quot;my-gripper\&quot; \</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"accept: application/json"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="s2">"{ \</span>
+<span class="s2">    \"args\": { \</span>
+<span class="s2">        \"pose_frame\": \"camera\", \</span>
+<span class="s2">        \"load_carrier_id\": \"my-load-carrier1\", \</span>
+<span class="s2">        \"suction_surface_length\": 0.02, \</span>
+<span class="s2">        \"suction_surface_width\": 0.02, \</span>
+<span class="s2">        \"collision_detection\": {  \</span>
+<span class="s2">          \"gripper_id\": \"my-gripper\" \</span>
 <span class="s2">        } \</span>
 <span class="s2">    } \</span>
-<span class="s2">}&quot;</span>
+<span class="s2">}"</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-Y3VybCAoV2luZG93cyk= docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-1-Y3VybCAoV2luZG93cyk=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-Y3VybCAoV2luZG93cyk=" name="Y3VybCAoV2luZG93cyk=" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">RC_VISARD_IP=10.0.2.90</span></code>) and the <em>curl</em> command is in the path.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl.exe -X PUT <span class="s2">&quot;http://%RC_VISARD_IP%/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -H  <span class="s2">&quot;accept: application/json&quot;</span> -H  <span class="s2">&quot;Content-Type: application/json&quot;</span> -d ^
-<span class="s2">&quot;{ ^</span>
-<span class="s2">    \&quot;args\&quot;: { ^</span>
-<span class="s2">        \&quot;pose_frame\&quot;: \&quot;camera\&quot;, ^</span>
-<span class="s2">        \&quot;load_carrier_id\&quot;: \&quot;my-load-carrier1\&quot;, ^</span>
-<span class="s2">        \&quot;suction_surface_length\&quot;: 0.02, ^</span>
-<span class="s2">        \&quot;suction_surface_width\&quot;: 0.02, ^</span>
-<span class="s2">        \&quot;collision_detection\&quot;: { ^</span>
-<span class="s2">          \&quot;gripper_id\&quot;: \&quot;my-gripper\&quot; ^</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl.exe<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://%RC_VISARD_IP%/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"accept: application/json"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span>^
+<span class="s2">"{ ^</span>
+<span class="s2">    \"args\": { ^</span>
+<span class="s2">        \"pose_frame\": \"camera\", ^</span>
+<span class="s2">        \"load_carrier_id\": \"my-load-carrier1\", ^</span>
+<span class="s2">        \"suction_surface_length\": 0.02, ^</span>
+<span class="s2">        \"suction_surface_width\": 0.02, ^</span>
+<span class="s2">        \"collision_detection\": { ^</span>
+<span class="s2">          \"gripper_id\": \"my-gripper\" ^</span>
 <span class="s2">        } ^</span>
 <span class="s2">    } ^</span>
-<span class="s2">}&quot;</span>
+<span class="s2">}"</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-UG93ZXJTaGVsbA== docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-1-UG93ZXJTaGVsbA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-1-UG93ZXJTaGVsbA==" name="UG93ZXJTaGVsbA==" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">$RC_VISARD_IP=&quot;10.0.2.90&quot;</span></code>).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Invoke-RestMethod <span class="s2">&quot;http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -ContentType <span class="s1">&#39;application/json&#39;</span> -Method Put -Body <span class="s1">&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Invoke-RestMethod<span class="w"> </span><span class="s2">"http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-ContentType<span class="w"> </span><span class="s1">'application/json'</span><span class="w"> </span>-Method<span class="w"> </span>Put<span class="w"> </span>-Body<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{</span>
-<span class="s1">  &quot;args&quot;: {</span>
-<span class="s1">    &quot;pose_frame&quot;: &quot;camera&quot;,</span>
-<span class="s1">    &quot;load_carrier_id&quot;: &quot;my-load-carrier1&quot;,</span>
-<span class="s1">    &quot;suction_surface_length&quot;: 0.02,</span>
-<span class="s1">    &quot;suction_surface_width&quot;: 0.02,</span>
-<span class="s1">    &quot;collision_detection&quot;: {</span>
-<span class="s1">      &quot;gripper_id&quot;: &quot;my-gripper&quot;</span>
+<span class="s1">  "args": {</span>
+<span class="s1">    "pose_frame": "camera",</span>
+<span class="s1">    "load_carrier_id": "my-load-carrier1",</span>
+<span class="s1">    "suction_surface_length": 0.02,</span>
+<span class="s1">    "suction_surface_width": 0.02,</span>
+<span class="s1">    "collision_detection": {</span>
+<span class="s1">      "gripper_id": "my-gripper"</span>
 <span class="s1">    }</span>
 <span class="s1">  }</span>
-<span class="s1">}&#39;</span> <span class="p">|</span> ConvertTo-Json -Depth <span class="m">6</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>ConvertTo-Json<span class="w"> </span>-Depth<span class="w"> </span><span class="m">6</span>
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 </div></blockquote>
 </div>
 </div>
 <div class="section" id="computing-grasps-inside-a-compartment-in-the-load-carrier">
-<span id="itempick-bin-picking-no-robot-compartment"></span><h2>Computing grasps inside a compartment in the load carrier<a class="headerlink" href="#computing-grasps-inside-a-compartment-in-the-load-carrier" title="Permalink to this headline">¶</a></h2>
+<span id="itempick-bin-picking-no-robot-compartment"></span><h2>Computing grasps inside a compartment in the load carrier<a class="headerlink" href="#computing-grasps-inside-a-compartment-in-the-load-carrier" title="Link to this heading">¶</a></h2>
 <p>In some cases it is desirable to select a compartment inside the load carrier and only get
 grasps for items inside this compartment. The <code class="docutils literal notranslate"><span class="pre">compute_grasps</span></code> service includes an
 optional argument <code class="docutils literal notranslate"><span class="pre">load_carrier_compartment</span></code> that can be used to this purpose.</p>
@@ -554,9 +474,10 @@ Web GUI’s <span class="menuselection">Modules ‣ ItemPick</span> page.</p>
 <p>The compartment is a box whose <code class="docutils literal notranslate"><span class="pre">pose</span></code> is defined with respect to the load carrier reference frame.
 In this section we show how to select the compartment in <a class="reference internal" href="#fig-itempick-lc-compartment"><span class="std std-numref">Fig. 23</span></a>.</p>
 <div class="figure align-center" id="id2">
-<span id="fig-itempick-lc-compartment"></span><a class="reference internal image-reference" href="../_images/load_carrier_compartment.png"><img alt="../_images/load_carrier_compartment.png" src="../_images/load_carrier_compartment.png" style="width: 800px;" /></a>
+<span id="fig-itempick-lc-compartment"></span><a class="reference internal image-reference" href="../_images/load_carrier_compartment.png"><img alt="../_images/load_carrier_compartment.png" src="../_images/load_carrier_compartment.png" style="width: 800px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 23 </span><span class="caption-text">Sample compartment inside a load carrier. The coordinate system shown in the image is the
-load carrier reference frame.</span></p>
+load carrier reference frame.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <p>The compartment box dimensions are computed from the load carrier inner dimensions:</p>
 <div class="math notranslate nohighlight">
@@ -572,72 +493,45 @@ translation along <span class="math notranslate nohighlight">\(z\)</span>.</p>
 <p>The code below shows how to place a <code class="docutils literal notranslate"><span class="pre">compute_grasps</span></code> request for items inside this compartment of
 <em>my-load-carrier1</em>.</p>
 <div class="sphinx-tabs docutils container">
-<div class="ui top attached tabular menu sphinx-menu docutils container">
-<div class="active item sphinx-data-tab-UkVTVC1BUEk= docutils container">
-<div class="docutils container">
-REST-API</div>
-</div>
-<div class="item sphinx-data-tab-U3dhZ2dlciBVSQ== docutils container">
-<div class="docutils container">
-Swagger UI</div>
-</div>
-<div class="item sphinx-data-tab-Y3VybCAoTGludXgp docutils container">
-<div class="docutils container">
-curl (Linux)</div>
-</div>
-<div class="item sphinx-data-tab-Y3VybCAoV2luZG93cyk= docutils container">
-<div class="docutils container">
-curl (Windows)</div>
-</div>
-<div class="item sphinx-data-tab-UG93ZXJTaGVsbA== docutils container">
-<div class="docutils container">
-PowerShell</div>
-</div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-UkVTVC1BUEk= active docutils container">
-<p>To trigger the <code class="docutils literal notranslate"><span class="pre">compute_grasp</span></code> service via the REST-API, one needs to send
+<div aria-label="Tabbed content" class="closeable" role="tablist"><button aria-controls="panel-2-UkVTVC1BUEk=" aria-selected="true" class="sphinx-tabs-tab group-tab" id="tab-2-UkVTVC1BUEk=" name="UkVTVC1BUEk=" role="tab" tabindex="0">REST-API</button><button aria-controls="panel-2-U3dhZ2dlciBVSQ==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-U3dhZ2dlciBVSQ==" name="U3dhZ2dlciBVSQ==" role="tab" tabindex="-1">Swagger UI</button><button aria-controls="panel-2-Y3VybCAoTGludXgp" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Y3VybCAoTGludXgp" name="Y3VybCAoTGludXgp" role="tab" tabindex="-1">curl (Linux)</button><button aria-controls="panel-2-Y3VybCAoV2luZG93cyk=" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-Y3VybCAoV2luZG93cyk=" name="Y3VybCAoV2luZG93cyk=" role="tab" tabindex="-1">curl (Windows)</button><button aria-controls="panel-2-UG93ZXJTaGVsbA==" aria-selected="false" class="sphinx-tabs-tab group-tab" id="tab-2-UG93ZXJTaGVsbA==" name="UG93ZXJTaGVsbA==" role="tab" tabindex="-1">PowerShell</button></div><div aria-labelledby="tab-2-UkVTVC1BUEk=" class="sphinx-tabs-panel group-tab" id="panel-2-UkVTVC1BUEk=" name="UkVTVC1BUEk=" role="tabpanel" tabindex="0"><p>To trigger the <code class="docutils literal notranslate"><span class="pre">compute_grasp</span></code> service via the REST-API, one needs to send
 a PUT request to the URL
 <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasp</span></code>,
 where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> should be replaced by the actual IP of the <em>rc_visard</em>.</p>
 <p>The PUT body should include the following data, in JSON:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-load-carrier1&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_compartment&quot;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="nt">&quot;box&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.285</span><span class="p">,</span>
-        <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.37</span><span class="p">,</span>
-        <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mf">0.22</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;pose&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.1425</span><span class="p">,</span>
-          <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span>
-        <span class="p">},</span>
-        <span class="nt">&quot;orientation&quot;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;w&quot;</span><span class="p">:</span> <span class="mi">1</span>
-        <span class="p">}</span>
-      <span class="p">}</span>
-    <span class="p">},</span>
-    <span class="nt">&quot;suction_surface_length&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_width&quot;</span><span class="p">:</span> <span class="mf">0.02</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-load-carrier1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_compartment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"box"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.285</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.37</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.22</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1425</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"w"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"suction_surface_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_width"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-U3dhZ2dlciBVSQ== docutils container">
-<ol class="arabic">
-<li><p class="first">The Swagger UI can be reached at <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api</span></code>,
-where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> is the actual IP of the <em>rc_visard</em>.</p>
-</li>
-<li><p class="first">Under <em>pipeline nodes</em>, select <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/pipelines/{pipeline}/nodes/{node}/services/{service}</span></code></p>
-</li>
+</div><div aria-labelledby="tab-2-U3dhZ2dlciBVSQ==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-U3dhZ2dlciBVSQ==" name="U3dhZ2dlciBVSQ==" role="tabpanel" tabindex="0"><ol class="arabic">
+<li>The Swagger UI can be reached at <code class="docutils literal notranslate"><span class="pre">http://&lt;rc-visard-ip&gt;/api</span></code>,
+where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> is the actual IP of the <em>rc_visard</em>.</li>
+<li>Under <em>pipeline nodes</em>, select <code class="docutils literal notranslate"><span class="pre">PUT</span> <span class="pre">/pipelines/{pipeline}/nodes/{node}/services/{service}</span></code></li>
 <li><p class="first">The following values are required to fill the request to the REST-API:</p>
 <blockquote>
 <div><ul>
@@ -646,34 +540,33 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
 <li><p class="first"><strong>service</strong> <code class="docutils literal notranslate"><span class="pre">compute_grasps</span></code></p>
 </li>
 <li><dl class="first docutils">
-<dt><strong>service args</strong></dt>
-<dd><div class="first last highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_id&quot;</span><span class="p">:</span> <span class="s2">&quot;my-load-carrier1&quot;</span><span class="p">,</span>
-    <span class="nt">&quot;load_carrier_compartment&quot;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="nt">&quot;box&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.285</span><span class="p">,</span>
-        <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.37</span><span class="p">,</span>
-        <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mf">0.22</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;pose&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;position&quot;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.1425</span><span class="p">,</span>
-          <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span>
-        <span class="p">},</span>
-        <span class="nt">&quot;orientation&quot;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;w&quot;</span><span class="p">:</span> <span class="mi">1</span>
-        <span class="p">}</span>
-      <span class="p">}</span>
-    <span class="p">},</span>
-    <span class="nt">&quot;suction_surface_length&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="nt">&quot;suction_surface_width&quot;</span><span class="p">:</span> <span class="mf">0.02</span>
-  <span class="p">}</span>
+<dt><strong>service args</strong></dt><dd><div class="first last highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"my-load-carrier1"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"load_carrier_compartment"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"box"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.285</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.37</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.22</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"position"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.1425</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"w"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"suction_surface_length"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"suction_surface_width"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.02</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -684,116 +577,109 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
 </div></blockquote>
 </li>
 </ol>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-Y3VybCAoTGludXgp docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-2-Y3VybCAoTGludXgp" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-Y3VybCAoTGludXgp" name="Y3VybCAoTGludXgp" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP=10.0.2.90</span></code>).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl -X PUT <span class="s2">&quot;http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -H  <span class="s2">&quot;accept: application/json&quot;</span> -H  <span class="s2">&quot;Content-Type: application/json&quot;</span> -d <span class="se">\</span>
-<span class="s2">&quot;{ \</span>
-<span class="s2">    \&quot;args\&quot;: { \</span>
-<span class="s2">        \&quot;pose_frame\&quot;: \&quot;camera\&quot;, \</span>
-<span class="s2">        \&quot;load_carrier_id\&quot;: \&quot;my-load-carrier1\&quot;, \</span>
-<span class="s2">        \&quot;load_carrier_compartment\&quot;: { \</span>
-<span class="s2">          \&quot;box\&quot;: { \</span>
-<span class="s2">            \&quot;x\&quot;: 0.285, \</span>
-<span class="s2">            \&quot;y\&quot;: 0.37, \</span>
-<span class="s2">            \&quot;z\&quot;: 0.22 \</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"accept: application/json"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span><span class="se">\</span>
+<span class="s2">"{ \</span>
+<span class="s2">    \"args\": { \</span>
+<span class="s2">        \"pose_frame\": \"camera\", \</span>
+<span class="s2">        \"load_carrier_id\": \"my-load-carrier1\", \</span>
+<span class="s2">        \"load_carrier_compartment\": { \</span>
+<span class="s2">          \"box\": { \</span>
+<span class="s2">            \"x\": 0.285, \</span>
+<span class="s2">            \"y\": 0.37, \</span>
+<span class="s2">            \"z\": 0.22 \</span>
 <span class="s2">          }, \</span>
-<span class="s2">          \&quot;pose\&quot;: { \</span>
-<span class="s2">            \&quot;position\&quot;: { \</span>
-<span class="s2">              \&quot;x\&quot;: 0.1425, \</span>
-<span class="s2">              \&quot;y\&quot;: 0, \</span>
-<span class="s2">              \&quot;z\&quot;: 0 \</span>
+<span class="s2">          \"pose\": { \</span>
+<span class="s2">            \"position\": { \</span>
+<span class="s2">              \"x\": 0.1425, \</span>
+<span class="s2">              \"y\": 0, \</span>
+<span class="s2">              \"z\": 0 \</span>
 <span class="s2">            }, \</span>
-<span class="s2">            \&quot;orientation\&quot;: { \</span>
-<span class="s2">              \&quot;x\&quot;: 0, \</span>
-<span class="s2">              \&quot;y\&quot;: 0, \</span>
-<span class="s2">              \&quot;z\&quot;: 0, \</span>
-<span class="s2">              \&quot;w\&quot;: 1 \</span>
+<span class="s2">            \"orientation\": { \</span>
+<span class="s2">              \"x\": 0, \</span>
+<span class="s2">              \"y\": 0, \</span>
+<span class="s2">              \"z\": 0, \</span>
+<span class="s2">              \"w\": 1 \</span>
 <span class="s2">            } \</span>
 <span class="s2">          } \</span>
 <span class="s2">        }, \</span>
-<span class="s2">        \&quot;suction_surface_length\&quot;: 0.02, \</span>
-<span class="s2">        \&quot;suction_surface_width\&quot;: 0.02 \</span>
+<span class="s2">        \"suction_surface_length\": 0.02, \</span>
+<span class="s2">        \"suction_surface_width\": 0.02 \</span>
 <span class="s2">    } \</span>
-<span class="s2">}&quot;</span>
+<span class="s2">}"</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-Y3VybCAoV2luZG93cyk= docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-2-Y3VybCAoV2luZG93cyk=" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-Y3VybCAoV2luZG93cyk=" name="Y3VybCAoV2luZG93cyk=" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">set</span> <span class="pre">RC_VISARD_IP=10.0.2.90</span></code>) and the <em>curl</em> command is in the path.</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl.exe -X PUT <span class="s2">&quot;http://%RC_VISARD_IP%/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -H  <span class="s2">&quot;accept: application/json&quot;</span> -H  <span class="s2">&quot;Content-Type: application/json&quot;</span> -d ^
-<span class="s2">&quot;{ ^</span>
-<span class="s2">    \&quot;args\&quot;: { ^</span>
-<span class="s2">        \&quot;pose_frame\&quot;: \&quot;camera\&quot;, ^</span>
-<span class="s2">        \&quot;load_carrier_id\&quot;: \&quot;my-load-carrier1\&quot;, ^</span>
-<span class="s2">        \&quot;load_carrier_compartment\&quot;: { ^</span>
-<span class="s2">          \&quot;box\&quot;: { ^</span>
-<span class="s2">            \&quot;x\&quot;: 0.285, ^</span>
-<span class="s2">            \&quot;y\&quot;: 0.37, ^</span>
-<span class="s2">            \&quot;z\&quot;: 0.22 ^</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl.exe<span class="w"> </span>-X<span class="w"> </span>PUT<span class="w"> </span><span class="s2">"http://%RC_VISARD_IP%/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"accept: application/json"</span><span class="w"> </span>-H<span class="w">  </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span>-d<span class="w"> </span>^
+<span class="s2">"{ ^</span>
+<span class="s2">    \"args\": { ^</span>
+<span class="s2">        \"pose_frame\": \"camera\", ^</span>
+<span class="s2">        \"load_carrier_id\": \"my-load-carrier1\", ^</span>
+<span class="s2">        \"load_carrier_compartment\": { ^</span>
+<span class="s2">          \"box\": { ^</span>
+<span class="s2">            \"x\": 0.285, ^</span>
+<span class="s2">            \"y\": 0.37, ^</span>
+<span class="s2">            \"z\": 0.22 ^</span>
 <span class="s2">          }, ^</span>
-<span class="s2">          \&quot;pose\&quot;: { ^</span>
-<span class="s2">            \&quot;position\&quot;: { ^</span>
-<span class="s2">              \&quot;x\&quot;: 0.1425, ^</span>
-<span class="s2">              \&quot;y\&quot;: 0, ^</span>
-<span class="s2">              \&quot;z\&quot;: 0 ^</span>
+<span class="s2">          \"pose\": { ^</span>
+<span class="s2">            \"position\": { ^</span>
+<span class="s2">              \"x\": 0.1425, ^</span>
+<span class="s2">              \"y\": 0, ^</span>
+<span class="s2">              \"z\": 0 ^</span>
 <span class="s2">            }, ^</span>
-<span class="s2">            \&quot;orientation\&quot;: { ^</span>
-<span class="s2">              \&quot;x\&quot;: 0, ^</span>
-<span class="s2">              \&quot;y\&quot;: 0, ^</span>
-<span class="s2">              \&quot;z\&quot;: 0, ^</span>
-<span class="s2">              \&quot;w\&quot;: 1 ^</span>
+<span class="s2">            \"orientation\": { ^</span>
+<span class="s2">              \"x\": 0, ^</span>
+<span class="s2">              \"y\": 0, ^</span>
+<span class="s2">              \"z\": 0, ^</span>
+<span class="s2">              \"w\": 1 ^</span>
 <span class="s2">            } ^</span>
 <span class="s2">          } ^</span>
 <span class="s2">        }, ^</span>
-<span class="s2">        \&quot;suction_surface_length\&quot;: 0.02, ^</span>
-<span class="s2">        \&quot;suction_surface_width\&quot;: 0.02 ^</span>
+<span class="s2">        \"suction_surface_length\": 0.02, ^</span>
+<span class="s2">        \"suction_surface_width\": 0.02 ^</span>
 <span class="s2">    } ^</span>
-<span class="s2">}&quot;</span>
+<span class="s2">}"</span>
 </pre></div>
 </div>
-</div>
-<div class="ui bottom attached sphinx-tab tab segment sphinx-data-tab-UG93ZXJTaGVsbA== docutils container">
-<p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
+</div><div aria-labelledby="tab-2-UG93ZXJTaGVsbA==" class="sphinx-tabs-panel group-tab" hidden="true" id="panel-2-UG93ZXJTaGVsbA==" name="UG93ZXJTaGVsbA==" role="tabpanel" tabindex="0"><p>The following command assumes that the variable <code class="docutils literal notranslate"><span class="pre">RC_VISARD_IP</span></code> is set to the actual IP of the
 <em>rc_visard</em> (e.g. <code class="docutils literal notranslate"><span class="pre">$RC_VISARD_IP=&quot;10.0.2.90&quot;</span></code>).</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Invoke-RestMethod <span class="s2">&quot;http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps&quot;</span> -ContentType <span class="s1">&#39;application/json&#39;</span> -Method Put -Body <span class="s1">&#39;</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>Invoke-RestMethod<span class="w"> </span><span class="s2">"http://</span><span class="nv">$RC_VISARD_IP</span><span class="s2">/api/v2/pipelines/0/nodes/rc_itempick/services/compute_grasps"</span><span class="w"> </span>-ContentType<span class="w"> </span><span class="s1">'application/json'</span><span class="w"> </span>-Method<span class="w"> </span>Put<span class="w"> </span>-Body<span class="w"> </span><span class="s1">'</span>
 <span class="s1">{</span>
-<span class="s1">  &quot;args&quot;: {</span>
-<span class="s1">    &quot;pose_frame&quot;: &quot;camera&quot;,</span>
-<span class="s1">    &quot;load_carrier_id&quot;: &quot;my-load-carrier1&quot;,</span>
-<span class="s1">    &quot;load_carrier_compartment&quot;: {</span>
-<span class="s1">      &quot;box&quot;: {</span>
-<span class="s1">        &quot;x&quot;: 0.285,</span>
-<span class="s1">        &quot;y&quot;: 0.37,</span>
-<span class="s1">        &quot;z&quot;: 0.22</span>
+<span class="s1">  "args": {</span>
+<span class="s1">    "pose_frame": "camera",</span>
+<span class="s1">    "load_carrier_id": "my-load-carrier1",</span>
+<span class="s1">    "load_carrier_compartment": {</span>
+<span class="s1">      "box": {</span>
+<span class="s1">        "x": 0.285,</span>
+<span class="s1">        "y": 0.37,</span>
+<span class="s1">        "z": 0.22</span>
 <span class="s1">      },</span>
-<span class="s1">      &quot;pose&quot;: {</span>
-<span class="s1">        &quot;position&quot;: {</span>
-<span class="s1">          &quot;x&quot;: 0.1425,</span>
-<span class="s1">          &quot;y&quot;: 0,</span>
-<span class="s1">          &quot;z&quot;: 0</span>
+<span class="s1">      "pose": {</span>
+<span class="s1">        "position": {</span>
+<span class="s1">          "x": 0.1425,</span>
+<span class="s1">          "y": 0,</span>
+<span class="s1">          "z": 0</span>
 <span class="s1">        },</span>
-<span class="s1">        &quot;orientation&quot;: {</span>
-<span class="s1">          &quot;x&quot;: 0,</span>
-<span class="s1">          &quot;y&quot;: 0,</span>
-<span class="s1">          &quot;z&quot;: 0,</span>
-<span class="s1">          &quot;w&quot;: 1</span>
+<span class="s1">        "orientation": {</span>
+<span class="s1">          "x": 0,</span>
+<span class="s1">          "y": 0,</span>
+<span class="s1">          "z": 0,</span>
+<span class="s1">          "w": 1</span>
 <span class="s1">        }</span>
 <span class="s1">      }</span>
 <span class="s1">    },</span>
-<span class="s1">    &quot;suction_surface_length&quot;: 0.02,</span>
-<span class="s1">    &quot;suction_surface_width&quot;: 0.02</span>
+<span class="s1">    "suction_surface_length": 0.02,</span>
+<span class="s1">    "suction_surface_width": 0.02</span>
 <span class="s1">  }</span>
-<span class="s1">}&#39;</span> <span class="p">|</span> ConvertTo-Json -Depth <span class="m">6</span>
+<span class="s1">}'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>ConvertTo-Json<span class="w"> </span>-Depth<span class="w"> </span><span class="m">6</span>
 </pre></div>
 </div>
-</div>
-</div>
+</div></div>
 </div>
 <div class="section" id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline">¶</a></h2>
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><a class="reference internal" href="../rc_reason_general/troubleshooting.html#loadcarrier-faq-lc-rim-not-visible"><span class="std std-ref">The load carrier rim is not visible in the depth image</span></a></li>
 <li><a class="reference internal" href="../rc_reason_general/troubleshooting.html#loadcarrier-faq-lc-not-detected"><span class="std std-ref">The load carrier is not detected or not detected robustly</span></a></li>
@@ -842,29 +728,42 @@ where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/sphinx_tabs/semantic-ui-2.4.1/tab.min.js"></script>
-      <script type="text/javascript" src="../_static/sphinx_tabs/tabs.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_itempick/bin_picking_no_robot.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/tabs.js?v=3030b3cb"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

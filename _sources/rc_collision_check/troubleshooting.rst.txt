@@ -1,9 +1,11 @@
+.. _collision_check-faq:
+
 FAQs and troubleshooting
+========================
 
-A grasp close to the bottom of the load carrier is marked as colliding
+.. _collision-faq-grasp-bottom:
 
-Try setting the "check_bottom" parameter to false as described in
+.. toggle-header::
+   :header: **A grasp close to the bottom of the load carrier is marked as colliding**
 
-Check Bottom
-
-.
+   Try setting the ``check_bottom`` parameter to false as described in :ref:`collision_check_check_bottom`.

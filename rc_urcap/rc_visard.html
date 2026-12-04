@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Generic rc_visard node &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Generic rc_visard node &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Universal Robots tutorials" href="overview.html"/>
         <link rel="next" title="CADMatch" href="cadmatch.html"/>
@@ -198,37 +193,41 @@
            <div itemprop="articleBody">
             
   <div class="section" id="generic-rc-visard-node">
-<span id="generic-rc-visard"></span><h1>Generic rc_visard node<a class="headerlink" href="#generic-rc-visard-node" title="Permalink to this headline">¶</a></h1>
+<span id="generic-rc-visard"></span><h1>Generic rc_visard node<a class="headerlink" href="#generic-rc-visard-node" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to use the generic rc_visard node to control the <em>rc_visard</em> sensor and the corresponding software modules.
 The rc_visard node is the most flexible way to receive data from <em>rc_visard</em> sensor. You can use up to three rc_visards with the generic node.</p>
 <div class="section" id="select-sensor">
-<h2>Select sensor<a class="headerlink" href="#select-sensor" title="Permalink to this headline">¶</a></h2>
+<h2>Select sensor<a class="headerlink" href="#select-sensor" title="Link to this heading">¶</a></h2>
 <p>Select which sensor to use. The sensor ip and name can be configured in the installation node.</p>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/rc_visard_gn_select_sensor.png"><img alt="../_images/rc_visard_gn_select_sensor.png" src="../_images/rc_visard_gn_select_sensor.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/rc_visard_gn_select_sensor.png"><img alt="../_images/rc_visard_gn_select_sensor.png" src="../_images/rc_visard_gn_select_sensor.png" style="width: 800px;" />
+</a>
 </div>
 </div>
 <div class="section" id="select-module">
-<span id="urcap-ur-generic-select-sensor"></span><h2>Select module<a class="headerlink" href="#select-module" title="Permalink to this headline">¶</a></h2>
+<span id="urcap-ur-generic-select-sensor"></span><h2>Select module<a class="headerlink" href="#select-module" title="Link to this heading">¶</a></h2>
 <p>Select the software module, either ItemPick, BoxPick or Common. The ItemPick and BoxPick nodes offer functionality to trigger the corresponding services.
 The common module is used for setting parameters.</p>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/rc_visard_gn_select_module.png"><img alt="../_images/rc_visard_gn_select_module.png" src="../_images/rc_visard_gn_select_module.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/rc_visard_gn_select_module.png"><img alt="../_images/rc_visard_gn_select_module.png" src="../_images/rc_visard_gn_select_module.png" style="width: 800px;" />
+</a>
 </div>
 </div>
 <div class="section" id="select-function">
-<span id="urcap-ur-generic-select-module"></span><h2>Select function<a class="headerlink" href="#select-function" title="Permalink to this headline">¶</a></h2>
+<span id="urcap-ur-generic-select-module"></span><h2>Select function<a class="headerlink" href="#select-function" title="Link to this heading">¶</a></h2>
 <p>Select the function of the module. The available functions depend on the selected module.</p>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/rc_visard_gn_select_function.png"><img alt="../_images/rc_visard_gn_select_function.png" src="../_images/rc_visard_gn_select_function.png" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/rc_visard_gn_select_function.png"><img alt="../_images/rc_visard_gn_select_function.png" src="../_images/rc_visard_gn_select_function.png" style="width: 800px;" />
+</a>
 </div>
 </div>
 <div class="section" id="configure-action">
-<span id="urcap-ur-generic-select-function"></span><h2>Configure action<a class="headerlink" href="#configure-action" title="Permalink to this headline">¶</a></h2>
+<span id="urcap-ur-generic-select-function"></span><h2>Configure action<a class="headerlink" href="#configure-action" title="Link to this heading">¶</a></h2>
 <p>After you have selected a sensor, module and function, a subpanel appears that enables you to set parameters, trigger the computation or receive data.</p>
 <div class="figure align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/rc_visard_gn_subpanel.png"><img alt="../_images/rc_visard_gn_subpanel.png" src="../_images/rc_visard_gn_subpanel.png" style="width: 800px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 75 </span><span class="caption-text">Sample of the compute grasp function in ItemPick</span></p>
+<a class="reference internal image-reference" href="../_images/rc_visard_gn_subpanel.png"><img alt="../_images/rc_visard_gn_subpanel.png" src="../_images/rc_visard_gn_subpanel.png" style="width: 800px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 74 </span><span class="caption-text">Sample of the compute grasp function in ItemPick</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <span class="target" id="urcap-ur-generic-node-sample"></span></div>
 </div>
@@ -270,27 +269,40 @@ The common module is used for setting parameters.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_urcap/rc_visard.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Getting started with SilhouetteMatch &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Getting started with SilhouetteMatch &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="SilhouetteMatch tutorials" href="overview.html"/>
         <link rel="next" title="FAQs and troubleshooting" href="troubleshooting.html"/>
@@ -211,11 +206,11 @@
            <div itemprop="articleBody">
             
   <div class="section" id="getting-started-with-silm">
-<span id="silhouettematch-getting-started"></span><h1>Getting started with SilhouetteMatch<a class="headerlink" href="#getting-started-with-silm" title="Permalink to this headline">¶</a></h1>
+<span id="silhouettematch-getting-started"></span><h1>Getting started with SilhouetteMatch<a class="headerlink" href="#getting-started-with-silm" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to set up the <em>rc_visard</em> to start using the SilhouetteMatch module and
 guides the reader to detecting the first objects.</p>
 <div class="section" id="before-we-start">
-<h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>In order to go through this tutorial, the following prerequisites should be met:</p>
 <p class="rubric">The <em>rc_visard</em> is properly configured:</p>
 <ol class="arabic simple">
@@ -233,27 +228,27 @@ see the same tutorial.</li>
 </ol>
 </div>
 <div class="section" id="setting-up-the-scene">
-<h2>Setting up the scene<a class="headerlink" href="#setting-up-the-scene" title="Permalink to this headline">¶</a></h2>
+<h2>Setting up the scene<a class="headerlink" href="#setting-up-the-scene" title="Link to this heading">¶</a></h2>
 <p>We recommend to mount the <em>rc_visard</em> on a tripod or a static support as explained
 in the <em>rc_visard</em>’s <a class="reference external" href="https://doc.rc-visard.com/latest/en/hardware_spec.html#sect-mechanical" title="(in rc_visard v26.10)"><span>Mechanical interface</span></a> description.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">The mounting should be stable such that the sensor remains static while SilhouetteMatch acquires data.</p>
 </div>
-<table border="1" class="docutils" id="id1">
-<caption><span class="caption-number">Table 3 </span><span class="caption-text">SilhouetteMatch’s recommended working range.</span><a class="headerlink" href="#id1" title="Permalink to this table">¶</a></caption>
+<table class="docutils align-default" id="id1">
+<caption><span class="caption-number">Table 3 </span><span class="caption-text">SilhouetteMatch’s recommended working range.</span><a class="headerlink" href="#id1" title="Link to this table">¶</a></caption>
 <colgroup>
-<col width="33%" />
-<col width="33%" />
-<col width="33%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
+<col style="width: 33.3%" />
 </colgroup>
-<thead valign="bottom">
-<tr class="row-odd"><th class="head">&#160;</th>
+<thead>
+<tr class="row-odd"><th class="head"></th>
 <th class="head">Minimum distance</th>
 <th class="head">Maximum distance</th>
 </tr>
 </thead>
-<tbody valign="top">
+<tbody>
 <tr class="row-even"><td><em>rc_visard</em> 160</td>
 <td>0.5 m</td>
 <td>1.5 m</td>
@@ -282,11 +277,12 @@ calibration is performed, as explained in <a class="reference internal" href="#s
 <p>For an <em>rc_visard</em> mounted on a robot, special handling is applied, as described in
 <a class="reference external" href="https://doc.rc-visard.com/latest/en/silhouettematch.html#sect-silhouettematch-hand-eye-calib" title="(in rc_visard v26.10)"><span class="xref std std-ref">SilhouetteMatch Hand-eye calibration</span></a>.</p>
 <div class="figure align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/base-plane.jpg"><img alt="../_images/base-plane.jpg" src="../_images/base-plane.jpg" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../_images/base-plane.jpg"><img alt="../_images/base-plane.jpg" src="../_images/base-plane.jpg" style="width: 600px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 35 </span><span class="caption-text">Examples for good and bad base-plane configurations.
 Left: All objects are on the same plane.
 Middle: Objects are placed on different planes.
-Right: <em>rc_visard</em> is not approximately parallel to the base plane.</span></p>
+Right: <em>rc_visard</em> is not approximately parallel to the base plane.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <p>SilhouetteMatch is designed to work for unmixed scenes, meaning that only objects belonging to one
 specific template may be visible at a time.
@@ -299,7 +295,7 @@ on the Web GUI’s <strong>Camera</strong> page indicates that the scene is adeq
 It is recommended to use diffuse illumination in order to avoid hard shadows.</p>
 </div>
 <div class="section" id="configuring-image-parameters">
-<span id="silhouettematch-image-params"></span><h2>Configuring image parameters<a class="headerlink" href="#configuring-image-parameters" title="Permalink to this headline">¶</a></h2>
+<span id="silhouettematch-image-params"></span><h2>Configuring image parameters<a class="headerlink" href="#configuring-image-parameters" title="Link to this heading">¶</a></h2>
 <p>For base-plane calibration as well as for object detection, it’s most important that the
 images are well exposed.
 The tutorial about <a class="reference internal" href="../image_tuning/camera_tuning.html#general-tuning-image-parameters"><span class="std std-ref">Tuning of camera images</span></a> covers the steps required to
@@ -310,10 +306,11 @@ required to ensure high quality depth images, which is covered by the tutorial a
 It is recommended to employ a <a class="reference internal" href="../image_tuning/projector.html#general-projector"><span class="std std-ref">rc_randomdot projector</span></a> to allow dense
 reconstruction of a texture-less base plane.</p>
 <div class="figure align-center" id="id3">
-<a class="reference internal image-reference" href="../_images/with-without-projector.jpg"><img alt="../_images/with-without-projector.jpg" src="../_images/with-without-projector.jpg" style="width: 600px;" /></a>
+<a class="reference internal image-reference" href="../_images/with-without-projector.jpg"><img alt="../_images/with-without-projector.jpg" src="../_images/with-without-projector.jpg" style="width: 600px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 36 </span><span class="caption-text">Comparison of point cloud without (left) and with (right) projector.
 With projector, a much denser point cloud (green points) is produced, especially
-for the texture-less base plane.</span></p>
+for the texture-less base plane.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 <p>SilhouetteMatch provides best results when the depth image quality is set to <em>High</em>.
 The projector should be operated in <em>ExposureAlternateActive</em> mode or the depth image
@@ -322,32 +319,33 @@ pattern is not visible in the regular intensity images.
 Otherwise, the projector will interfere with SilhouetteMatch’s object detection process.</p>
 </div>
 <div class="section" id="configuring-the-load-carrier">
-<h2>Configuring the load carrier<a class="headerlink" href="#configuring-the-load-carrier" title="Permalink to this headline">¶</a></h2>
+<h2>Configuring the load carrier<a class="headerlink" href="#configuring-the-load-carrier" title="Link to this heading">¶</a></h2>
 <p>The configuration of the load carrier is described in detail in <a class="reference internal" href="../rc_reason_general/load_carrier_setup.html#general-lc-config"><span class="std std-ref">Configuring a load carrier</span></a>.</p>
 </div>
 <div class="section" id="setting-up-silm">
-<h2>Setting up SilhouetteMatch<a class="headerlink" href="#setting-up-silm" title="Permalink to this headline">¶</a></h2>
+<h2>Setting up SilhouetteMatch<a class="headerlink" href="#setting-up-silm" title="Link to this heading">¶</a></h2>
 <p>After setting up the scene, SilhouetteMatch can now be configured.</p>
 <div class="section" id="getting-a-template">
-<h3>Getting a template<a class="headerlink" href="#getting-a-template" title="Permalink to this headline">¶</a></h3>
+<h3>Getting a template<a class="headerlink" href="#getting-a-template" title="Link to this heading">¶</a></h3>
 <p>Templates for new objects can be generated with Roboception’s
 <a class="reference external" href="https://download.roboception.com/silhouettematch-template-request/">template generation service</a>.</p>
 <p>The steps required for requesting a template are described in more detail in <a class="reference internal" href="template_generation.html#silhouettematch-template-generation"><span class="std std-ref">Template generation</span></a>.</p>
 </div>
 <div class="section" id="uploading-a-template">
-<h3>Uploading a template<a class="headerlink" href="#uploading-a-template" title="Permalink to this headline">¶</a></h3>
+<h3>Uploading a template<a class="headerlink" href="#uploading-a-template" title="Link to this heading">¶</a></h3>
 <p>The generated template must be uploaded to the <em>rc_visard</em>.
 The most convenient way to do this is via the Web GUI’s <span class="menuselection">Modules ‣ SilhouetteMatch</span> page.
 See the following video for a walk-through of the uploading process.</p>
 <p class="toggle-header"><em>Video: Uploading a template</em></p>
 <div class="toggle-content docutils container">
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/template_upload.gif"><img alt="../_images/template_upload.gif" src="../_images/template_upload.gif" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/template_upload.gif"><img alt="../_images/template_upload.gif" src="../_images/template_upload.gif" style="width: 800px;" />
+</a>
 </div>
 </div>
 </div>
 <div class="section" id="configuring-a-region-of-interest">
-<span id="silhouettematch-roi"></span><h3>Configuring a region of interest<a class="headerlink" href="#configuring-a-region-of-interest" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-roi"></span><h3>Configuring a region of interest<a class="headerlink" href="#configuring-a-region-of-interest" title="Link to this heading">¶</a></h3>
 <p>For both base-plane calibration and object detection, a 2D region of interest (ROI) can be applied.
 A ROI database is available on the system, in which ROIs can be stored and referred to during
 base-plane calibration or object detection by their name.</p>
@@ -357,21 +355,22 @@ is shown in the following video.</p>
 <div class="toggle-content docutils container">
 <blockquote>
 <div><div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/roi_creation.gif"><img alt="../_images/roi_creation.gif" src="../_images/roi_creation.gif" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/roi_creation.gif"><img alt="../_images/roi_creation.gif" src="../_images/roi_creation.gif" style="width: 800px;" />
+</a>
 </div>
 </div></blockquote>
 </div>
 </div>
 </div>
 <div class="section" id="performing-base-plane-calibration">
-<span id="silhouettematch-calibration"></span><h2>Performing base-plane calibration<a class="headerlink" href="#performing-base-plane-calibration" title="Permalink to this headline">¶</a></h2>
+<span id="silhouettematch-calibration"></span><h2>Performing base-plane calibration<a class="headerlink" href="#performing-base-plane-calibration" title="Link to this heading">¶</a></h2>
 <p>Base-plane calibration is an obligatory step before objects can be detected.
 During base-plane calibration, the plane on which the objects are placed (“base plane”) is
 estimated and—if successful—stored persistently on the <em>rc_visard</em>.</p>
 <p>SilhouetteMatch provides two methods for estimating the base plane: AprilTag based and Stereo based.
 Both are introduced in the following.</p>
 <div class="section" id="apriltag-based">
-<span id="silhouettematch-base-plane-calib-apriltag"></span><h3>AprilTag based<a class="headerlink" href="#apriltag-based" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-base-plane-calib-apriltag"></span><h3>AprilTag based<a class="headerlink" href="#apriltag-based" title="Link to this heading">¶</a></h3>
 <p>With AprilTag-based base-plane calibration, a plane is fitted through a set of AprilTags
 in the scene.
 At least three tags must be visible, placed such that they appear in the left
@@ -389,22 +388,24 @@ In case that is not possible, please refer to <a class="reference internal" href
 <p>All “36h11” tags in the scene are used for calibration.
 A <a class="reference internal" href="#silhouettematch-roi"><span class="std std-ref">ROI</span></a> can be used to select specific tags.</p>
 <div class="figure align-center" id="id4">
-<span id="silhouettematch-fig-base-plane-calib-apriltag-scenes"></span><a class="reference internal image-reference" href="../_images/base-plane-calib-apriltag.jpg"><img alt="../_images/base-plane-calib-apriltag.jpg" src="../_images/base-plane-calib-apriltag.jpg" style="width: 1000px;" /></a>
+<span id="silhouettematch-fig-base-plane-calib-apriltag-scenes"></span><a class="reference internal image-reference" href="../_images/base-plane-calib-apriltag.jpg"><img alt="../_images/base-plane-calib-apriltag.jpg" src="../_images/base-plane-calib-apriltag.jpg" style="width: 1000px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 37 </span><span class="caption-text">Examples for good and bad AprilTag placements.
 Left: AprilTags span a large triangle, enclosing the objects.
 Middle: Triangle is degenerate.
-Right: Triangle is too small.</span></p>
+Right: Triangle is too small.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 <p>The following video shows how to perform AprilTag-based base-plane calibration via the Web GUI.</p>
 <p class="toggle-header"><em>Video: AprilTag-based base-plane calibration</em></p>
 <div class="toggle-content docutils container">
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/base-plane-calib-apriltag.gif"><img alt="../_images/base-plane-calib-apriltag.gif" src="../_images/base-plane-calib-apriltag.gif" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/base-plane-calib-apriltag.gif"><img alt="../_images/base-plane-calib-apriltag.gif" src="../_images/base-plane-calib-apriltag.gif" style="width: 800px;" />
+</a>
 </div>
 </div>
 </div>
 <div class="section" id="stereo-based">
-<span id="silhouettematch-base-plane-calib-stereo"></span><h3>Stereo based<a class="headerlink" href="#stereo-based" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-base-plane-calib-stereo"></span><h3>Stereo based<a class="headerlink" href="#stereo-based" title="Link to this heading">¶</a></h3>
 <p>With Stereo-based base-plane calibration, the point cloud provided by the stereo matching
 module is used.
 SilhouetteMatch searches for planes in the point cloud and selects either the closest or farthest plane
@@ -414,22 +415,24 @@ from the <em>rc_visard</em>, depending on the <code class="docutils literal notr
 <p>For more control on which plane is selected, a ROI should be used
 (see <a class="reference internal" href="#silhouettematch-fig-base-plane-stereo-roi"><span class="std std-numref">Fig. 38</span></a>).</p>
 <div class="figure align-center" id="id5">
-<span id="silhouettematch-fig-base-plane-stereo-roi"></span><a class="reference internal image-reference" href="../_images/base-plane-calib-roi.jpg"><img alt="../_images/base-plane-calib-roi.jpg" src="../_images/base-plane-calib-roi.jpg" style="width: 1000px;" /></a>
+<span id="silhouettematch-fig-base-plane-stereo-roi"></span><a class="reference internal image-reference" href="../_images/base-plane-calib-roi.jpg"><img alt="../_images/base-plane-calib-roi.jpg" src="../_images/base-plane-calib-roi.jpg" style="width: 1000px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 38 </span><span class="caption-text">Left: Scene with two planes in view of the <em>rc_visard</em>.
 Middle: By default, the most distant plane is selected.
 Right: By setting a ROI (petrol rectangle, marked with an arrow),
-the actual base-plane can be selected.</span></p>
+the actual base-plane can be selected.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </div>
 <p>The following video shows how to perform stereo-based base-plane calibration via the Web GUI.</p>
 <p class="toggle-header"><em>Video: Stereo-based base-plane calibration</em></p>
 <div class="toggle-content docutils container">
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/base-plane-calib-stereo.gif"><img alt="../_images/base-plane-calib-stereo.gif" src="../_images/base-plane-calib-stereo.gif" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/base-plane-calib-stereo.gif"><img alt="../_images/base-plane-calib-stereo.gif" src="../_images/base-plane-calib-stereo.gif" style="width: 800px;" />
+</a>
 </div>
 </div>
 </div>
 <div class="section" id="offset-parameter">
-<span id="silhouettematch-offset-parameter"></span><h3>Offset parameter<a class="headerlink" href="#offset-parameter" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-offset-parameter"></span><h3>Offset parameter<a class="headerlink" href="#offset-parameter" title="Link to this heading">¶</a></h3>
 <p>The base-plane calibration features an <code class="docutils literal notranslate"><span class="pre">offset</span></code> parameter that allows to shift the estimated
 plane by some distance along the normal of the base plane.
 This enables base-plane calibration even for scenes where it is not possible to calibrate
@@ -440,13 +443,14 @@ is 2 mm above the actual base-plane.
 By setting the <code class="docutils literal notranslate"><span class="pre">offset</span></code> parameter to -0.002, the estimated plane is shifted onto the
 actual plane.</p>
 <div class="figure align-center" id="id6">
-<a class="reference internal image-reference" href="../_images/apriltag-pad.jpg"><img alt="../_images/apriltag-pad.jpg" src="../_images/apriltag-pad.jpg" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 39 </span><span class="caption-text">Aluminum AprilTag pad with 2 mm thickness.</span></p>
+<a class="reference internal image-reference" href="../_images/apriltag-pad.jpg"><img alt="../_images/apriltag-pad.jpg" src="../_images/apriltag-pad.jpg" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 39 </span><span class="caption-text">Aluminum AprilTag pad with 2 mm thickness.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </div>
 </div>
 </div>
 <div class="section" id="detecting-objects">
-<h2>Detecting objects<a class="headerlink" href="#detecting-objects" title="Permalink to this headline">¶</a></h2>
+<h2>Detecting objects<a class="headerlink" href="#detecting-objects" title="Link to this heading">¶</a></h2>
 <p>After base-plane calibration is finished, objects can be detected.</p>
 <p>Object detection can be triggered in the <em>Try Out</em> section of the Web GUI’s
 <span class="menuselection">Modules ‣ SilhouetteMatch</span> page.
@@ -457,12 +461,13 @@ Then, the detection is triggered with the <span class="guilabel">Detect Objects<
 The result will be shown in the table at the bottom of the page, as well as in the visualization
 images on top.</p>
 <div class="figure align-center" id="id7">
-<span id="silhouettematch-fig-obj-detection"></span><a class="reference internal image-reference" href="../_images/object-detection.jpg"><img alt="../_images/object-detection.jpg" src="../_images/object-detection.jpg" style="width: 400px;" /></a>
+<span id="silhouettematch-fig-obj-detection"></span><a class="reference internal image-reference" href="../_images/object-detection.jpg"><img alt="../_images/object-detection.jpg" src="../_images/object-detection.jpg" style="width: 400px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 40 </span><span class="caption-text">Successful detection of a set of objects.
 Green: Detected objects.
 Light blue: Detected edges.
 Red dots: Returned (3D) poses of the object.
-Blue area on the left: Area where the left and right images do not overlap.</span></p>
+Blue area on the left: Area where the left and right images do not overlap.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
 </div>
 <p>An object must be visible in the left <em>and</em> right image to be detected.
 As shown in <a class="reference internal" href="#silhouettematch-fig-obj-detection"><span class="std std-numref">Fig. 40</span></a>,
@@ -470,21 +475,23 @@ the area where the left and right image do not overlap
 is marked in blue.</p>
 <p>By selecting a ROI, the search for objects can be limited to a part of the image.</p>
 <div class="figure align-center" id="id8">
-<span id="silhouettematch-fig-obj-detection-roi"></span><a class="reference internal image-reference" href="../_images/object-detection-roi.jpg"><img alt="../_images/object-detection-roi.jpg" src="../_images/object-detection-roi.jpg" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 41 </span><span class="caption-text">A ROI (petrol rectangle) is applied to limit the search for objects.</span></p>
+<span id="silhouettematch-fig-obj-detection-roi"></span><a class="reference internal image-reference" href="../_images/object-detection-roi.jpg"><img alt="../_images/object-detection-roi.jpg" src="../_images/object-detection-roi.jpg" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 41 </span><span class="caption-text">A ROI (petrol rectangle) is applied to limit the search for objects.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
 </div>
 <p>The following video shows how to trigger the object detection via the Web GUI.</p>
 <p class="toggle-header"><em>Video: Triggering object detection</em></p>
 <div class="toggle-content docutils container">
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/detect-objects.gif"><img alt="../_images/detect-objects.gif" src="../_images/detect-objects.gif" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/detect-objects.gif"><img alt="../_images/detect-objects.gif" src="../_images/detect-objects.gif" style="width: 800px;" />
+</a>
 </div>
 </div>
 <p>The object detection process is influenced by a couple of parameters.
 The parameters can be adapted via the Web GUI as well as the REST-API.
 In the following, the parameters are described.</p>
 <div class="section" id="quality">
-<span id="silhouettematch-quality"></span><h3>Quality<a class="headerlink" href="#quality" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-quality"></span><h3>Quality<a class="headerlink" href="#quality" title="Link to this heading">¶</a></h3>
 <p>The <em>Quality</em> parameter controls the resolution of the images used for object detection.
 The lower, the faster is the computation, but details of the objects might get lost.</p>
 <p>In case the <em>rc_viscore</em> is used with SilhouetteMatch, reducing the resolution to <em>Medium</em> or
@@ -492,30 +499,32 @@ The lower, the faster is the computation, but details of the objects might get l
 very small parts need to be detected, the full resolution of the <em>rc_viscore</em> should be
 used by setting the <em>Quality</em> to <em>High</em>.</p>
 <div class="figure align-center" id="id9">
-<a class="reference internal image-reference" href="../_images/object-detection-quality.jpg"><img alt="../_images/object-detection-quality.jpg" src="../_images/object-detection-quality.jpg" style="width: 1000px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 42 </span><span class="caption-text">Comparison of low (left) and high (right) quality.</span></p>
+<a class="reference internal image-reference" href="../_images/object-detection-quality.jpg"><img alt="../_images/object-detection-quality.jpg" src="../_images/object-detection-quality.jpg" style="width: 1000px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 42 </span><span class="caption-text">Comparison of low (left) and high (right) quality.</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="maximum-object-number">
-<span id="silhouettematch-maximum-object-number"></span><h3>Maximum Object Number<a class="headerlink" href="#maximum-object-number" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-maximum-object-number"></span><h3>Maximum Object Number<a class="headerlink" href="#maximum-object-number" title="Link to this heading">¶</a></h3>
 <p>With the <em>Maximum Object Number</em> parameter the number of returned objects can be limited.</p>
 </div>
 <div class="section" id="maximum-matching-distance-pixel">
-<span id="silhouettematch-maximum-matching-distance"></span><h3>Maximum Matching Distance (pixel)<a class="headerlink" href="#maximum-matching-distance-pixel" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-maximum-matching-distance"></span><h3>Maximum Matching Distance (pixel)<a class="headerlink" href="#maximum-matching-distance-pixel" title="Link to this heading">¶</a></h3>
 <p>The <em>Maximum Matching Distance (pixel)</em> controls how exact the object template must match
 the detected edges in the image.
 The higher, the less strict the matching is, but the slower the computation will be.
 Too high values may also lead to false positive detections.</p>
 <div class="figure align-center" id="id10">
-<a class="reference internal image-reference" href="../_images/matching-max-distance.png"><img alt="../_images/matching-max-distance.png" src="../_images/matching-max-distance.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../_images/matching-max-distance.png"><img alt="../_images/matching-max-distance.png" src="../_images/matching-max-distance.png" style="width: 500px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 43 </span><span class="caption-text">Visualization of the <em>Maximum Matching Distance</em> parameter.
 Left: A value of 2 or greater would lead to a match between the template (black) and the detected
 edges (light blue).
-Right: A value of 4 or greater would lead to a match.</span></p>
+Right: A value of 4 or greater would lead to a match.</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="matching-percentile">
-<span id="silhouettematch-matching-percentile"></span><h3>Matching Percentile<a class="headerlink" href="#matching-percentile" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-matching-percentile"></span><h3>Matching Percentile<a class="headerlink" href="#matching-percentile" title="Link to this heading">¶</a></h3>
 <p>The <em>Matching Percentile</em> parameter controls what portion of the template must match to
 edges in the image.
 For example, a value of 0.9 means that 90% of the template edges must be closer than
@@ -523,28 +532,30 @@ the <em>Maximum Matching Distance</em> to the edges in the image.</p>
 <p>The lower, the less strict the matching is, but the slower the computation will be.
 Too low values may also lead to false positive detections.</p>
 <div class="figure align-center" id="id11">
-<a class="reference internal image-reference" href="../_images/matching-percentile.jpg"><img alt="../_images/matching-percentile.jpg" src="../_images/matching-percentile.jpg" style="width: 1000px;" /></a>
+<a class="reference internal image-reference" href="../_images/matching-percentile.jpg"><img alt="../_images/matching-percentile.jpg" src="../_images/matching-percentile.jpg" style="width: 1000px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 44 </span><span class="caption-text">Comparison of different <em>Matching Percentile</em> values.
 Left: With a value of 0.95, the flipped object is matched as well.
-Right: With a value of 0.98, the flipped object is not matched anymore.</span></p>
+Right: With a value of 0.98, the flipped object is not matched anymore.</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="edge-sensitivity">
-<span id="silhouettematch-edge-sensitivity"></span><h3>Edge Sensitivity<a class="headerlink" href="#edge-sensitivity" title="Permalink to this headline">¶</a></h3>
+<span id="silhouettematch-edge-sensitivity"></span><h3>Edge Sensitivity<a class="headerlink" href="#edge-sensitivity" title="Link to this heading">¶</a></h3>
 <p>The <em>Edge Sensitivity</em> parameter controls how many edges are detected in the image.
 The lower the value, the fewer edges are detected.
 It should be tuned such that all relevant edges are detected, without detecting noise edges.</p>
 <div class="figure align-center" id="id12">
-<a class="reference internal image-reference" href="../_images/edge-sensitivity.jpg"><img alt="../_images/edge-sensitivity.jpg" src="../_images/edge-sensitivity.jpg" style="width: 800px;" /></a>
+<a class="reference internal image-reference" href="../_images/edge-sensitivity.jpg"><img alt="../_images/edge-sensitivity.jpg" src="../_images/edge-sensitivity.jpg" style="width: 800px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 45 </span><span class="caption-text">Comparison of different <em>Edge Sensitivity</em> values.
 Left: With a value of 0.2, only few edges are detected.
 Middle: With a value of 0.7, all relevant edges are detected.
-Right: With a value of 0.95, many irrelevant noise edges are detected as well.</span></p>
+Right: With a value of 0.95, many irrelevant noise edges are detected as well.</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
 </div>
 </div>
 </div>
 <div class="section" id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline">¶</a></h2>
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><a class="reference internal" href="troubleshooting.html#silhouettematch-faq-base-plane-not-detected"><span class="std std-ref">The base plane is not detected properly</span></a></li>
 <li><a class="reference internal" href="troubleshooting.html#silhouettematch-faq-object-not-detected"><span class="std std-ref">An object is not detected properly</span></a></li>
@@ -591,27 +602,40 @@ Right: With a value of 0.95, many irrelevant noise edges are detected as well.</
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_silhouette/getting_started.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

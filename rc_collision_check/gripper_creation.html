@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Setting up the gripper &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Setting up the gripper &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="CollisionCheck tutorials" href="overview.html"/>
         <link rel="next" title="Getting started with CollisionCheck" href="getting_started.html"/>
@@ -192,13 +187,13 @@
            <div itemprop="articleBody">
             
   <div class="section" id="setting-up-the-gripper">
-<span id="collision-check-gripper-creation"></span><h1>Setting up the gripper<a class="headerlink" href="#setting-up-the-gripper" title="Permalink to this headline">¶</a></h1>
+<span id="collision-check-gripper-creation"></span><h1>Setting up the gripper<a class="headerlink" href="#setting-up-the-gripper" title="Link to this heading">¶</a></h1>
 <p>This tutorial shows how to set up a gripper for the <a class="reference external" href="https://doc.rc-visard.com/latest/en/collisioncheck.html" title="(in rc_visard v26.10)"><span>CollisionCheck</span></a> module.</p>
 <p>The gripper in the CollisionCheck module represents the collision geometry of the real gripper mounted to the robot.
 That means, the outer geometry of the gripper has to be modeled in a way that it completely contains all parts of
 the robot’s gripper, including cables, connectors etc.</p>
 <div class="section" id="before-we-start">
-<h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>In order to go through this tutorial, the following prerequisites should be met:</p>
 <p class="rubric">The <em>rc_visard</em> is properly configured:</p>
 <ol class="arabic simple">
@@ -208,11 +203,12 @@ This can be verified on the <span class="menuselection">System ‣ Firmware &amp
 </ol>
 </div>
 <div class="section" id="add-a-new-gripper">
-<h2>Add a new gripper<a class="headerlink" href="#add-a-new-gripper" title="Permalink to this headline">¶</a></h2>
+<h2>Add a new gripper<a class="headerlink" href="#add-a-new-gripper" title="Link to this heading">¶</a></h2>
 <p>In this tutorial we will show how to model the sample gripper shown in <a class="reference internal" href="#fig-collisioncheck-gripper-image"><span class="std std-numref">Fig. 51</span></a>.</p>
 <div class="figure align-center" id="id1">
-<span id="fig-collisioncheck-gripper-image"></span><a class="reference internal image-reference" href="../_images/gripper.png"><img alt="../_images/gripper.png" src="../_images/gripper.png" style="width: 300px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 51 </span><span class="caption-text">Sample vacuum gripper to model for collision checking</span></p>
+<span id="fig-collisioncheck-gripper-image"></span><a class="reference internal image-reference" href="../_images/gripper.png"><img alt="../_images/gripper.png" src="../_images/gripper.png" style="width: 300px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 51 </span><span class="caption-text">Sample vacuum gripper to model for collision checking</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <p>The easiest way to create a gripper is via the <a class="reference external" href="https://doc.rc-visard.com/latest/en/webgui.html#sect-web-gui" title="(in rc_visard v26.10)"><span>Web GUI</span></a>’s <span class="menuselection">Database ‣ Grippers</span>
 or <span class="menuselection">Configuration ‣ CollisionCheck</span> page.
@@ -222,23 +218,25 @@ To create a new gripper, click on “+ Add a new gripper”.</p>
 <p>A dialog window opens that allows creating the gripper. A 3D visualization on the left helps to check the created gripper geometry.
 Initially, it only shows the robot flange with a default radius and the flange coordinate frame.</p>
 <div class="figure align-center" id="id2">
-<span id="fig-collisioncheck-gripper-add-element"></span><a class="reference internal image-reference" href="../_images/gripper_modal_add_element.png"><img alt="../_images/gripper_modal_add_element.png" src="../_images/gripper_modal_add_element.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 52 </span><span class="caption-text">Creator dialog for gripper creation</span></p>
+<span id="fig-collisioncheck-gripper-add-element"></span><a class="reference internal image-reference" href="../_images/gripper_modal_add_element.png"><img alt="../_images/gripper_modal_add_element.png" src="../_images/gripper_modal_add_element.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 52 </span><span class="caption-text">Creator dialog for gripper creation</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <p>The gripper should be modeled in a way such that each element is completely contained in a cylinder or box.</p>
 <div class="figure align-center" id="id3">
-<span id="fig-collisioncheck-gripper-geometry-overlay-image"></span><a class="reference internal image-reference" href="../_images/gripper_geometry.png"><img alt="../_images/gripper_geometry.png" src="../_images/gripper_geometry.png" style="width: 30%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 53 </span><span class="caption-text">Modeling of the gripper geometry with cylinders and boxes. R is the outer flange radius. The axes correspond to the flange coordinate frame.</span></p>
+<span id="fig-collisioncheck-gripper-geometry-overlay-image"></span><a class="reference internal image-reference" href="../_images/gripper_geometry.png"><img alt="../_images/gripper_geometry.png" src="../_images/gripper_geometry.png" style="width: 30%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 53 </span><span class="caption-text">Modeling of the gripper geometry with cylinders and boxes. R is the outer flange radius. The axes correspond to the flange coordinate frame.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="flange-radius">
-<span id="collision-check-flange-radius"></span><h2>Flange radius<a class="headerlink" href="#flange-radius" title="Permalink to this headline">¶</a></h2>
+<span id="collision-check-flange-radius"></span><h2>Flange radius<a class="headerlink" href="#flange-radius" title="Link to this heading">¶</a></h2>
 <p>The flange radius is the outer radius of the robot’s flange (see <a class="reference internal" href="#fig-collisioncheck-gripper-geometry-overlay-image"><span class="std std-numref">Fig. 53</span></a>).
 It is used during a safety check if the <code class="docutils literal notranslate"><span class="pre">check_flange</span></code> parameter is enabled (see <a class="reference internal" href="getting_started.html#collision-check-check-flange"><span class="std std-ref">Check Flange</span></a>).
 It is required to set the flange radius even if the <code class="docutils literal notranslate"><span class="pre">check_flange</span></code> functionality will not be used.</p>
 </div>
 <div class="section" id="gripper-elements">
-<h2>Gripper elements<a class="headerlink" href="#gripper-elements" title="Permalink to this headline">¶</a></h2>
+<h2>Gripper elements<a class="headerlink" href="#gripper-elements" title="Link to this heading">¶</a></h2>
 <p>The gripper is built in the direction from the flange to the Tool Center Point (TCP) and consists of a list of elements which can
 be cylinders and boxes. To add a new
 element, click on the + symbol in the <em>Elements</em> section (see <a class="reference internal" href="#fig-collisioncheck-gripper-add-element"><span class="std std-numref">Fig. 52</span></a>).</p>
@@ -252,8 +250,9 @@ to its parent is active (see <a class="reference internal" href="#fig-collisionc
 direction. The origin of each element is located in its geometric center and the pose of each element is defined in the origin
 of its parent element. The origin of the flange element is located in the center of the flange’s bottom plane.</p>
 <div class="figure align-center" id="id4">
-<span id="fig-collisioncheck-gripper-automatic-attachment"></span><a class="reference internal image-reference" href="../_images/automatic_attachment.png"><img alt="../_images/automatic_attachment.png" src="../_images/automatic_attachment.png" style="width: 60%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 54 </span><span class="caption-text">The option for automatically attaching the element to its parent element is active.</span></p>
+<span id="fig-collisioncheck-gripper-automatic-attachment"></span><a class="reference internal image-reference" href="../_images/automatic_attachment.png"><img alt="../_images/automatic_attachment.png" src="../_images/automatic_attachment.png" style="width: 60%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 54 </span><span class="caption-text">The option for automatically attaching the element to its parent element is active.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 <p>The second element of the gripper is a cylindrical connector part which we will also model as a cylinder. We use the height of the connector
 as height of the cylinder for the collision geometry. The radius of the cylinder again is the maximal elongation along the flange z axis.
@@ -262,8 +261,9 @@ exactly below its parent element. In this case, the z coordinate of the connecto
 parent’s and connector’s heights, because the origin of each element is located in its geometric center and the pose of each element is defined in the origin
 of its parent element (see also <a class="reference internal" href="#fig-collisioncheck-gripper-element-frames"><span class="std std-numref">Fig. 55</span></a>).</p>
 <div class="figure align-center" id="id5">
-<span id="fig-collisioncheck-gripper-element-frames"></span><a class="reference internal image-reference" href="../_images/gripper_frames_restapi.svg"><img alt="../_images/gripper_frames_restapi.svg" src="../_images/gripper_frames_restapi.svg" width="40%" /></a>
-<p class="caption"><span class="caption-number">Fig. 55 </span><span class="caption-text">Computation of an element’s position in the parent element’s origin</span></p>
+<span id="fig-collisioncheck-gripper-element-frames"></span><a class="reference internal image-reference" href="../_images/gripper_frames_restapi.svg"><img alt="../_images/gripper_frames_restapi.svg" src="../_images/gripper_frames_restapi.svg" style="width: 40%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 55 </span><span class="caption-text">Computation of an element’s position in the parent element’s origin</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </div>
 <p>The last element of the gripper is the suction part. It will be modeled as a box because it is elongated in one direction. We choose the
 box dimensions such that the suction part is completely contained in the box. It is important to check that the orientation of the modeled box
@@ -272,7 +272,7 @@ frame. The parent element of the suction part is the connector and its position 
 mount this part directly in the center below the connector.</p>
 </div>
 <div class="section" id="tcp-position">
-<h2>TCP position<a class="headerlink" href="#tcp-position" title="Permalink to this headline">¶</a></h2>
+<h2>TCP position<a class="headerlink" href="#tcp-position" title="Link to this heading">¶</a></h2>
 <p>Finally, we have to set the TCP position. First, we have to choose the parent element for defining the TCP pose, which in our case is the
 suction part. By default, the TCP is automatically attached to the center of the bottom plane of the parent element.
 The position of the TCP is used to decide whether a grasp is collision-free or not: Whenever any part of the gripper would be in collision with
@@ -281,12 +281,13 @@ against an object to grasp it, the TCP must be set to a position inside the suct
 from the automatic attachment by 2mm in z direction, i.e. from (0, 0, 0.02) to (0, 0, 0.018),
 so that the TCP is shifted along the z-axis by 2 mm in negative direction.</p>
 <div class="figure align-center" id="id6">
-<span id="fig-collisioncheck-gripper-modal-image"></span><a class="reference internal image-reference" href="../_images/gripper_modal.png"><img alt="../_images/gripper_modal.png" src="../_images/gripper_modal.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 56 </span><span class="caption-text">Final model of the gripper geometry</span></p>
+<span id="fig-collisioncheck-gripper-modal-image"></span><a class="reference internal image-reference" href="../_images/gripper_modal.png"><img alt="../_images/gripper_modal.png" src="../_images/gripper_modal.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 56 </span><span class="caption-text">Final model of the gripper geometry</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="checking-and-saving-the-gripper">
-<h2>Checking and saving the gripper<a class="headerlink" href="#checking-and-saving-the-gripper" title="Permalink to this headline">¶</a></h2>
+<h2>Checking and saving the gripper<a class="headerlink" href="#checking-and-saving-the-gripper" title="Link to this heading">¶</a></h2>
 <p>In the 3D gripper visualization, the position and orientation of the TCP in the flange coordinate frame is displayed.</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
@@ -336,27 +337,40 @@ page and can be used in all rc_reason modules.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_collision_check/gripper_creation.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

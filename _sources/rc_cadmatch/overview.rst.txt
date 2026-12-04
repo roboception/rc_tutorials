@@ -1,8 +1,9 @@
 CADMatch tutorials
+==================
 
-This is the landing page for the
+This is the landing page for the :doc:`rccube:cadmatch` tutorials.
 
-CADMatch
+.. toctree::
+   :maxdepth: 2
 
-' tutorials.
-
+   grasp_teaching

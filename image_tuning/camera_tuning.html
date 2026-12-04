@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Tuning of camera images &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Tuning of camera images &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Image tuning" href="overview.html"/>
         <link rel="next" title="Tuning of depth images" href="depth_tuning.html"/>
@@ -195,11 +190,11 @@
            <div itemprop="articleBody">
             
   <div class="section" id="tuning-of-camera-images">
-<span id="general-tuning-image-parameters"></span><h1>Tuning of camera images<a class="headerlink" href="#tuning-of-camera-images" title="Permalink to this headline">¶</a></h1>
+<span id="general-tuning-image-parameters"></span><h1>Tuning of camera images<a class="headerlink" href="#tuning-of-camera-images" title="Link to this heading">¶</a></h1>
 <p>Camera images are the source for depth image computation and for all <em>rc_reason</em> modules. Therefore, this is the first thing to check before tuning other modules.</p>
 <p>In addition to improving the image quality, some settings help to reduce the image acquisition time. This tutorial discusses both aspects separately and explains how they influence each other.</p>
 <div class="section" id="before-we-start">
-<h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>This tutorial focuses on the <em>rc_visard</em>, <em>rc_visard NG</em> and <em>rc_viscore</em> cameras. The cameras may be operated standalone or by an <em>rc_cube</em> or <em>rc_reason_stack</em> as the computing device.</p>
 <ul class="simple">
 <li>The camera or computing device must be running and connected to a network or directly to a computer. See <a class="reference internal" href="../rc_visard_general/network_setup.html#general-network"><span class="std std-ref">Network configuration</span></a> for details about network setup.</li>
@@ -215,16 +210,18 @@ The firmware version can be verified on the <span class="menuselection">System �
 </div>
 </div>
 <div class="section" id="improving-image-quality">
-<span id="general-exposure-gain"></span><h2>Improving image quality<a class="headerlink" href="#improving-image-quality" title="Permalink to this headline">¶</a></h2>
+<span id="general-exposure-gain"></span><h2>Improving image quality<a class="headerlink" href="#improving-image-quality" title="Link to this heading">¶</a></h2>
 <p>The <strong>Camera</strong> page of the Web GUI shows the left and right images and allows the parameters to be changed. Below the images is a line with important values, such as the current image brightness, which ranges from 0 to 1.</p>
 <div class="figure align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/image_tuning_camera_status.png"><img alt="../_images/image_tuning_camera_status.png" src="../_images/image_tuning_camera_status.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 1 </span><span class="caption-text">Left and right camera images on the <em>Camera</em> page of the Web GUI with status values below.</span></p>
+<a class="reference internal image-reference" href="../_images/image_tuning_camera_status.png"><img alt="../_images/image_tuning_camera_status.png" src="../_images/image_tuning_camera_status.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 1 </span><span class="caption-text">Left and right camera images on the <em>Camera</em> page of the Web GUI with status values below.</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <p>The main goal of camera image tuning is to avoid under- and overexposure. Underexposed images appear dark. This makes it difficult to distinguish objects, because the contrast is reduced. Overexposed images appear bright. In overexposed areas, it is impossible to distinguish objects, because the pixel values are saturated and provide no useful information.</p>
 <div class="figure align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/image_tuning_exposure.png"><img alt="../_images/image_tuning_exposure.png" src="../_images/image_tuning_exposure.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 2 </span><span class="caption-text">Images with under-, over- and good exposure.</span></p>
+<a class="reference internal image-reference" href="../_images/image_tuning_exposure.png"><img alt="../_images/image_tuning_exposure.png" src="../_images/image_tuning_exposure.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 2 </span><span class="caption-text">Images with under-, over- and good exposure.</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -233,7 +230,7 @@ The firmware version can be verified on the <span class="menuselection">System �
 <p>Image brightness can be adjusted manually by setting the exposure time and gain. The exposure time is the duration during which light from the scene is collected; higher values increase the image brightness and are typically in the range of a few milliseconds. If there is less light in the scene, a longer exposure time is required. However, long exposure times cause blurring if objects in the scene move, or if the camera itself moves. The second parameter that influences the image brightness is the gain, which amplifies the signal from the chip and makes the image appear brighter, but also increases image noise. An increase of 6 dB doubles the brightness; ideally, the gain should be 0, but small values such as 6 dB are often acceptable. Whenever possible, it is recommended to increase the exposure time and add more light rather than increasing the gain.</p>
 <p>However, adjusting these parameters manually is often impractical, because changes in object brightness within the scene and in the environmental lighting can rarely be avoided and lead to under- or overexposure unless the parameters are continuously readjusted. The following two sections explain how to address this with the high dynamic range or auto exposure functions.</p>
 <div class="section" id="high-dynamic-range-hdr">
-<h3>High dynamic range (HDR)<a class="headerlink" href="#high-dynamic-range-hdr" title="Permalink to this headline">¶</a></h3>
+<h3>High dynamic range (HDR)<a class="headerlink" href="#high-dynamic-range-hdr" title="Link to this heading">¶</a></h3>
 <p>High dynamic range (HDR) is a technique that expands the range of luminance between the darkest and brightest areas of an image. It is implemented by taking several images with different exposure times and automatically combining them to avoid under- and overexposure.</p>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -245,12 +242,13 @@ The firmware version can be verified on the <span class="menuselection">System �
 <p class="last">The brightness reported when HDR is turned on is the brightness of an image with an exposure time of 3-4 ms, not the brightness of the final HDR image. HDR also uses images with exposure times that are much shorter and much longer than 3-4 ms to compensate for under- and overexposure. Reporting the brightness this way makes it possible to find a gain setting for which HDR is most effective.</p>
 </div>
 <div class="figure align-center" id="id3">
-<a class="reference internal image-reference" href="../_images/image_tuning_hdr.png"><img alt="../_images/image_tuning_hdr.png" src="../_images/image_tuning_hdr.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 3 </span><span class="caption-text">Images under challenging lighting conditions. The left image was taken with auto exposure at the default minimum brightness of 25%; it is underexposed due to the reflection on one of the objects. In the middle image, the exposure time was increased manually to avoid underexposure, which leads to complete overexposure of some objects. The right image was taken under the same lighting conditions, but with HDR. It is automatically well exposed everywhere.</span></p>
+<a class="reference internal image-reference" href="../_images/image_tuning_hdr.png"><img alt="../_images/image_tuning_hdr.png" src="../_images/image_tuning_hdr.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 3 </span><span class="caption-text">Images under challenging lighting conditions. The left image was taken with auto exposure at the default minimum brightness of 25%; it is underexposed due to the reflection on one of the objects. In the middle image, the exposure time was increased manually to avoid underexposure, which leads to complete overexposure of some objects. The right image was taken under the same lighting conditions, but with HDR. It is automatically well exposed everywhere.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="auto-exposure">
-<h3>Auto exposure<a class="headerlink" href="#auto-exposure" title="Permalink to this headline">¶</a></h3>
+<h3>Auto exposure<a class="headerlink" href="#auto-exposure" title="Link to this heading">¶</a></h3>
 <p>If HDR cannot be used because of the image acquisition time or dynamic scenes, the auto exposure should be chosen instead.
 The auto exposure continuously analyzes the image brightness and overexposure, and adjusts the exposure time and gain within the limits defined by the settings below.</p>
 <p>The <em>Max Exposure Time</em> defines the maximum time that the auto exposure is allowed to use for exposing the image. Above this limit, the auto exposure increases the gain instead, if necessary, to raise the image brightness. For static scenes, this limit should be left at its default, e.g. 18 ms for the <em>rc_visard</em>. For dynamic scenes, e.g. when observing a conveyor, the exposure time may need to be limited, e.g. to 5 ms, depending on how quickly the scene changes, in order to reduce motion blur.</p>
@@ -263,21 +261,22 @@ The auto exposure continuously analyzes the image brightness and overexposure, a
 <p>Finally, the auto exposure can be restricted to a certain <em>Exposure Region</em> of the image. This region can be specified in the Web GUI by clicking <em>Select region in image</em> and drawing a rectangle on the left camera image; once specified, it is shown as a rectangle overlaid on the left camera image in the Web GUI. The auto exposure then ignores brightness and overexposure outside this region. This is useful if the workspace is smaller than the camera’s field of view, since it avoids optimizing the image brightness for irrelevant parts of the scene.</p>
 </div>
 <div class="section" id="gamma">
-<h3>Gamma<a class="headerlink" href="#gamma" title="Permalink to this headline">¶</a></h3>
+<h3>Gamma<a class="headerlink" href="#gamma" title="Link to this heading">¶</a></h3>
 <p>The gamma function makes it possible to increase the brightness of dark parts of the image without overexposing bright parts. The optimal value depends on the camera. Useful values lie between 0.5 and 1. In most cases, the default is sufficient. If the relevant part of the image appears too dark, the value can be lowered. However, values below 0.5 are discouraged. It is best to choose a value that makes the image look natural.</p>
 <div class="figure align-center" id="id4">
-<a class="reference internal image-reference" href="../_images/image_tuning_gamma.png"><img alt="../_images/image_tuning_gamma.png" src="../_images/image_tuning_gamma.png" style="width: 100%;" /></a>
-<p class="caption"><span class="caption-number">Fig. 4 </span><span class="caption-text">The left image was taken with Gamma 1, which maps irradiance linearly. The right image was taken with Gamma 0.5, which leads to much better contrast everywhere. The best value depends on the camera type.</span></p>
+<a class="reference internal image-reference" href="../_images/image_tuning_gamma.png"><img alt="../_images/image_tuning_gamma.png" src="../_images/image_tuning_gamma.png" style="width: 100%;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 4 </span><span class="caption-text">The left image was taken with Gamma 1, which maps irradiance linearly. The right image was taken with Gamma 0.5, which leads to much better contrast everywhere. The best value depends on the camera type.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="color-cameras">
-<h3>Color cameras<a class="headerlink" href="#color-cameras" title="Permalink to this headline">¶</a></h3>
+<h3>Color cameras<a class="headerlink" href="#color-cameras" title="Link to this heading">¶</a></h3>
 <p>Color cameras additionally offer a white balancing function, which adjusts the colors so that white or gray parts of the scene appear white or gray rather than tinted. This is difficult, because the perceived color depends not only on the color of the object surfaces, but also on the color of the light source(s), which is often hard to control.</p>
 <p>By default, an automatic white balancing function estimates and adjusts the color settings. If color accuracy matters for custom image processing functions, it is recommended to control the light sources and adjust the color settings manually.</p>
 </div>
 </div>
 <div class="section" id="reducing-image-acquisition-time">
-<h2>Reducing image acquisition time<a class="headerlink" href="#reducing-image-acquisition-time" title="Permalink to this headline">¶</a></h2>
+<h2>Reducing image acquisition time<a class="headerlink" href="#reducing-image-acquisition-time" title="Link to this heading">¶</a></h2>
 <p>The acquisition time is often also relevant for reducing the overall latency. There are several recommendations, depending on the choices already made for tuning the image quality.</p>
 <p>The frame rate should be set to the maximum that the camera supports. This is the default.</p>
 <p>If HDR is used, auto exposure should be considered as an alternative, since it significantly reduces the acquisition time: HDR needs to capture several images, whereas auto exposure relies on a single image. If HDR is required, e.g. for robustness, it is recommended to enable software triggering instead. This way, an <em>rc_reason</em> module that needs images can trigger the acquisition itself, rather than waiting for the next image to be captured automatically during continuous acquisition.</p>
@@ -326,27 +325,40 @@ The auto exposure continuously analyzes the image brightness and overexposure, a
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/image_tuning/camera_tuning.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

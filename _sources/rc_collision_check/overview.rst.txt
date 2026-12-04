@@ -1,8 +1,11 @@
-CollisionCheck tutorials
+|collision| tutorials
+======================
 
-This is the landing page for the
+This is the landing page for the :doc:`rcvisard:collisioncheck`' tutorials.
 
-CollisionCheck
+.. toctree::
+   :maxdepth: 2
 
-' tutorials.
-
+   gripper_creation
+   getting_started
+   troubleshooting

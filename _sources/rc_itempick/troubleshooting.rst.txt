@@ -1,20 +1,21 @@
+.. _itempick-faq:
+
 FAQs and troubleshooting
+========================
 
-There are no grasps detected on the objects
+.. _faq-itempick-no-grasps:
+.. toggle-header::
+   :header: **There are no grasps detected on the objects**
 
-   Do objects appear in the depth image? (an additional rc_randomdot
-   projector might be needed)
+    * Do objects appear in the depth image? (an additional :ref:`rc_randomdot projector<general-projector>` might be needed)
+    * Do the workpieces appear in the depth image without holes? (cfr. :ref:`itempick-getting-started-configure-image`)
+    * Are the workpieces inside the region of interest (if specified)?
+    * Is the load carrier detected (if specified)?
+    * Is the object smaller than the ``cluster_maximum_dimension`` value?
 
-   Do the workpieces appear in the depth image without holes? (cfr.
-   Configuring image parameters)
+.. _faq-itempick-too-many-grasps:
+.. toggle-header::
+   :header: **There are too many grasps on one single object**
 
-   Are the workpieces inside the region of interest (if specified)?
-
-   Is the load carrier detected (if specified)?
-
-   Is the object smaller than the cluster_maximum_dimension value?
-
-There are too many grasps on one single object
-
-The "clustering_surface_max_rmse" and "cluster_maximum_curvature"
-parameters should be increased.
+   The ``clustering_surface_max_rmse`` and ``cluster_maximum_curvature`` parameters should be
+   increased.

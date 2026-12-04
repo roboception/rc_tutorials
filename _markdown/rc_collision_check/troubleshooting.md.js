@@ -1,0 +1,1 @@
+markdown_download_loaded("# FAQs and troubleshooting\n\n**A grasp close to the bottom of the load carrier is marked as colliding**\n\nTry setting the `check_bottom` parameter to false as described in [Check Bottom](getting_started.md#check-bottom).\n");

@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Getting started with CollisionCheck &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Getting started with CollisionCheck &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="CollisionCheck tutorials" href="overview.html"/>
         <link rel="next" title="FAQs and troubleshooting" href="troubleshooting.html"/>
@@ -198,7 +193,7 @@
            <div itemprop="articleBody">
             
   <div class="section" id="getting-started-with-collision">
-<span id="collision-check-getting-started"></span><h1>Getting started with CollisionCheck<a class="headerlink" href="#getting-started-with-collision" title="Permalink to this headline">¶</a></h1>
+<span id="collision-check-getting-started"></span><h1>Getting started with CollisionCheck<a class="headerlink" href="#getting-started-with-collision" title="Link to this heading">¶</a></h1>
 <p>The CollisionCheck module is integrated with the <a class="reference external" href="https://doc.rc-visard.com/latest/en/itempick.html" title="(in rc_visard v26.10)"><span>ItemPick</span></a> modules, with
 <a class="reference external" href="https://doc.rc-visard.com/latest/en/silhouettematch.html" title="(in rc_visard v26.10)"><span>SilhouetteMatch</span></a>, and with <a class="reference external" href="https://doc.rc-cube.com/latest/en/cadmatch.html" title="(in rc_cube v26.10)"><span>CADMatch</span></a>, but can also
 be used as standalone product. In this tutorial we focus on setting the
@@ -215,7 +210,7 @@ checked. Collisions with objects that cannot be detected will not be
 checked.</p>
 </div>
 <div class="section" id="before-we-start">
-<h2>Before we start<a class="headerlink" href="#before-we-start" title="Permalink to this headline">¶</a></h2>
+<h2>Before we start<a class="headerlink" href="#before-we-start" title="Link to this heading">¶</a></h2>
 <p>In order to go through this tutorial, the following prerequisites should be met:</p>
 <p class="rubric">The <em>rc_visard</em> is properly configured:</p>
 <ol class="arabic simple">
@@ -232,7 +227,7 @@ However, reading it will give useful insights also for people who use it with ot
 </div>
 </div>
 <div class="section" id="checking-collisions">
-<h2>Checking collisions<a class="headerlink" href="#checking-collisions" title="Permalink to this headline">¶</a></h2>
+<h2>Checking collisions<a class="headerlink" href="#checking-collisions" title="Link to this heading">¶</a></h2>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">To show the results of the CollisionCheck module, we will use the <em>Try Out</em> section
@@ -247,63 +242,68 @@ to the real dimensions of the gripper’s suction cup. After that, select the lo
 and select the default gripper as shown in <a class="reference internal" href="#fig-collision-tryout"><span class="std std-numref">Fig. 57</span></a>.</p>
 <p>After clicking on the <span class="guilabel">Detect Grasp Points</span> button, only the collision-free grasps are returned.</p>
 <div class="figure align-center" id="id1">
-<span id="fig-collision-tryout"></span><a class="reference internal image-reference" href="../_images/try_out_ip_collision.png"><img alt="../_images/try_out_ip_collision.png" src="../_images/try_out_ip_collision.png" style="width: 700px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 57 </span><span class="caption-text">ItemPick Try Out section</span></p>
+<span id="fig-collision-tryout"></span><a class="reference internal image-reference" href="../_images/try_out_ip_collision.png"><img alt="../_images/try_out_ip_collision.png" src="../_images/try_out_ip_collision.png" style="width: 700px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 57 </span><span class="caption-text">ItemPick Try Out section</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <p>In the visualization images, the colliding grasps are drawn as red points and black ellipses as shown in
 <a class="reference internal" href="#fig-collision-tryout-results"><span class="std std-numref">Fig. 58</span></a>, but will not be listed in the ‘Result of Grasp Point Detection’ table.
 To get all detected grasps, users should trigger a new detection without enabling <cite>Collision Check</cite>.</p>
 <div class="figure align-center" id="id2">
-<span id="fig-collision-tryout-results"></span><a class="reference internal image-reference" href="../_images/grasp_points_collision_check.jpg"><img alt="../_images/grasp_points_collision_check.jpg" src="../_images/grasp_points_collision_check.jpg" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 58 </span><span class="caption-text">Grasps on the tilted objects close to the load carrier walls are marked as colliding</span></p>
+<span id="fig-collision-tryout-results"></span><a class="reference internal image-reference" href="../_images/grasp_points_collision_check.jpg"><img alt="../_images/grasp_points_collision_check.jpg" src="../_images/grasp_points_collision_check.jpg" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 58 </span><span class="caption-text">Grasps on the tilted objects close to the load carrier walls are marked as colliding</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <div class="section" id="setting-a-pre-grasp-offset">
-<h3>Setting a pre-grasp offset<a class="headerlink" href="#setting-a-pre-grasp-offset" title="Permalink to this headline">¶</a></h3>
+<h3>Setting a pre-grasp offset<a class="headerlink" href="#setting-a-pre-grasp-offset" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">pre_grasp_offset</span></code> argument on the Web GUI’s <span class="menuselection">Modules ‣ ItemPick</span> page
 can be used for additionally checking if the gripper is in collision with
 the load carrier at any point during a linear motion from the pre-grasp position to the grasp position.
 The pre-grasp offset is the offset from the grasp position to the pre-grasp position in the grasp’s coordinate frame.
 If this value is set to (0,0,0), collisions will only be checked at the grasp points.</p>
 <div class="figure align-center" id="id3">
-<span id="fig-collision-pre-grasp-offset"></span><a class="reference internal image-reference" href="../_images/pre_grasp_offset.png"><img alt="../_images/pre_grasp_offset.png" src="../_images/pre_grasp_offset.png" style="width: 500px;" /></a>
+<span id="fig-collision-pre-grasp-offset"></span><a class="reference internal image-reference" href="../_images/pre_grasp_offset.png"><img alt="../_images/pre_grasp_offset.png" src="../_images/pre_grasp_offset.png" style="width: 500px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 59 </span><span class="caption-text">This grasp would be marked as colliding. The gripper collides with the load carrier during movement from the
-pre-grasp position to the grasp position.</span></p>
+pre-grasp position to the grasp position.</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 </div>
 </div>
 <div class="section" id="configuring-parameters">
-<h2>Configuring parameters<a class="headerlink" href="#configuring-parameters" title="Permalink to this headline">¶</a></h2>
+<h2>Configuring parameters<a class="headerlink" href="#configuring-parameters" title="Link to this heading">¶</a></h2>
 <p>The parameters for collision checking are set in the Web GUI’s <span class="menuselection">Configuration ‣ CollisionCheck</span> page
 or via the REST-API interface,
 no matter if the module is used as a standalone product or as a part of any rc_reason module.
 Details are given in the manual in <a class="reference external" href="https://doc.rc-visard.com/latest/en/collisioncheck.html#sect-collisioncheck-parameters" title="(in rc_visard v26.10)"><span>Parameter overview</span></a>.</p>
 <div class="section" id="collision-distance">
-<span id="collision-check-collision-distance"></span><h3>Collision Distance<a class="headerlink" href="#collision-distance" title="Permalink to this headline">¶</a></h3>
+<span id="collision-check-collision-distance"></span><h3>Collision Distance<a class="headerlink" href="#collision-distance" title="Link to this heading">¶</a></h3>
 <blockquote>
 <div><p>The <code class="docutils literal notranslate"><span class="pre">collision_distance</span></code> parameter is the minimal distance in meters between any part of the gripper geometry and any of the
 load carrier’s walls for a grasp to be considered collision free. <a class="reference internal" href="#fig-collision-collision-distance"><span class="std std-numref">Fig. 60</span></a>
 visualizes this distance. This parameter should be increased if the module returns valid grasps too close to the load carrier’s walls.
 If, on the other hand, valid grasps near the load carrier’s walls are rejected, this value should be decreased.</p>
 <div class="figure align-center" id="id4">
-<span id="fig-collision-collision-distance"></span><a class="reference internal image-reference" href="../_images/collision_distance.png"><img alt="../_images/collision_distance.png" src="../_images/collision_distance.png" style="width: 300px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 60 </span><span class="caption-text">The minimal distance between the gripper geometry and the load carrier’s walls is <span class="math notranslate nohighlight">\(d\)</span>.</span></p>
+<span id="fig-collision-collision-distance"></span><a class="reference internal image-reference" href="../_images/collision_distance.png"><img alt="../_images/collision_distance.png" src="../_images/collision_distance.png" style="width: 300px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 60 </span><span class="caption-text">The minimal distance between the gripper geometry and the load carrier’s walls is <span class="math notranslate nohighlight">\(d\)</span>.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 </div></blockquote>
 </div>
 <div class="section" id="check-flange">
-<span id="collision-check-check-flange"></span><h3>Check Flange<a class="headerlink" href="#check-flange" title="Permalink to this headline">¶</a></h3>
+<span id="collision-check-check-flange"></span><h3>Check Flange<a class="headerlink" href="#check-flange" title="Link to this heading">¶</a></h3>
 <blockquote>
 <div><p>The <code class="docutils literal notranslate"><span class="pre">check_flange</span></code> parameter is used to activate an additional safety check to prevent collisions between the load carrier and the
 robot body. If this check is active, grasps where any part of robot flange is inside the load carrier are marked as colliding. For this functionality
 to work properly it is necessary to correctly set the flange radius during the gripper creation (see <a class="reference internal" href="gripper_creation.html#collision-check-flange-radius"><span class="std std-ref">Flange radius</span></a>).</p>
 <div class="figure align-center" id="id5">
-<span id="fig-collision-check-flange"></span><a class="reference internal image-reference" href="../_images/check_flange.png"><img alt="../_images/check_flange.png" src="../_images/check_flange.png" style="width: 700px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 61 </span><span class="caption-text">Case A would be marked as collision only if <code class="docutils literal notranslate"><span class="pre">check_flange</span></code> is true. Case B is collision free.</span></p>
+<span id="fig-collision-check-flange"></span><a class="reference internal image-reference" href="../_images/check_flange.png"><img alt="../_images/check_flange.png" src="../_images/check_flange.png" style="width: 700px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 61 </span><span class="caption-text">Case A would be marked as collision only if <code class="docutils literal notranslate"><span class="pre">check_flange</span></code> is true. Case B is collision free.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </div>
 </div></blockquote>
 </div>
 <div class="section" id="check-bottom">
-<span id="collision-check-check-bottom"></span><h3>Check Bottom<a class="headerlink" href="#check-bottom" title="Permalink to this headline">¶</a></h3>
+<span id="collision-check-check-bottom"></span><h3>Check Bottom<a class="headerlink" href="#check-bottom" title="Link to this heading">¶</a></h3>
 <blockquote>
 <div><p>When this check is enabled, the collisions will be checked not only with the side walls of the load carrier but also with its bottom.</p>
 <p>If the TCP of the gripper is inside the collision geometry (e.g. for suction cups), it might happen that the grasp points close to the load
@@ -314,7 +314,7 @@ We do not recommend to switch it off for large grippers that might collide with 
 </div>
 </div>
 <div class="section" id="troubleshooting">
-<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Permalink to this headline">¶</a></h2>
+<h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><a class="reference internal" href="troubleshooting.html#collision-faq-grasp-bottom"><span class="std std-ref">A grasp close to the bottom of the load carrier is marked as colliding</span></a></li>
 </ul>
@@ -358,27 +358,41 @@ We do not recommend to switch it off for large grippers that might collide with 
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_collision_check/getting_started.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

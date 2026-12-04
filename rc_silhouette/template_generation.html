@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Template generation &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Template generation &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="SilhouetteMatch tutorials" href="overview.html"/>
         <link rel="next" title="Getting started with SilhouetteMatch" href="getting_started.html"/>
@@ -199,7 +194,7 @@
            <div itemprop="articleBody">
             
   <div class="section" id="template-generation">
-<span id="silhouettematch-template-generation"></span><h1>Template generation<a class="headerlink" href="#template-generation" title="Permalink to this headline">¶</a></h1>
+<span id="silhouettematch-template-generation"></span><h1>Template generation<a class="headerlink" href="#template-generation" title="Link to this heading">¶</a></h1>
 <p>The SilhouetteMatch module requires special object templates for each type
 of object to be detected. Roboception offers a template generation service on their
 <a class="reference external" href="https://download.roboception.com/silhouettematch-template-request/">website</a>, where the user can
@@ -215,21 +210,23 @@ the <a class="reference external" href="https://github.com/roboception/rcsilhoue
 of Roboception.</p>
 </div>
 <div class="section" id="obtaining-the-object-model">
-<h2>Obtaining the object model<a class="headerlink" href="#obtaining-the-object-model" title="Permalink to this headline">¶</a></h2>
+<h2>Obtaining the object model<a class="headerlink" href="#obtaining-the-object-model" title="Link to this heading">¶</a></h2>
 <div class="section" id="dxf-file">
-<h3>DXF file<a class="headerlink" href="#dxf-file" title="Permalink to this headline">¶</a></h3>
+<h3>DXF file<a class="headerlink" href="#dxf-file" title="Link to this heading">¶</a></h3>
 <p>If you have a DXF drawing of your object, you can create the template directly
 on the <em>rc_visard</em>. To do so, open the Web GUI and navigate to <span class="menuselection">Modules ‣ SilhouetteMatch</span>.</p>
 <p>At the bottom of the page, you’ll find a list of currently installed templates.</p>
 <div class="figure align-center" id="id2">
-<a class="reference internal image-reference" href="../_images/template_list.png"><img alt="../_images/template_list.png" src="../_images/template_list.png" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 24 </span><span class="caption-text">List of available SilhouetteMatch templates</span></p>
+<a class="reference internal image-reference" href="../_images/template_list.png"><img alt="../_images/template_list.png" src="../_images/template_list.png" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 24 </span><span class="caption-text">List of available SilhouetteMatch templates</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 <p>To create a new template from a given DXF file, press the “+” button. A window will
 open, allowing you to upload and configure a DXF file.</p>
 <div class="figure align-center" id="id3">
-<a class="reference internal image-reference" href="../_images/template_dxf_wizard.png"><img alt="../_images/template_dxf_wizard.png" src="../_images/template_dxf_wizard.png" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 25 </span><span class="caption-text">Configuration window for creating a template from a DXF file</span></p>
+<a class="reference internal image-reference" href="../_images/template_dxf_wizard.png"><img alt="../_images/template_dxf_wizard.png" src="../_images/template_dxf_wizard.png" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 25 </span><span class="caption-text">Configuration window for creating a template from a DXF file</span><a class="headerlink" href="#id3" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -239,7 +236,7 @@ open, allowing you to upload and configure a DXF file.</p>
 The created template can then be used for detections.</p>
 </div>
 <div class="section" id="cad-model">
-<h3>CAD model<a class="headerlink" href="#cad-model" title="Permalink to this headline">¶</a></h3>
+<h3>CAD model<a class="headerlink" href="#cad-model" title="Link to this heading">¶</a></h3>
 <p>Sending the CAD model of the part is the easiest and most straightforward way of providing the object model.
 The model does not have to include any information about inner parts, texture or material.
 A 2D model of the object could also be used, as long as all edges that should be used for matching are visible.</p>
@@ -248,26 +245,25 @@ A 2D model of the object could also be used, as long as all edges that should be
 <p class="last">The origin of the generated template is based on the reference frame of the model.</p>
 </div>
 <div class="figure align-center" id="id4">
-<a class="reference internal image-reference" href="../_images/cad_model.png"><img alt="../_images/cad_model.png" src="../_images/cad_model.png" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 26 </span><span class="caption-text">Sample CAD model with its reference frame.</span></p>
+<a class="reference internal image-reference" href="../_images/cad_model.png"><img alt="../_images/cad_model.png" src="../_images/cad_model.png" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 26 </span><span class="caption-text">Sample CAD model with its reference frame.</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="with-the-rc-visard">
-<h3>With the <em>rc_visard</em><a class="headerlink" href="#with-the-rc-visard" title="Permalink to this headline">¶</a></h3>
+<h3>With the <em>rc_visard</em><a class="headerlink" href="#with-the-rc-visard" title="Link to this heading">¶</a></h3>
 <p>If the CAD model of the object is not available or it cannot be sent,
 it is also possible to generate a template based on data captured with an <em>rc_visard</em>.</p>
 <div class="figure align-center" id="id5">
-<a class="reference internal image-reference" href="../_images/template_scene.jpg"><img alt="../_images/template_scene.jpg" src="../_images/template_scene.jpg" style="width: 500px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 27 </span><span class="caption-text">Sample setup scene for template generation.</span></p>
+<a class="reference internal image-reference" href="../_images/template_scene.jpg"><img alt="../_images/template_scene.jpg" src="../_images/template_scene.jpg" style="width: 500px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 27 </span><span class="caption-text">Sample setup scene for template generation.</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </div>
 <p>The procedure for recording the required data consists of the following steps:</p>
 <ol class="arabic">
-<li><p class="first">Place the object on a flat, monochrome surface in contrasting color.</p>
-</li>
-<li><p class="first">Place 3 <a class="reference external" href="https://doc.rc-visard.com/latest/en/tagdetect.html#sect-apriltag" title="(in rc_visard v26.10)"><span class="xref std std-ref">AprilTags</span></a> on the surface to form a triangle around the object.</p>
-</li>
-<li><p class="first"><a class="reference internal" href="../rc_visard_general/network_setup.html#general-network"><span class="std std-ref">Connect the rc_visard to your PC</span></a> and open the <strong>Camera</strong> page in the Web GUI.</p>
-</li>
+<li>Place the object on a flat, monochrome surface in contrasting color.</li>
+<li>Place 3 <a class="reference external" href="https://doc.rc-visard.com/latest/en/tagdetect.html#sect-apriltag" title="(in rc_visard v26.10)"><span class="xref std std-ref">AprilTags</span></a> on the surface to form a triangle around the object.</li>
+<li><a class="reference internal" href="../rc_visard_general/network_setup.html#general-network"><span class="std std-ref">Connect the rc_visard to your PC</span></a> and open the <strong>Camera</strong> page in the Web GUI.</li>
 <li><p class="first">Place the <em>rc_visard</em> perpendicular to the flat surface on which the object lies.
 The recommended distance of the <em>rc_visard</em> to the surface depends on the <em>rc_visard</em> model:</p>
 <blockquote>
@@ -287,17 +283,20 @@ To get the best result, the gain of the <em>rc_visard</em> should be 0 dB (see <
 and the object should not cast any significant shadow.</p>
 <blockquote>
 <div><div class="figure align-center" id="id6">
-<a class="reference internal image-reference" href="../_images/screenshot_template_good.jpg"><img alt="../_images/screenshot_template_good.jpg" src="../_images/screenshot_template_good.jpg" style="width: 750px;" /></a>
+<a class="reference internal image-reference" href="../_images/screenshot_template_good.jpg"><img alt="../_images/screenshot_template_good.jpg" src="../_images/screenshot_template_good.jpg" style="width: 750px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 28 </span><span class="caption-text">Sample scene with proper lighting conditions.
-The gain value is 0 dB and there are no shadows on the object and its vicinity.</span></p>
+The gain value is 0 dB and there are no shadows on the object and its vicinity.</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </div>
 <div class="figure align-center" id="id7">
-<a class="reference internal image-reference" href="../_images/screenshot_template_gain_too_high.jpg"><img alt="../_images/screenshot_template_gain_too_high.jpg" src="../_images/screenshot_template_gain_too_high.jpg" style="width: 750px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 29 </span><span class="caption-text">Sample scene with too little light. The gain value is too high.</span></p>
+<a class="reference internal image-reference" href="../_images/screenshot_template_gain_too_high.jpg"><img alt="../_images/screenshot_template_gain_too_high.jpg" src="../_images/screenshot_template_gain_too_high.jpg" style="width: 750px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 29 </span><span class="caption-text">Sample scene with too little light. The gain value is too high.</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
 </div>
 <div class="figure align-center" id="id8">
-<a class="reference internal image-reference" href="../_images/screenshot_template_shadow.jpg"><img alt="../_images/screenshot_template_shadow.jpg" src="../_images/screenshot_template_shadow.jpg" style="width: 750px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 30 </span><span class="caption-text">Sample scene with too strong direct light. The object casts shadows.</span></p>
+<a class="reference internal image-reference" href="../_images/screenshot_template_shadow.jpg"><img alt="../_images/screenshot_template_shadow.jpg" src="../_images/screenshot_template_shadow.jpg" style="width: 750px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 30 </span><span class="caption-text">Sample scene with too strong direct light. The object casts shadows.</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
 </div>
 </div></blockquote>
 </li>
@@ -307,36 +306,39 @@ in the <strong>Camera</strong> page by clicking on the camera button below the i
 </div>
 </div>
 <div class="section" id="measuring-the-object-height">
-<h2>Measuring the object height<a class="headerlink" href="#measuring-the-object-height" title="Permalink to this headline">¶</a></h2>
+<h2>Measuring the object height<a class="headerlink" href="#measuring-the-object-height" title="Link to this heading">¶</a></h2>
 <p>The object height is the distance from the bottom of the object to the plane
 on which most of the edges that can be used for matching are lying.
 This is not always the highest point! It is crucial to measure this value correctly.
 The returned pose of the detected object depends on this value.</p>
 <div class="figure align-center" id="id9">
-<a class="reference internal image-reference" href="../_images/object_height.png"><img alt="../_images/object_height.png" src="../_images/object_height.png" style="width: 750px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 31 </span><span class="caption-text">Visualization of how different object heights (left) affect the generated template (right).</span></p>
+<a class="reference internal image-reference" href="../_images/object_height.png"><img alt="../_images/object_height.png" src="../_images/object_height.png" style="width: 750px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 31 </span><span class="caption-text">Visualization of how different object heights (left) affect the generated template (right).</span><a class="headerlink" href="#id9" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="is-the-object-orientation-needed">
-<h2>Is the object orientation needed?<a class="headerlink" href="#is-the-object-orientation-needed" title="Permalink to this headline">¶</a></h2>
+<h2>Is the object orientation needed?<a class="headerlink" href="#is-the-object-orientation-needed" title="Link to this heading">¶</a></h2>
 <p>For some objects it is possible to create a simplified template that will be detected faster.
 This is possible only if the object rotation on the plane is not required for grasping and placing.
 Sample images of such objects can be found below.</p>
 <div class="figure align-center" id="id10">
-<a class="reference internal image-reference" href="../_images/template_orientation_example.png"><img alt="../_images/template_orientation_example.png" src="../_images/template_orientation_example.png" style="width: 750px;" /></a>
+<a class="reference internal image-reference" href="../_images/template_orientation_example.png"><img alt="../_images/template_orientation_example.png" src="../_images/template_orientation_example.png" style="width: 750px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 32 </span><span class="caption-text">3D model of a round part and two templates generated from it.
 With the first template, the object will be detected with full orientation.
-If the second template is used, the rotation of the object on the plane will be ignored.</span></p>
+If the second template is used, the rotation of the object on the plane will be ignored.</span><a class="headerlink" href="#id10" title="Link to this image">¶</a></p>
 </div>
 <div class="figure align-center" id="id11">
-<a class="reference internal image-reference" href="../_images/template_orientation_example_2.png"><img alt="../_images/template_orientation_example_2.png" src="../_images/template_orientation_example_2.png" style="width: 750px;" /></a>
+<a class="reference internal image-reference" href="../_images/template_orientation_example_2.png"><img alt="../_images/template_orientation_example_2.png" src="../_images/template_orientation_example_2.png" style="width: 750px;" />
+</a>
 <p class="caption"><span class="caption-number">Fig. 33 </span><span class="caption-text">3D model of a part with one axis of symmetry and two templates generated from it.
 With the first template, the object will be detected with full orientation.
-If the second template is used, the detected object might be flipped.</span></p>
+If the second template is used, the detected object might be flipped.</span><a class="headerlink" href="#id11" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="recording-the-scene">
-<h2>Recording the scene<a class="headerlink" href="#recording-the-scene" title="Permalink to this headline">¶</a></h2>
+<h2>Recording the scene<a class="headerlink" href="#recording-the-scene" title="Link to this heading">¶</a></h2>
 <p>The final step is to record images of the object in the actual environment
 in which the object needs to be detected.
 Roboception will use these images to test the generated template and, if necessary,
@@ -346,15 +348,16 @@ If a <em>rc_randomdot</em> projector is available, the plane calibration can als
 In this case, the <em>rc_randomdot</em> projector should be setup as described in the <a class="reference internal" href="../image_tuning/projector.html#general-projector"><span class="std std-ref">Configuring the rc_randomdot projector</span></a>
 tutorial and the Out 1 mode of the <em>rc_visard</em> should be set to <em>ExposureAlternateActive</em>.</p>
 <div class="figure align-center" id="id12">
-<a class="reference internal image-reference" href="../_images/example_scene.png"><img alt="../_images/example_scene.png" src="../_images/example_scene.png" style="width: 750px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 34 </span><span class="caption-text">Sample recorded scene with 3 AprilTags.</span></p>
+<a class="reference internal image-reference" href="../_images/example_scene.png"><img alt="../_images/example_scene.png" src="../_images/example_scene.png" style="width: 750px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 34 </span><span class="caption-text">Sample recorded scene with 3 AprilTags.</span><a class="headerlink" href="#id12" title="Link to this image">¶</a></p>
 </div>
 <div class="section" id="id1">
-<h3>With the <em>rc_visard</em><a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h3>
+<h3>With the <em>rc_visard</em><a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>Use the <em>Download snapshot</em> button in the <strong>Camera</strong> page of the Web GUI.</p>
 </div>
 <div class="section" id="without-the-rc-visard">
-<h3>Without the <em>rc_visard</em><a class="headerlink" href="#without-the-rc-visard" title="Permalink to this headline">¶</a></h3>
+<h3>Without the <em>rc_visard</em><a class="headerlink" href="#without-the-rc-visard" title="Link to this heading">¶</a></h3>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
 <p class="last">It is possible to test the template detection only on images recorded with the <em>rc_visard</em>.
@@ -408,27 +411,40 @@ to add an additional external light source.</p>
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_silhouette/template_generation.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

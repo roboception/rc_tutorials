@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>Hand-eye calibration &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>Hand-eye calibration &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="Universal Robots tutorials" href="overview.html"/>
         <link rel="next" title="End-to-end system accuracy test" href="system-accuracy-test.html"/>
@@ -211,19 +206,19 @@
            <div itemprop="articleBody">
             
   <div class="section" id="hand-eye-calibration">
-<span id="ur-hand-eye"></span><h1>Hand-eye calibration<a class="headerlink" href="#hand-eye-calibration" title="Permalink to this headline">¶</a></h1>
+<span id="ur-hand-eye"></span><h1>Hand-eye calibration<a class="headerlink" href="#hand-eye-calibration" title="Link to this heading">¶</a></h1>
 <p>This tutorial guides you through the hand-eye calibration process with Roboception’s URCap. During this procedure, the spatial relationship between the camera and the robot system is established.</p>
 <p>The camera can be used in two ways: either statically mounted in the workspace or attached directly to the robot. This choice determines how the calibration is performed and the type of transformation established. For detailed information on the calibration principles, refer to the <a class="reference external" href="https://doc.rc-visard.com/latest/en/handeye_calibration.html" title="(in rc_visard v26.10)"><span class="xref std std-doc">Hand-eye calibration documentation</span></a>.</p>
 <p>Before you begin, ensure that you have completed the tutorials <a class="reference internal" href="gettingstarted.html#ur-getting-started"><span class="std std-ref">Getting started</span></a> and <a class="reference internal" href="../image_tuning/camera_tuning.html#general-tuning-image-parameters"><span class="std std-ref">Tuning of camera images</span></a>.</p>
 <div class="section" id="static-camera">
-<h2>Static camera<a class="headerlink" href="#static-camera" title="Permalink to this headline">¶</a></h2>
+<h2>Static camera<a class="headerlink" href="#static-camera" title="Link to this heading">¶</a></h2>
 <p>In this configuration, the camera is mounted statically in the workspace, and the calibration grid is attached to the robot. The hand-eye calibration determines the transformation between the camera and the robot base frame. Ensure the camera is mounted rigidly, completely stable, and unaffected by robot movements or vibrations.</p>
 <div class="section" id="mounting-the-calibration-grid">
-<h3>Mounting the calibration grid<a class="headerlink" href="#mounting-the-calibration-grid" title="Permalink to this headline">¶</a></h3>
+<h3>Mounting the calibration grid<a class="headerlink" href="#mounting-the-calibration-grid" title="Link to this heading">¶</a></h3>
 <p>The calibration grid can be securely mounted to the robot using a mounting adapter. You can use the available manufacturing files to create this adapter yourself.</p>
 </div>
 <div class="section" id="manufacturing-the-adapter">
-<h3>Manufacturing the adapter<a class="headerlink" href="#manufacturing-the-adapter" title="Permalink to this headline">¶</a></h3>
+<h3>Manufacturing the adapter<a class="headerlink" href="#manufacturing-the-adapter" title="Link to this heading">¶</a></h3>
 <p>The manufacturing files for the grid adapter can be downloaded from the <a class="reference external" href="https://download.roboception.com/">Customer area download page</a>.</p>
 <p>We strongly recommend milling the adapter out of <strong>aluminum</strong>. The adapter <strong>must not be 3D printed</strong>.
 Rigidity of the adapter must be guaranteed for the hand-eye calibration to be accurate.
@@ -238,7 +233,7 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 </div>
 </div>
 <div class="section" id="required-tools-and-materials">
-<h3>Required tools and materials<a class="headerlink" href="#required-tools-and-materials" title="Permalink to this headline">¶</a></h3>
+<h3>Required tools and materials<a class="headerlink" href="#required-tools-and-materials" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li>T30 Torx driver</li>
 <li>Torque wrench (capable of 4 Nm and 8 Nm)</li>
@@ -246,21 +241,24 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 <li>8 M6x16mm lens head T30 Torx screws</li>
 </ul>
 <div class="figure align-center" id="id4">
-<a class="reference internal image-reference" href="../_images/ur_calibration_grid_mounting.jpg"><img alt="../_images/ur_calibration_grid_mounting.jpg" src="../_images/ur_calibration_grid_mounting.jpg" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 64 </span><span class="caption-text">Required tools and materials for grid mounting</span></p>
+<a class="reference internal image-reference" href="../_images/ur_calibration_grid_mounting.jpg"><img alt="../_images/ur_calibration_grid_mounting.jpg" src="../_images/ur_calibration_grid_mounting.jpg" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 64 </span><span class="caption-text">Required tools and materials for grid mounting</span><a class="headerlink" href="#id4" title="Link to this image">¶</a></p>
 </div>
 </div>
 <div class="section" id="mounting-procedure">
-<h3>Mounting procedure<a class="headerlink" href="#mounting-procedure" title="Permalink to this headline">¶</a></h3>
+<h3>Mounting procedure<a class="headerlink" href="#mounting-procedure" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
-<li>Attach grid to adapter:<ul>
+<li><p class="first">Attach grid to adapter:</p>
+<ul class="simple">
 <li>Locate the four mounting holes in the upper-right corner of the calibration grid</li>
 <li>Mount the calibration grid to the adapter using four M6x16mm screws</li>
 <li>Tighten each screw to 4 Nm using the torque wrench</li>
 <li>If no torque wrench is available, hand-tighten the screws carefully. Avoid over-tightening!</li>
 </ul>
 </li>
-<li>Mount adapter to robot:<ul>
+<li><p class="first">Mount adapter to robot:</p>
+<ul class="simple">
 <li>Set wrist joint 3 of the robot to its neutral position (0°), with the flange alignment hole pointing away from the robot base</li>
 <li>Select appropriate adapter orientation based on your workspace constraints</li>
 <li>Secure the adapter to the robot flange using the remaining four M6x16mm flange screws</li>
@@ -269,8 +267,9 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 </li>
 </ol>
 <div class="figure align-center" id="id5">
-<a class="reference internal image-reference" href="../_images/calibration_grid.jpg"><img alt="../_images/calibration_grid.jpg" src="../_images/calibration_grid.jpg" style="width: 400px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 65 </span><span class="caption-text">Calibration grid properly mounted using the adapter</span></p>
+<a class="reference internal image-reference" href="../_images/calibration_grid.jpg"><img alt="../_images/calibration_grid.jpg" src="../_images/calibration_grid.jpg" style="width: 400px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 65 </span><span class="caption-text">Calibration grid properly mounted using the adapter</span><a class="headerlink" href="#id5" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
@@ -282,7 +281,7 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 </div>
 </div>
 <div class="section" id="end-effector-configuration">
-<h3>End effector configuration<a class="headerlink" href="#end-effector-configuration" title="Permalink to this headline">¶</a></h3>
+<h3>End effector configuration<a class="headerlink" href="#end-effector-configuration" title="Link to this heading">¶</a></h3>
 <p>Before starting the calibration, the correct payload and Tool Center Point (TCP) must be configured. A correct payload configuration ensures precise robot positioning and makes the free drive mode more responsive for teaching poses during calibration.</p>
 <ol class="arabic simple">
 <li>Navigate to Installation → General → TCP in the UR menu. Create a new TCP with the name ‘Calibration Grid’. An arbitrary TCP-transformation could be used, but a zero-transformation is recommended such that the TCP coincides with the tool flange.</li>
@@ -296,7 +295,7 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 </div>
 </div>
 <div class="section" id="robot-mounted-camera">
-<h2>Robot-mounted camera<a class="headerlink" href="#robot-mounted-camera" title="Permalink to this headline">¶</a></h2>
+<h2>Robot-mounted camera<a class="headerlink" href="#robot-mounted-camera" title="Link to this heading">¶</a></h2>
 <p>In this configuration, the camera is mounted on the robot, while the calibration grid is fixed in the workspace. The hand-eye calibration determines the transformation between the camera and the TCP selected during the calibration.</p>
 <div class="admonition warning">
 <p class="first admonition-title">Warning</p>
@@ -304,11 +303,11 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 </div>
 <p>The camera must be mounted securely to the robot flange using appropriate mounting hardware. The mounting must be rigid and stable, free from any movement or play, and capable of withstanding robot accelerations without shifting.</p>
 <div class="section" id="id1">
-<h3>Mounting the calibration grid<a class="headerlink" href="#id1" title="Permalink to this headline">¶</a></h3>
+<h3>Mounting the calibration grid<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>Securely fixate the calibration grid in the workspace, ensuring it remains immobile during calibration. Position the grid so it is clearly visible to the camera and allows ample space for robot movement.</p>
 </div>
 <div class="section" id="id2">
-<h3>End effector configuration<a class="headerlink" href="#id2" title="Permalink to this headline">¶</a></h3>
+<h3>End effector configuration<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
 <li>Mount the end effector required for your application.</li>
 <li>Navigate to Installation → General → TCP in the UR menu. Verify that the correct end-effector TCP is selected.</li>
@@ -322,22 +321,24 @@ The slightest flex in the adapter will significantly degrade calibration accurac
 </div>
 </div>
 <div class="section" id="using-the-hand-eye-calibration-program">
-<h2>Using the hand-eye calibration program<a class="headerlink" href="#using-the-hand-eye-calibration-program" title="Permalink to this headline">¶</a></h2>
+<h2>Using the hand-eye calibration program<a class="headerlink" href="#using-the-hand-eye-calibration-program" title="Link to this heading">¶</a></h2>
 <p>The program is identical for both mounting configurations. It guides the robot through a series of poses that have to be taught before.
 During calibration, the robot moves with linear tool-space motion, a tool speed of 0.5 m/s, and a tool acceleration of 0.5 m/s².</p>
 <div class="section" id="step-by-step-calibration">
-<h3>Step-by-step calibration<a class="headerlink" href="#step-by-step-calibration" title="Permalink to this headline">¶</a></h3>
+<h3>Step-by-step calibration<a class="headerlink" href="#step-by-step-calibration" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
 <li>Create an empty program</li>
 <li>Add the ‘rc hand-eye calibration’ program node</li>
 <li>In the node, select your sensor and configure the mounting type and grid size</li>
 </ol>
 <div class="figure align-center" id="id6">
-<span id="urcap-calibration-parameters-image"></span><a class="reference internal image-reference" href="../_images/calibration_parameters.png"><img alt="../_images/calibration_parameters.png" src="../_images/calibration_parameters.png" style="width: 500px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 66 </span><span class="caption-text">Setting parameters in the rc hand-eye calibration node</span></p>
+<span id="urcap-calibration-parameters-image"></span><a class="reference internal image-reference" href="../_images/calibration_parameters.png"><img alt="../_images/calibration_parameters.png" src="../_images/calibration_parameters.png" style="width: 500px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 66 </span><span class="caption-text">Setting parameters in the rc hand-eye calibration node</span><a class="headerlink" href="#id6" title="Link to this image">¶</a></p>
 </div>
 <ol class="arabic simple" start="4">
-<li>For each of the eight ‘Set pose’ nodes:<ul>
+<li><p class="first">For each of the eight ‘Set pose’ nodes:</p>
+<ul class="simple">
 <li>Refer to the reference image in the program node for guidance</li>
 <li>Move the robot to achieve a similar grid position in the live camera view</li>
 <li>Click ‘Store waypoint’ button once positioned</li>
@@ -345,20 +346,23 @@ During calibration, the robot moves with linear tool-space motion, a tool speed 
 </li>
 </ol>
 <div class="figure align-center" id="id7">
-<span id="urcap-calibration-store-pose-image"></span><a class="reference internal image-reference" href="../_images/calibration_store_pose.png"><img alt="../_images/calibration_store_pose.png" src="../_images/calibration_store_pose.png" style="width: 500px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 67 </span><span class="caption-text">Set pose node</span></p>
+<span id="urcap-calibration-store-pose-image"></span><a class="reference internal image-reference" href="../_images/calibration_store_pose.png"><img alt="../_images/calibration_store_pose.png" src="../_images/calibration_store_pose.png" style="width: 500px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 67 </span><span class="caption-text">Set pose node</span><a class="headerlink" href="#id7" title="Link to this image">¶</a></p>
 </div>
 <ol class="arabic simple" start="5">
 <li>Execute the program at around 25% speed initially to react to potential collisions.</li>
-<li>After successful calibration:<ul>
+<li><p class="first">After successful calibration:</p>
+<ul class="simple">
 <li>Review the results in the ‘Calibration result’ node</li>
 <li>Store the calibration if error values are acceptable (typically less than 2mm)</li>
 </ul>
 </li>
 </ol>
 <div class="figure align-center" id="id8">
-<span id="urcap-calibration-successful-image"></span><a class="reference internal image-reference" href="../_images/calibration_successful.png"><img alt="../_images/calibration_successful.png" src="../_images/calibration_successful.png" style="width: 500px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 68 </span><span class="caption-text">Calibration result node</span></p>
+<span id="urcap-calibration-successful-image"></span><a class="reference internal image-reference" href="../_images/calibration_successful.png"><img alt="../_images/calibration_successful.png" src="../_images/calibration_successful.png" style="width: 500px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 68 </span><span class="caption-text">Calibration result node</span><a class="headerlink" href="#id8" title="Link to this image">¶</a></p>
 </div>
 <div class="admonition note">
 <p class="first admonition-title">Note</p>
@@ -409,27 +413,40 @@ During calibration, the robot moves with linear tool-space motion, a tool speed 
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_urcap/handeyecalibration.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 

@@ -1,14 +1,15 @@
 
 
 <!DOCTYPE html>
-<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
-<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" data-content_root="../" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" data-content_root="../" > <!--<![endif]-->
 <head>
   <meta charset="utf-8">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <title>FAQs and troubleshooting &mdash; Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+  <title>FAQs and troubleshooting &mdash; Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation</title>
   
 
@@ -26,16 +27,12 @@
     
 
   
-
   
+    <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=8c85bb4f" />
   
-    <link rel="stylesheet" href="../_static/css/theme.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
   
-
-  
-    <link rel="stylesheet" href="../_static/graphviz.css" type="text/css" />
-  
-    <link rel="stylesheet" href="../_static/contentui.css" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="../_static/contentui.css" />
   
 
   
@@ -49,12 +46,10 @@
   
 
   
-
-  
         <link rel="index" title="Index"
               href="../genindex.html"/>
         <link rel="search" title="Search" href="../search.html"/>
-    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-83-gad65233
+    <link rel="top" title="Tutorials, FAQs &amp; more 0.5.0-95-g49031aa
  documentation" href="../index.html"/>
         <link rel="up" title="rc_reason general tutorials" href="overview.html"/>
         <link rel="next" title="ItemPick tutorials" href="../rc_itempick/overview.html"/>
@@ -183,7 +178,7 @@
            <div itemprop="articleBody">
             
   <div class="section" id="faqs-and-troubleshooting">
-<span id="loadcarrier-faq"></span><h1>FAQs and troubleshooting<a class="headerlink" href="#faqs-and-troubleshooting" title="Permalink to this headline">¶</a></h1>
+<span id="loadcarrier-faq"></span><h1>FAQs and troubleshooting<a class="headerlink" href="#faqs-and-troubleshooting" title="Link to this heading">¶</a></h1>
 <p class="toggle-header" id="loadcarrier-faq-lc-rim-not-visible"><strong>The load carrier rim is not visible in the depth image</strong></p>
 <div class="toggle-content docutils container">
 <p>One common case for missing the rim in depth images takes place when one of the edges of the
@@ -193,7 +188,8 @@ orientation has an effect on the appearance of the object in the depth image.
 When this happens, the <a class="reference internal" href="../image_tuning/projector.html#general-projector"><span class="std std-ref">rc_randomdot projector</span></a> can be
 added to the <em>rc_visard</em> to increase the depth image density.</p>
 <div class="figure align-center">
-<a class="reference internal image-reference" href="../_images/load_carrier_rim_missing.png"><img alt="../_images/load_carrier_rim_missing.png" src="../_images/load_carrier_rim_missing.png" style="width: 500px;" /></a>
+<a class="reference internal image-reference" href="../_images/load_carrier_rim_missing.png"><img alt="../_images/load_carrier_rim_missing.png" src="../_images/load_carrier_rim_missing.png" style="width: 500px;" />
+</a>
 </div>
 </div>
 <p class="toggle-header" id="loadcarrier-faq-lc-not-detected"><strong>The load carrier is not detected or not detected robustly</strong></p>
@@ -232,8 +228,9 @@ described in the following.</p>
 <p>Two sample cases are shown in <a class="reference internal" href="#fig-loadcarrier-faq-tilted-lc"><span class="std std-numref">Fig. 17</span></a> for the <em>external</em> pose frame
 (left) and the <em>camera</em> pose frame (right).</p>
 <div class="figure align-center" id="id1">
-<span id="fig-loadcarrier-faq-tilted-lc"></span><a class="reference internal image-reference" href="../_images/load_carrier_tilted.png"><img alt="../_images/load_carrier_tilted.png" src="../_images/load_carrier_tilted.png" style="width: 700px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 17 </span><span class="caption-text">Load carrier not placed on a horizontal surface</span></p>
+<span id="fig-loadcarrier-faq-tilted-lc"></span><a class="reference internal image-reference" href="../_images/load_carrier_tilted.png"><img alt="../_images/load_carrier_tilted.png" src="../_images/load_carrier_tilted.png" style="width: 700px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 17 </span><span class="caption-text">Load carrier not placed on a horizontal surface</span><a class="headerlink" href="#id1" title="Link to this image">¶</a></p>
 </div>
 <p>In the left case of <a class="reference internal" href="#fig-loadcarrier-faq-tilted-lc"><span class="std std-numref">Fig. 17</span></a>, the load carrier (<code class="docutils literal notranslate"><span class="pre">tilted-load-carrier-ext</span></code>)
 is rotated by an angle <span class="math notranslate nohighlight">\(\theta\)</span> around the <span class="math notranslate nohighlight">\(y\)</span>
@@ -251,31 +248,31 @@ one needs to send a PUT request to the URL
 where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> should be replaced by the actual IP of the <em>rc_visard</em>.</p>
 <p>The PUT body should include the following data, in JSON:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;load_carrier&quot;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;tilted-load-carrier-ext&quot;</span><span class="p">,</span>
-      <span class="nt">&quot;outer_dimensions&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span>
-        <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
-        <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mf">0.22</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;inner_dimensions&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.37</span><span class="p">,</span>
-        <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.27</span><span class="p">,</span>
-        <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mf">0.215</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;external&quot;</span><span class="p">,</span>
-      <span class="nt">&quot;pose&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;orientation&quot;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.25882</span><span class="p">,</span>
-          <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;w&quot;</span><span class="p">:</span> <span class="mf">0.96593</span>
-        <span class="p">}</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;pose_type&quot;</span><span class="p">:</span> <span class="s2">&quot;ORIENTATION_PRIOR&quot;</span>
-    <span class="p">}</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"load_carrier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tilted-load-carrier-ext"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"outer_dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.22</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"inner_dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.37</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.27</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.215</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"external"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"pose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.25882</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"w"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.96593</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pose_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORIENTATION_PRIOR"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -296,31 +293,31 @@ one needs to send a PUT request to the URL
 where <code class="docutils literal notranslate"><span class="pre">&lt;rc-visard-ip&gt;</span></code> should be replaced by the actual IP of the <em>rc_visard</em>.</p>
 <p>The PUT body should include the following data, in JSON:</p>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
-  <span class="nt">&quot;args&quot;</span><span class="p">:</span> <span class="p">{</span>
-    <span class="nt">&quot;load_carrier&quot;</span><span class="p">:</span> <span class="p">{</span>
-      <span class="nt">&quot;id&quot;</span><span class="p">:</span> <span class="s2">&quot;tilted-load-carrier-cam&quot;</span><span class="p">,</span>
-      <span class="nt">&quot;outer_dimensions&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.4</span><span class="p">,</span>
-        <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
-        <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mf">0.22</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;inner_dimensions&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.37</span><span class="p">,</span>
-        <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">0.27</span><span class="p">,</span>
-        <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mf">0.215</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;pose_frame&quot;</span><span class="p">:</span> <span class="s2">&quot;camera&quot;</span><span class="p">,</span>
-      <span class="nt">&quot;pose&quot;</span><span class="p">:</span> <span class="p">{</span>
-        <span class="nt">&quot;orientation&quot;</span><span class="p">:</span> <span class="p">{</span>
-          <span class="nt">&quot;x&quot;</span><span class="p">:</span> <span class="mf">0.70711</span><span class="p">,</span>
-          <span class="nt">&quot;y&quot;</span><span class="p">:</span> <span class="mf">-0.70711</span><span class="p">,</span>
-          <span class="nt">&quot;z&quot;</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
-          <span class="nt">&quot;w&quot;</span><span class="p">:</span> <span class="mi">0</span>
-        <span class="p">}</span>
-      <span class="p">},</span>
-      <span class="nt">&quot;pose_type&quot;</span><span class="p">:</span> <span class="s2">&quot;ORIENTATION_PRIOR&quot;</span>
-    <span class="p">}</span>
-  <span class="p">}</span>
+<span class="w">  </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"load_carrier"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tilted-load-carrier-cam"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"outer_dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.4</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.22</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"inner_dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.37</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.27</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.215</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pose_frame"</span><span class="p">:</span><span class="w"> </span><span class="s2">"camera"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"pose"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"orientation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">          </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.70711</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mf">-0.70711</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"z"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">          </span><span class="nt">"w"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">      </span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"pose_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ORIENTATION_PRIOR"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
 <span class="p">}</span>
 </pre></div>
 </div>
@@ -350,8 +347,9 @@ two options are available:</p>
 </ul>
 </div></blockquote>
 <div class="figure align-center" id="id2">
-<span id="fig-loadcarrier-faq-load-carrier-floor"></span><a class="reference internal image-reference" href="../_images/load_carrier_floor.png"><img alt="../_images/load_carrier_floor.png" src="../_images/load_carrier_floor.png" style="width: 700px;" /></a>
-<p class="caption"><span class="caption-number">Fig. 18 </span><span class="caption-text">Removing detection of the bin floor</span></p>
+<span id="fig-loadcarrier-faq-load-carrier-floor"></span><a class="reference internal image-reference" href="../_images/load_carrier_floor.png"><img alt="../_images/load_carrier_floor.png" src="../_images/load_carrier_floor.png" style="width: 700px;" />
+</a>
+<p class="caption"><span class="caption-number">Fig. 18 </span><span class="caption-text">Removing detection of the bin floor</span><a class="headerlink" href="#id2" title="Link to this image">¶</a></p>
 </div>
 </div>
 <p class="toggle-header" id="loadcarrier-faq-no-grasps-on-lc-floor"><strong>Objects on the load carrier floor are not detected as load carrier content</strong></p>
@@ -413,27 +411,41 @@ anymore. Please see <a class="reference internal" href="load_carrier_setup.html#
   </div>
   
 
-  
 
-    <script type="text/javascript">
-        var DOCUMENTATION_OPTIONS = {
-            URL_ROOT:'../',
-            VERSION:'0.5.0-83-gad65233',
-            LANGUAGE:'en',
-            COLLAPSE_INDEX:false,
-            FILE_SUFFIX:'.html',
-            HAS_SOURCE:  true,
-            SOURCELINK_SUFFIX: '.txt'
-        };
-    </script>
-      <script type="text/javascript" src="../_static/jquery.js"></script>
-      <script type="text/javascript" src="../_static/underscore.js"></script>
-      <script type="text/javascript" src="../_static/doctools.js"></script>
-      <script type="text/javascript" src="../_static/language_data.js"></script>
-      <script type="text/javascript" src="../_static/js/open-toggle.js"></script>
-      <script type="text/javascript" src="../_static/js/image-popup.js"></script>
-      <script type="text/javascript" src="../_static/contentui.js"></script>
-      <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-AMS-MML_HTMLorMML"></script>
+  <div class="rst-versions" data-toggle="rst-versions" role="note" aria-label="versions">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      <span class="fa fa-cog"> Options</span>
+      
+      <span class="fa fa-caret-down"></span>
+    </span>
+    <div class="rst-other-versions">
+      
+      
+      
+        <dl>
+          <dt>Downloads</dt>
+          
+          
+            <dd><a href="../_markdown/rc_reason_general/troubleshooting.md" class="markdown-download" download>This page as Markdown</a></dd>
+          
+        </dl>
+      
+
+    </div>
+  </div>
+
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=63d2ca07"></script>
+      <script src="../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../_static/js/markdown_download.js?v=9d7e7dc4"></script>
+      <script src="../_static/js/open-toggle.js?v=157fae23"></script>
+      <script src="../_static/contentui.js"></script>
+      <script async="async" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../_static/js/image-popup.js?v=4be54152"></script>
 
   
 
